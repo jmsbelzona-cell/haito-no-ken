@@ -1074,7 +1074,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月4日 16時10分版';
+const BUILD='12月4日 16時20分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1598,7 +1598,7 @@ function spawnEnemy(o){
  return e;
 }
 // 第3区ボス戦：船尾。甲板は左端でまっすぐ切れて終わり、その外は海で、立ち入れない
-const BOW={top:[24,BG_HZ],tip:[27,143],bot:[30,180]};
+const BOW={top:[24,BG_HZ],tip:[50,143],bot:[76,180]};
 function bowEdge(y){const T=BOW.top,M=BOW.tip,B=BOW.bot;if(y<=M[1]){const k=(y-T[1])/(M[1]-T[1]);return T[0]+(M[0]-T[0])*Math.max(0,k)}const k=(y-M[1])/(B[1]-M[1]);return M[0]+(B[0]-M[0])*Math.min(1,k)}
 function bowClamp(e,m){if(S&&S.bow&&!S.fixed){const lim=bowEdge(e.y)+m;if(e.x<lim)e.x=lim}}
 function drawBow(){if(!S||!S.bow)return;const ox=-Math.round(cam);if(ox+BOW.bot[0]<0)return;const T=BOW.top,M=BOW.tip,B=BOW.bot;
@@ -1609,7 +1609,13 @@ function drawBow(){if(!S||!S.bow)return;const ox=-Math.round(cam);if(ox+BOW.bot[
  // 甲板の縁（さびた鉄の縁取り）
  g.save();g.lineJoin='miter';g.strokeStyle='#2a1a16';g.lineWidth=4;g.beginPath();g.moveTo(ox+T[0],T[1]);g.lineTo(ox+M[0],M[1]);g.lineTo(ox+B[0],B[1]);g.stroke();
  g.strokeStyle='#8a4a2c';g.lineWidth=2;g.beginPath();g.moveTo(ox+T[0]+1,T[1]);g.lineTo(ox+M[0]+1,M[1]);g.lineTo(ox+B[0]+1,B[1]);g.stroke();
- g.strokeStyle='rgba(255,190,120,.35)';g.lineWidth=1;g.beginPath();g.moveTo(ox+T[0]+2,T[1]);g.lineTo(ox+M[0]+2.5,M[1]);g.lineTo(ox+B[0]+2,B[1]);g.stroke();g.restore()}
+ g.strokeStyle='rgba(255,190,120,.35)';g.lineWidth=1;g.beginPath();g.moveTo(ox+T[0]+2,T[1]);g.lineTo(ox+M[0]+2.5,M[1]);g.lineTo(ox+B[0]+2,B[1]);g.stroke();g.restore()
+ // 船尾の手すり（甲板の縁に沿って、奥から手前まで）
+ {const RH=19,x0=ox+T[0]+1,y0=T[1],x1=ox+B[0]+1,y1=B[1],X=y=>x0+(x1-x0)*(y-y0)/(y1-y0);
+  const rail=(dy,col,w)=>{g.fillStyle=col;for(let y=y0;y<=y1;y++){g.fillRect(Math.round(X(y)),Math.round(y-RH+dy),w,1)}};
+  g.fillStyle='#2a1a16';for(let y=y0+5;y<=y1+4;y+=9){const x=Math.round(X(y));g.fillRect(x-1,Math.round(y-RH),3,RH)}
+  g.fillStyle='#9a5a38';for(let y=y0+5;y<=y1+4;y+=9){const x=Math.round(X(y));g.fillRect(x,Math.round(y-RH),1,RH-1)}
+  rail(0,'#2a1a16',3);rail(0,'#b06a40',2);rail(1,'#6a3a2a',2);rail(9,'#2a1a16',3);rail(9,'#8a4a30',2);}}
 function clampE(e){e.y=clamp(e.y,GY0,GY1);e.x=clamp(e.x,cam-40,cam+W+40);bowClamp(e,12)}
 function updBike(e){
  e.t++;if(e.rev>0){e.rev--;e.face=e.vx>0?1:-1;e.x=(e.vx>0?cam-6:cam+W+6)+((e.t>>1)&1);if(e.t%4===0)parts.push({t:'smoke',x:e.x-e.face*16,y:e.y-6,life:20});if(e.rev===0){e.x=e.vx>0?cam-6:cam+W+6}return}e.x+=e.vx;
