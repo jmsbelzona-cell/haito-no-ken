@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .b[data-k=p]{background:#b8302a}.b[data-k=j]{background:#2a8a4a}.b[data-k=s]{background:#c89a1a}
 #pausebtn{position:fixed;z-index:30;transform:translateX(-50%);display:none;font-size:12px;padding:2px 9px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;display:none}
 #tally{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:calc(var(--u)*3.6);line-height:1.6;color:#fff;text-shadow:2px 2px 0 #000;display:none}
-#hi{color:#c8c0e0;font-size:.8em;letter-spacing:.1em}#chain{color:#ffd23a;font-size:1.1em;font-weight:bold;text-shadow:2px 2px 0 #a0201a;min-height:1.3em}
+#hi{display:none}#chain{color:#ffd23a;font-size:1.1em;font-weight:bold;text-shadow:2px 2px 0 #a0201a;min-height:1.3em}
 #mute{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:30;font-size:13px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer}
 </style>
 </head>
@@ -1096,7 +1096,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 23時25分版';
+const BUILD='12月5日 23時30分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1312,12 +1312,12 @@ let mvAt=-99,mvLast=0,bvLast=0;function manVoice(e){if(e.T&&e.T.rival&&!e.cyborg
 let myAt=-99,myLast=0;function manYell(e){if(!e||!e.T||e.T.giant||e.T.rival||e.T.mech||e.type==='bike')return;if(frame-myAt<8)return;myAt=frame;if(e.type==='woman'){snd(Math.random()<.5?'wy':'wy2');return}  // ギャルは専用の掛け声（2種からランダム）
  if(e.type==='ninja'){snd('ny');return}  // 忍者は専用の掛け声
  let k=1+(Math.random()*3|0);if(k===myLast)k=(k+(Math.random()<.5?0:1))%3+1;myLast=k;snd('my'+k)}
-function killEnemy(e,nos){if(e.dead)return;manVoice(e);e.hp=0;e.dead=true;if(S&&e.type!=='bike')S.kills=(S.kills||0)+1;if(!nos){score+=e.pts;popup(e.x,e.y-64*(e.sc||1),String(e.pts))}if(e.deathMsg)showMsg(e.deathMsg,170);if(eDropType(e)&&!e.noKnife)ents.push({kind:'weapon',type:eDropType(e),dur:e.ewDur,x:e.x,y:e.y,z:0,t:0})}
+function killEnemy(e,nos){if(e.dead)return;manVoice(e);e.hp=0;e.dead=true;if(S&&e.type!=='bike')S.kills=(S.kills||0)+1;if(!nos){score+=e.pts}if(e.deathMsg)showMsg(e.deathMsg,170);if(eDropType(e)&&!e.noKnife)ents.push({kind:'weapon',type:eDropType(e),dur:e.ewDur,x:e.x,y:e.y,z:0,t:0})}
 function releaseHeld(){const p=P,h=p.held;if(!h)return;p.held=null;h.lifted=false;h.z=0;if(h.st==='grabbed'){h.st='hurt';h.t=0;h.stun=10;h.vx=0}}
 function releasePlayer(){const p=P,e=p.heldBy;p.heldBy=null;p.z=0;if(e&&e.st==='grab'){e.st='idle';e.t=0;e.cool=60;e.token=false}if(p.st==='held'){p.st='idle';p.t=0;p.inv=Math.max(p.inv,20)}p.esc=0}
 function dismount(e,dir){
  // bike crash: rider falls off
- e.dead=true;e.remove=true;snd('break');shake=4;score+=e.pts;popup(e.x,e.y-52,String(e.pts));
+ e.dead=true;e.remove=true;snd('break');shake=4;score+=e.pts;
  for(let i=0;i<10;i++)parts.push({t:'deb',x:e.x,y:e.y,z:10,vx:(Math.random()-.5)*4,vz:1+Math.random()*2.5,col:rpick(['#c8302a','#2a2a2e','#9aa4b4','#ffd23a']),life:50});
  fx.push({k:'wreck',x:e.x,y:e.y,vx:e.vx*.5,t:0,face:e.face});
  const r=spawnEnemy({k:'rider',s:'R',name:e.riderName||'スピード'});r.x=e.x;r.y=e.y;r.pal=e.pal;knock(r,dir,1.6,2.6);
@@ -1325,7 +1325,7 @@ function dismount(e,dir){
 let hitSnd=null;function hitSndOf(down){if(hitSnd==='punchH')return 'low';if(down&&(!hitSnd||hitSnd==='punch'))return 'low';return hitSnd||(down?'heavy':'hit')}const WSND={knife:'cut',pipe:'bat',nunchaku:'bat'};
 const chainEl=document.getElementById('chain');let chainShowT=0;
 function chainHit(){if(!P)return;P.chain=(P.chain||0)+1;P.chainT=50;if(P.chain>=2){chainEl.textContent=P.chain+'ヒット';chainShowT=0}}
-function chainTick(){const p=P;if(!p||!p.chainT)return;p.chainT--;if(p.chainT===0){const n=p.chain||0;p.chain=0;if(n>=2){const b=50*n*(n-1);score+=b;popup(p.x,p.y-72,'+'+b);chainEl.textContent=n+'ヒット　ボーナス+'+b;chainShowT=90;snd(n>=5?'item':'cursor')}else chainEl.textContent=''}}
+function chainTick(){const p=P;if(!p||!p.chainT)return;p.chainT--;if(p.chainT===0){const n=p.chain||0;p.chain=0;if(n>=2){const b=50*n*(n-1);score+=b;chainEl.textContent=n+'ヒット　ボーナス+'+b;chainShowT=90;snd(n>=5?'item':'cursor')}else chainEl.textContent=''}}
 function chainUI(){if(chainShowT>0){chainShowT--;if(chainShowT===0&&!(P&&P.chain>=2))chainEl.textContent=''}}
 // 爆弾魔は攻撃を受けると、足もとに爆弾を落とす（決まった時間で爆発する）
 const BOMB_FUSE=120;
