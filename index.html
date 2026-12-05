@@ -17,6 +17,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .row{display:flex;justify-content:space-between;align-items:baseline;line-height:1.2;gap:.4em}#estar{white-space:nowrap}
 .bar{height:calc(var(--u)*2.2);background:#3a0e14;border:calc(var(--u)*.45) solid #f3e6c4;box-shadow:0 0 0 1px #000;margin-top:calc(var(--u)*.6);position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#ffd23a;width:100%}
+.face{height:calc(var(--u)*3.4);width:calc(var(--u)*3.4);image-rendering:pixelated;vertical-align:middle;margin-right:.15em}#eface{margin:0 0 0 .3em;align-self:center}#eface[src=""]{display:none}#lv{display:flex;align-items:center}
 #en .bar i{background:#ff7a3a;left:auto;right:0}#en .bar{margin-left:auto}#estar{color:#ffd23a;letter-spacing:.05em}
 #sc{color:#ffd23a;margin-top:calc(var(--u)*.5);letter-spacing:.1em}
 #msg{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:calc(var(--u)*5.2);color:#fff;text-shadow:3px 3px 0 #a0201a,-1px -1px 0 #000;opacity:0;transition:opacity .3s;letter-spacing:.08em}
@@ -84,7 +85,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
   <div id="cap"></div><div id="skipm">決定ボタンでスキップ</div>
   <div id="hud">
     <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="sc">0000000</div><div id="hi"></div><div id="chain"></div></div>
-    <div id="en"><div class="row"><span id="estar"></span><span id="enm"></span></div><div class="bar" id="ebar"><i id="ehp"></i></div></div>
+    <div id="en"><div class="row"><span id="estar"></span><span id="enm"></span><img id="eface" class="face" alt=""></div><div class="bar" id="ebar"><i id="ehp"></i></div></div>
     <div id="msg"></div>
     <div id="tally"></div>
   </div>
@@ -243,7 +244,7 @@ const THEMES=[
        {p:'hl',sky:null,pw:184,len:920,farB:0,midT:0,ids:['S01','S02'],end:'S03',norain:1,exit:{t:'ladder',x:82},
         barrels:[[250,160,'apple'],[600,150,'coin']]},
        {p:'sh',sky:'dkSky',len:1380,farB:116,midT:-48,midOnce:60,ids:['S01','S02','S03'],end:'S05',bow:1,
-        barrels:[[350,150,'apple'],[800,165,'meat']]}],
+        barrels:[[350,150,'apple'],[800,165,'apple'],[1120,160,'meat']]}],
   walk:[{b:1,a:0,at:250,en:[{k:'punk',s:'R',d:0},{k:'punk',s:'R',d:50},{k:'punk',s:'R',d:100}]},{b:2,a:0,at:700,en:[{k:'knife',s:'R',d:0},{k:'ninja',s:'L',d:50,acro:1}]},{b:4,a:1,at:150,en:[{k:'punk',s:'R',d:0},{k:'punk',s:'L',d:50}]},{b:5,a:1,at:700,en:[{k:'ninja',s:'R',d:0,acro:1},{k:'gun',s:'R',d:50},{k:'knife',s:'L',d:100}]},{b:7,a:2,at:400,en:[{k:'kungfu',s:'L',d:0},{k:'woman',s:'R',d:50,acro:1}]},{b:8,a:3,at:250,en:[{k:'ninja',s:'A',d:0},{k:'punk',s:'R',d:50}]},{b:9,a:3,at:750,en:[{k:'knife',s:'L',d:0},{k:'punk',s:'L',d:50}]}],
   waves:[
    {at:0,en:[{k:'gun',s:'C',d:40},{k:'punk',s:'R',d:130,w:1},{k:'chain',s:'R',d:240,w:2},{k:'gun',s:'R',d:300,w:2}]},
@@ -258,7 +259,7 @@ const THEMES=[
    {at:1060,en:[{k:'anchor',s:'L',d:0,pre:1},{k:'knife',s:'L',d:600},{k:'woman',s:'L',d:1000,acro:1}]}
   ],
   weapons:[[300,160,'pipe'],[1100,150,'knife']],
-  barrels:[[380,160,'apple'],[820,140,'apple'],[1250,165,'coin']]},
+  barrels:[[380,160,'apple'],[820,140,'apple'],[1250,165,'one']]},
  {name:'第4区　貨物エレベーター',kind:'city2',boxk:'drum',len:320,gates:[1,6],maxTok:3,music:'stage4',
   bgs:[{p:'pk',sky:'pkSky',pw:W,len:W,farB:136,midT:0,g:'ul',ids:[],solo:{k:'pkDock',x:120},norain:1,exit:{t:'ramp',x:292,dir:1}},
        {p:'pk',sky:null,pw:184,len:1656,farB:0,midT:0,ids:['S01','S02','S03'],end:'S04',norain:1,exit:{t:'enter',x:134,dir:1},
@@ -1033,6 +1034,18 @@ let KAIN=false,kainOpen=true;
 function unlockKain(){kainOpen=true;try{localStorage.setItem('haito_kain','1')}catch(e){}}
 function saveHi(){if(runMode==='select')return;if(score>hiScore){hiScore=score;try{localStorage.setItem('haito_hi',String(hiScore))}catch(e){}}}
 const hiEl=$('hi'),tallyEl=$('tally'),pauseBtn=$('pausebtn');
+const efaceEl=$('eface');let lvKey='',efKey='';
+// キャラクターの顔（立ち絵の頭の部分を切り出して小さな絵にする）
+const faceCache={};
+function faceURL(e){const mech=e.T&&e.T.mech;let set,pal,fn;
+ if(mech){set=golSet(e);pal={id:'gol'};fn='ready'}
+ else{set=e.art||e.spr;pal=e.pal||{id:'x'};if(e.kind==='hero'){fn=['idle','idle0'].find(n=>SPR.sprites[set]&&SPR.sprites[set][n])}else{const st=e.st,t=e.t,mv=e.move;e.st='idle';e.t=0;e.move=null;try{fn=e.art?midFrame(e):frameOf(e)}catch(x){}e.st=st;e.t=t;e.move=mv}}
+ const k=set+'|'+pal.id+'|'+fn;if(faceCache[k])return faceCache[k];const SS=SPR.sprites[set];if(!SS||!fn||!SS[fn])return '';
+ const c=frameCanvas(set,pal,fn,''),w=c.width,h=c.height;if(!w||!h)return '';let d;try{d=c.getContext('2d').getImageData(0,0,w,h).data}catch(x){return ''}
+ let top=-1;for(let y=0;y<h&&top<0;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){top=y;break}if(top<0)return '';
+ const sz=Math.round(h*(mech?.24:.32));let sx=0,n=0;for(let y=top;y<Math.min(h,top+sz);y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){sx+=x;n++}const cx=n?sx/n+.5:w/2  // 頭の部分の重心を中心にする
+,o=mk(32,32),ox=o.getContext('2d');ox.imageSmoothingEnabled=false;ox.drawImage(c,Math.round(cx-sz/2),top,sz,sz,0,0,32,32);
+ const u=o.toDataURL();faceCache[k]=u;return u}
 const hud=$('hud'),php=$('php'),lv=$('lv'),scEl=$('sc'),enEl=$('en'),enm=$('enm'),ehp=$('ehp'),msgEl=$('msg');
 function showMsg(t,d){msgEl.textContent=t;msgEl.style.fontSize='calc(var(--u)*'+Math.min(5.2,86/t.length).toFixed(2)+')';msgEl.classList.add('on');msgT=d||150}
 function showScreen(html){scr.innerHTML=html;scr.style.display='flex';screenT=0;pad.style.visibility='hidden'}
@@ -1081,7 +1094,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 21時10分版';
+const BUILD='12月5日 21時30分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -2450,9 +2463,9 @@ function updHud(){
  if(score>hiScore)hiEl.textContent='HI '+String(score).padStart(7,'0');else hiEl.textContent='HI '+String(hiScore).padStart(7,'0');
  if(score>=nextExtend){nextExtend=EXTEND.find(v=>v>nextExtend)||Infinity;gainLife(P.x,P.y-60)}
  php.style.width=(P.hp/P.max*100)+'%';php.style.background=P.hp<=30?'#ff4a3a':'#ffd23a';
- lv.textContent='残り '+Math.max(0,lives);{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+WPN[w.type].name+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
+ {const fu=faceURL(P),k=fu.length+'|'+lives;if(k!==lvKey){lvKey=k;lv.innerHTML=(fu?'<img class="face" src="'+fu+'">':'残り ')+'×'+Math.max(0,lives)}}  // 残機は顔×数{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+WPN[w.type].name+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
  const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead);if(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
- if(enemyHudT>0&&lastEnemy){enemyHudT--;enEl.style.opacity=1;enm.textContent=lastEnemy.name;{const e=lastEnemy,hp=Math.max(0,e.hp),n=Math.ceil(e.max/HPU),cur=Math.max(1,Math.ceil(hp/HPU)),rest=hp-(cur-1)*HPU,cap=n>1?HPU:e.max;ebarEl.style.width=(Math.min(e.max,HPU)/HPU*100)+'%';ehp.style.width=(rest/cap*100)+'%';ehp.style.background=LCOL[(cur-1)%LCOL.length];ebarEl.style.background=cur>1?LCOL[(cur-2)%LCOL.length]:'#3a0e14';estarEl.textContent=cur-1>3?'★×'+(cur-1):'★'.repeat(cur-1)}}else enEl.style.opacity=0;
+ if(enemyHudT>0&&lastEnemy){enemyHudT--;enEl.style.opacity=1;enm.textContent=lastEnemy.name;{const fe=lastEnemy,fu=faceURL(fe);if(fu!==efKey){efKey=fu;efaceEl.src=fu}}{const e=lastEnemy,hp=Math.max(0,e.hp),n=Math.ceil(e.max/HPU),cur=Math.max(1,Math.ceil(hp/HPU)),rest=hp-(cur-1)*HPU,cap=n>1?HPU:e.max;ebarEl.style.width=(Math.min(e.max,HPU)/HPU*100)+'%';ehp.style.width=(rest/cap*100)+'%';ehp.style.background=LCOL[(cur-1)%LCOL.length];ebarEl.style.background=cur>1?LCOL[(cur-2)%LCOL.length]:'#3a0e14';estarEl.textContent=cur-1>3?'★×'+(cur-1):'★'.repeat(cur-1)}}else enEl.style.opacity=0;
 }
 
 /* ===== キャラ描画 ===== */
