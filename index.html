@@ -283,7 +283,7 @@ const THEMES=[
   ],
   weapons:[[220,160,'pipe']],
   barrels:[[60,160,'apple']],
-  dropItems:[[7,'apple'],[8,'apple'],[9,'coin'],[11,'apple'],[11,'apple']]},
+  dropItems:[[7,'apple'],[8,'apple'],[9,'coin'],[11,'meat'],[11,'apple']]},
  {name:'第5区　デッドエンド団アジト',kind:'city2',boxk:'vasebox',len:2385,gates:[6,7],maxTok:3,music:'stage5',
   bgs:[{p:'ho',sky:null,pw:159,len:2385,farB:154,midT:0,ids:['S01','S02','S03'],end:'Door0',norain:1,exit:{t:'door',x:109,dir:1}},
        {p:'kr',sky:null,pw:W,len:W,farB:0,midT:0,ids:[],end:'Back',norain:1,fixed:1,exit:{t:'walk',x:300,dir:1},barrels:[[270,160,'apple']]},
@@ -1096,7 +1096,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 23時10分版';
+const BUILD='12月5日 23時20分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1378,7 +1378,8 @@ function breakBarrel(b){if((b.z||0)>6)return;if(!S.fixed&&(b.x<cam-2||b.x>cam+W+
 b.remove=true;{const lk=b.look||(S.fixed?'vase':(BOXK[S.th.boxk||S.th.kind]||'drum'));if(lk==='drum'||lk==='steel')drumBreak();else snd(lk==='vase'?'glass':lk==='crate'?'crate':'box')}shake=2;
  for(let i=0;i<10;i++)parts.push({t:'deb',x:b.x,y:b.y,z:8,vx:(Math.random()-.5)*3,vz:1+Math.random()*2.5,col:rpick(BOXDEB[b.look||(S.fixed?'vase':(BOXK[S.th.boxk||S.th.kind]||'drum'))]||BOXDEB.drum),life:60});
  const isW=WPN[b.item];ents.push({kind:isW?'weapon':'item',type:b.item,x:b.x,y:b.y,z:0,t:0})}
-function pickItem(it){it.remove=true;if(it.type==='apple'||it.type==='meat')snd('paku');else if(it.type!=='one')snd('item');
+function pickItem(it){it.remove=true;if((it.type==='apple'||it.type==='meat')&&P.hp>=P.max){snd('item');score+=1000;popup(it.x,it.y-20,'+1000');return}  // 体力満タンなら点数に
+if(it.type==='apple'||it.type==='meat')snd('paku');else if(it.type!=='one')snd('item');
  if(it.type==='meat'){{const v=Math.round(P.max*.9);P.hp=Math.min(P.max,P.hp+v);popup(it.x,it.y-20,'+'+v)}}
  else if(it.type==='apple'){{const v=Math.round(P.max*.35);P.hp=Math.min(P.max,P.hp+v);popup(it.x,it.y-20,'+'+v)}}
  else if(it.type==='one'){gainLife(it.x,it.y-24)}
@@ -1498,19 +1499,20 @@ function updThrowK(){
 let spNoT=0;
 function doSpecial(){const p=P;
  if(p.hp<=p.max*.1){if(!(spNoT>0)){snd('nosp');showMsg('体力が足りない',50);spNoT=40}return}
- p.hp=Math.max(1,p.hp-Math.ceil(p.max*.1));
+ p.spCost=Math.ceil(p.max*.1);  // 体力は敵に当たったときに減らす
  if(p.heldBy)releasePlayer();
  releaseHeld();
  p.st='special';p.t=0;p.inv=1;p.vx=0;p.hitSet=new Set();snd('special');jvoice('jama');flashT=5;shake=3;
  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;parts.push({t:'deb',x:p.x,y:p.y,z:20,vx:Math.cos(a)*2.5,vz:Math.sin(a)*1.5+1.5,col:rpick(['#ffffff','#7ff0ff','#ffd23a']),life:30})}}
+function spPay(){const p=P;if(p.spCost){p.hp=Math.max(1,p.hp-p.spCost);p.spCost=0}}
 function updSpecial(){const p=P;p.t++;
  if(KAIN){if(p.t===1){p.spd=p.face;snd('swingH');kvoice('haa')}p.face=p.spd;if(p.t<=24){p.x=clamp(p.x+p.spd*4.6,cam+10,cam+W-10);if(p.t%3===0)dust(p.x-p.spd*8,p.y);
-  for(const e of ents){if(e.kind==='enemy'&&vulnerable(e)&&!p.hitSet.has(e)&&Math.abs(e.x-p.x)<=26+(e.T.rad||0)&&Math.abs(e.y-p.y)<=14+(e.T.rad?4:0)){p.hitSet.add(e);hurtEnemy(e,16,'heavy',p.spd,0)}else if(e.kind==='barrel'&&!e.remove&&Math.abs(e.x-p.x)<=26&&Math.abs(e.y-p.y)<=14)breakBarrel(e)}}
+  for(const e of ents){if(e.kind==='enemy'&&vulnerable(e)&&!p.hitSet.has(e)&&Math.abs(e.x-p.x)<=26+(e.T.rad||0)&&Math.abs(e.y-p.y)<=14+(e.T.rad?4:0)){p.hitSet.add(e);spPay();hurtEnemy(e,16,'heavy',p.spd,0)}else if(e.kind==='barrel'&&!e.remove&&Math.abs(e.x-p.x)<=26&&Math.abs(e.y-p.y)<=14)breakBarrel(e)}}
   if(p.t>=32){p.st='idle';p.t=0;p.inv=20}return}
  if(p.t%4===0)p.face=-p.face;
  if(p.t>=3&&p.t<=30&&p.t%6===3){
   for(const e of ents){
-   if(e.kind==='enemy'&&vulnerable(e)&&!p.hitSet.has(e)&&Math.abs(e.x-p.x)<=46+(e.T.rad||0)&&Math.abs(e.y-p.y)<=16+(e.T.rad?4:0)){p.hitSet.add(e);hurtEnemy(e,14,'heavy',e.x>=p.x?1:-1,0)}
+   if(e.kind==='enemy'&&vulnerable(e)&&!p.hitSet.has(e)&&Math.abs(e.x-p.x)<=46+(e.T.rad||0)&&Math.abs(e.y-p.y)<=16+(e.T.rad?4:0)){p.hitSet.add(e);spPay();hurtEnemy(e,14,'heavy',e.x>=p.x?1:-1,0)}
    else if(e.kind==='barrel'&&!e.remove&&Math.abs(e.x-p.x)<=46&&Math.abs(e.y-p.y)<=16)breakBarrel(e);
   }}
  if(p.t>=36){p.st='idle';p.t=0;p.inv=20}}
