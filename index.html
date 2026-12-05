@@ -204,15 +204,15 @@ function frameCanvas(set,pal,fname,mode){
 /* ===== データ ===== */
 const THEMES=[
  {name:'第1区　繁華街',kind:'city2',len:1844,gateAt:4,maxTok:2,music:'stage1',
-  walk:[{b:1,a:0,at:300,en:[{k:'punk',s:'C',d:0}]},{b:2,a:0,at:750,en:[{k:'punk',s:'C',d:0},{k:'punk',s:'C',d:40}]},{b:3,a:0,at:1050,en:[{k:'punk',s:'C',d:0},{k:'chain',s:'C',d:40}]},{b:4,a:1,at:200,en:[{k:'punk',s:'C',d:0}]},{b:5,a:1,at:800,en:[{k:'knife',s:'C',d:0},{k:'punk',s:'C',d:40}]},{b:6,a:1,at:1150,en:[{k:'punk',s:'R',d:0},{k:'woman',s:'R',d:50}]}],
+  walk:[{b:1,a:0,at:300,en:[{k:'punk',s:'C',d:0}]},{b:2,a:0,at:750,en:[{k:'punk',s:'C',d:0},{k:'punk',s:'C',d:40}]},{b:3,a:0,at:1050,en:[{k:'punk',s:'C',d:0},{k:'chain',s:'C',d:40}]},{b:4,a:1,at:200,en:[{k:'punk',s:'C',d:0}]},{b:5,a:1,at:800,en:[{k:'knife',s:'C',d:0},{k:'punk',s:'C',d:40}]},{b:6,a:1,at:1150,en:[{k:'punk',s:'R',d:0},{k:'woman',s:'R',d:50,acro:1}]}],
   waves:[
    {at:0,en:[{k:'punk',s:'C',d:30},{k:'punk',s:'R',d:90},{k:'punk',s:'R',d:150,w:1},{k:'punk',s:'C',d:220,w:1}]},
    {at:380,en:[{k:'punk',s:'R',d:0},{k:'punk',s:'C',d:40},{k:'chain',s:'R',d:120,w:1},{k:'punk',s:'C',d:180,w:1},{k:'punk',s:'R',d:240,w:1}]},
    {at:800,en:[{k:'knife',s:'C',d:0},{k:'punk',s:'C',d:60,w:1},{k:'punk',s:'R',d:110},{k:'knife',s:'C',d:200,w:1},{k:'punk',s:'R',d:260,w:1}]},
    {at:1524,en:[{k:'brute',s:'G',d:0,name:'ドーザ',hp:150},{k:'chain',s:'L',d:240}]},
-   {at:300,en:[{k:'woman',s:'R',d:0},{k:'woman',s:'R',d:40},{k:'punk',s:'C',d:120,w:1},{k:'chain',s:'C',d:200,w:1},{k:'punk',s:'R',d:260,w:1}]},
-   {at:900,en:[{k:'knife',s:'C',d:0},{k:'knife',s:'R',d:50},{k:'woman',s:'L',d:110},{k:'punk',s:'C',d:200,w:1},{k:'punk',s:'L',d:250},{k:'woman',s:'C',d:320,w:1},{k:'knife',s:'R',d:380,w:1}]},
-   {at:1524,en:[{k:'hammer',s:'A',d:60},{k:'punk',s:'L',d:500},{k:'woman',s:'L',d:900}]}
+   {at:300,en:[{k:'woman',s:'R',d:0,acro:1},{k:'woman',s:'R',d:40,acro:1},{k:'punk',s:'C',d:120,w:1},{k:'chain',s:'C',d:200,w:1},{k:'punk',s:'R',d:260,w:1}]},
+   {at:900,en:[{k:'knife',s:'C',d:0},{k:'knife',s:'R',d:50},{k:'woman',s:'L',d:110,acro:1},{k:'punk',s:'C',d:200,w:1},{k:'punk',s:'L',d:250},{k:'woman',s:'R',d:320,w:1,acro:1},{k:'knife',s:'R',d:380,w:1}]},
+   {at:1524,en:[{k:'hammer',s:'A',d:60},{k:'punk',s:'L',d:500},{k:'woman',s:'L',d:900,acro:1}]}
   ],
   weapons:[[900,150,'pipe']],
   barrels:[[330,150,'coin'],[700,165,'apple'],[1150,145,'knife'],[1640,160,'apple']],
@@ -229,7 +229,7 @@ const THEMES=[
    {at:1520,en:[{k:'sumo',s:'R',d:0,name:'大岩',hp:150},{k:'kungfu',s:'L',d:120}]},
    {at:300,en:[{k:'guard',s:'R',d:0},{k:'chain',s:'R',d:40},{k:'chain',s:'R',d:90},{k:'bike',s:'L',d:200,w:2},{k:'kungfu',s:'R',d:260,w:1},{k:'punk',s:'L',d:320,w:1}]},
    {at:900,en:[{k:'kungfu',s:'R',d:0},{k:'kungfu',s:'L',d:40},{k:'knife',s:'R',d:100},{k:'bike',s:'L',d:200,w:2},{k:'bike',s:'R',d:260},{k:'guard',s:'R',d:320,w:1},{k:'chain',s:'L',d:380,w:1}]},
-   {at:1520,en:[{k:'bull',s:'R',d:60},{k:'kungfu',s:'L',d:600},{k:'woman',s:'L',d:1000}]}
+   {at:1520,en:[{k:'bull',s:'R',d:60},{k:'kungfu',s:'L',d:600},{k:'woman',s:'L',d:1000,acro:1}]}
   ],
   weapons:[[250,150,'pipe']],
   barrels:[[350,160,'apple'],[880,140,'apple'],[1300,165,'one'],[1450,150,'apple']],
@@ -248,13 +248,13 @@ const THEMES=[
   waves:[
    {at:0,en:[{k:'gun',s:'C',d:40},{k:'punk',s:'R',d:130,w:1},{k:'punk',s:'R',d:180}]},
    {at:450,en:[{k:'gun',s:'D',d:0},{k:'kungfu',s:'C',d:40},{k:'chain',s:'R',d:100},{k:'punk',s:'R',d:200,w:1}]},
-   {at:900,en:[{k:'knife',s:'R',d:0},{k:'knife',s:'R',d:40},{k:'kungfu',s:'C',d:90},{k:'woman',s:'L',d:160,w:2},{k:'gun',s:'D',d:240,w:1},{k:'punk',s:'R',d:300,w:1}]},
+   {at:900,en:[{k:'knife',s:'R',d:0},{k:'knife',s:'R',d:40},{k:'kungfu',s:'C',d:90},{k:'woman',s:'L',d:160,w:2,acro:1},{k:'gun',s:'D',d:240,w:1},{k:'punk',s:'R',d:300,w:1}]},
    {at:1336,en:[{k:'brute',s:'D',d:0,name:'バルク',hp:150,tackleFirst:1},{k:'brute',s:'L',d:90,name:'ゴンゾ',hp:150,tackleFirst:1}]},
-   {at:300,en:[{k:'ninja',s:'A',d:30},{k:'ninja',s:'A',d:130,w:1},{k:'knife',s:'R',d:170},{k:'gun',s:'R',d:240,w:1}]},
-   {at:1060,en:[{k:'ninja',s:'A',d:0},{k:'ninja',s:'A',d:50},{k:'gun',s:'R',d:100},{k:'knife',s:'L',d:200,w:1}]},
+   {at:300,en:[{k:'ninja',s:'A',d:30},{k:'ninja',s:'R',d:130,w:1,acro:1},{k:'knife',s:'R',d:170},{k:'gun',s:'R',d:240,w:1}]},
+   {at:1060,en:[{k:'ninja',s:'R',d:0,acro:1},{k:'ninja',s:'L',d:50,acro:1},{k:'gun',s:'R',d:100},{k:'knife',s:'L',d:200,w:1}]},
    {at:250,en:[{k:'bomber',s:'R',d:20},{k:'punk',s:'R',d:140,w:1},{k:'punk',s:'L',d:190}]},
-   {at:600,en:[{k:'bomber',s:'R',d:0},{k:'guard',s:'L',d:40},{k:'woman',s:'R',d:100},{k:'kungfu',s:'L',d:200,w:1}]},
-   {at:500,en:[{k:'ninja',s:'A',d:20},{k:'ninja',s:'A',d:60},{k:'kungfu',s:'R',d:110},{k:'knife',s:'L',d:160},{k:'gun',s:'R',d:240,w:1},{k:'ninja',s:'A',d:300,w:1}]},
+   {at:600,en:[{k:'bomber',s:'R',d:0},{k:'guard',s:'L',d:40},{k:'woman',s:'R',d:100,acro:1},{k:'kungfu',s:'L',d:200,w:1}]},
+   {at:500,en:[{k:'ninja',s:'A',d:20},{k:'ninja',s:'L',d:60,acro:1},{k:'kungfu',s:'R',d:110},{k:'knife',s:'L',d:160},{k:'gun',s:'R',d:240,w:1},{k:'ninja',s:'R',d:300,w:1,acro:1}]},
    {at:1060,en:[{k:'anchor',s:'R',d:60},{k:'knife',s:'L',d:600},{k:'chain',s:'L',d:1000}]}
   ],
   weapons:[[300,160,'pipe'],[1100,150,'knife']],
@@ -268,7 +268,7 @@ const THEMES=[
   waves:[
    {at:0,en:[{k:'guard',s:'R',d:40},{k:'guard',s:'R',d:90},{k:'bomber',s:'R',d:180,w:1}]},
    {at:0,en:[{k:'guard',s:'R',d:40},{k:'brute',s:'R',d:100},{k:'punk',s:'R',d:200,w:1},{k:'punk',s:'R',d:250}]},
-   {at:450,en:[{k:'gun',s:'R',d:0},{k:'gun',s:'L',d:40},{k:'guard',s:'R',d:100},{k:'ninja',s:'A',d:200,w:2},{k:'knife',s:'R',d:260,w:2},{k:'guard',s:'L',d:320,w:1}]},
+   {at:450,en:[{k:'gun',s:'R',d:0},{k:'gun',s:'L',d:40},{k:'guard',s:'R',d:100},{k:'ninja',s:'R',d:200,w:2,acro:1},{k:'knife',s:'R',d:260,w:2},{k:'guard',s:'L',d:320,w:1}]},
    {at:900,en:[{k:'brute',s:'R',d:0},{k:'bomber',s:'L',d:50},{k:'bomber',s:'R',d:100},{k:'knife',s:'L',d:200,w:2},{k:'punk',s:'R',d:260,w:2},{k:'chain',s:'L',d:320,w:1}]},
    {at:1336,en:[{k:'sumo',s:'D',buttAfter:1,d:30,name:'大岩'},{k:'sumo',s:'L',butt:1,d:150,name:'大岩'}]},
    {at:1336,en:[{k:'sumo',s:'D',buttAfter:1,d:30,name:'雷電'},{k:'sumo',s:'L',butt:1,d:150,name:'黒潮'}]},
@@ -286,9 +286,9 @@ const THEMES=[
   bgs:[{p:'ho',sky:null,pw:159,len:2385,farB:154,midT:0,ids:['S01','S02','S03'],end:'Door0',norain:1,exit:{t:'door',x:109,dir:1}},
        {p:'kr',sky:null,pw:W,len:W,farB:0,midT:0,ids:[],end:'Back',norain:1,fixed:1,exit:{t:'walk',x:300,dir:1},barrels:[[270,160,'apple']]},
        {p:'bs',sky:null,pw:W,len:W,farB:0,midT:0,ids:[],end:'Back',norain:1,fixed:1,barrels:[[50,160,'meat'],[270,160,'apple']]}],
-  walk:[{b:1,a:0,at:250,en:[{k:'kungfu',s:'R',d:0},{k:'punk',s:'R',d:50}]},{b:2,a:0,at:650,en:[{k:'ninja',s:'A',d:0},{k:'ninja',s:'A',d:40}]},{b:3,a:0,at:1100,en:[{k:'punk',s:'R',d:0},{k:'knife',s:'R',d:50}]},{b:4,a:0,at:1500,en:[{k:'gun',s:'R',d:0},{k:'woman',s:'R',d:50}]},{b:5,a:0,at:1900,en:[{k:'ninja',s:'A',d:0},{k:'guard',s:'R',d:50}]}],
+  walk:[{b:1,a:0,at:250,en:[{k:'kungfu',s:'R',d:0},{k:'punk',s:'R',d:50}]},{b:2,a:0,at:650,en:[{k:'ninja',s:'R',d:0,acro:1},{k:'ninja',s:'L',d:40,acro:1}]},{b:3,a:0,at:1100,en:[{k:'punk',s:'R',d:0},{k:'knife',s:'R',d:50}]},{b:4,a:0,at:1500,en:[{k:'gun',s:'R',d:0},{k:'woman',s:'R',d:50,acro:1}]},{b:5,a:0,at:1900,en:[{k:'ninja',s:'A',d:0},{k:'guard',s:'R',d:50}]}],
   waves:[
-   {at:0,en:[{k:'gun',s:'R',d:60},{k:'ninja',s:'A',d:110},{k:'ninja',s:'A',d:150},{k:'guard',s:'R',d:240,w:1},{k:'knife',s:'L',d:300,w:2},{k:'punk',s:'R',d:360,w:1}]},
+   {at:0,en:[{k:'gun',s:'R',d:60},{k:'ninja',s:'R',d:110,acro:1},{k:'ninja',s:'L',d:150,acro:1},{k:'guard',s:'R',d:240,w:1},{k:'knife',s:'L',d:300,w:2},{k:'punk',s:'R',d:360,w:1}]},
    {at:400,en:[{k:'kungfu',s:'R',d:0},{k:'kungfu',s:'L',d:40},{k:'knife',s:'R',d:100},{k:'bomber',s:'L',d:200,w:2},{k:'guard',s:'R',d:260,w:2},{k:'gun',s:'L',d:320,w:1}]},
    {at:850,en:[{k:'hammerL',s:'R',d:60},{k:'punk',s:'L',d:120},{k:'knife',s:'R',d:240},{k:'chain',s:'L',d:360}]},
    {at:1250,en:[{k:'bullL',s:'R',d:60},{k:'gun',s:'L',d:120},{k:'guard',s:'R',d:240},{k:'punk',s:'L',d:360}]},
@@ -1079,7 +1079,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 9時30分版';
+const BUILD='12月5日 9時55分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1259,7 +1259,7 @@ function weightOf(e){return isGiant(e)?2.2:(WEIGHT[e.type]||1)}
 function hoff(e){return 13+(isGiant(e)?10:0)}
 function isBoss(e){return !!(e.T&&(e.T.giant||e.T.rival)&&!e.T.mini)}
 function inBox(a,b,x0,x1,dyT){const dx=(b.x-a.x)*a.face;return dx>=x0&&dx<=x1&&Math.abs(b.y-a.y)<=dyT&&b.z<24}
-function vulnerable(e){if(e.type==='bike')return !e.dead;if(isGiant(e))return !e.dead&&!['down','getup','thrown','grabbed'].includes(e.st);return !e.dead&&e.inv<=0&&!['air','down','getup','dying','thrown','grabbed','emerge','perch','drop','hide'].includes(e.st)}
+function vulnerable(e){if(e.type==='bike')return !e.dead;if(isGiant(e))return !e.dead&&!['down','getup','thrown','grabbed'].includes(e.st);return !e.dead&&e.inv<=0&&!['air','down','getup','dying','thrown','grabbed','emerge','perch','drop','hide','acro'].includes(e.st)}
 function tokens(){let n=0;for(const e of ents)if(e.kind==='enemy'&&e.token&&!e.dead)n++;return n}
 function updDoors(){if(S&&S.doors)for(const d of S.doors)if(d.open>0)d.open--}
 function spark(x,y,big){parts.push({t:'spark',x,y,life:big?10:7,max:big?10:7,big})}
@@ -1595,7 +1595,9 @@ function spawnEnemy(o){
  {const AM={'大岩':'smO','雷電':'smR','黒潮':'smK','ゴンゾ':'bruteC','バルク':'bruteB','ドーザ':'bruteA','ユカ':'gyaruY','リリ':'gyaruR','サユ':'gyaruS','ザック':'punkZ','レイ':'punkR','ジミー':'punkJ','トニー':'punkT','マルコ':'chainM','影丸':'ninK','疾風':'ninH','紅蓮':'ninG','ボルト':'guardB','ダンテ':'guardD','ゴードン':'guardG','ダイナ':'bombD','ボマー':'bombB','ヒューズ':'bombH','ロン':'kfR','フェイ':'kfF','チェン':'kfC','ヴィト':'gunV','カルロ':'gunC','ルチアーノ':'gunL','スピード':'riderS','ジェット':'riderJ','ディエゴ':'chainD','ブッチ':'chainB','キリ':'knifeK','ジャック':'knifeJ','ルーク':'knifeL'};if((T.spr==='sumo'||T.spr==='brute'||T.spr==='woman'||T.spr==='punk'||T.spr==='knife'||T.spr==='gang'||T.spr==='mafia'||T.spr==='kungfu'||T.spr==='bomber'||T.spr==='guard'||T.spr==='ninja'||o.k==='rider')&&SPR.sprites[AM[e.name]]){e.art=AM[e.name];if(o.k==='rider'){e.noKnife=1;e.ew=null}}}
  if(o.buttAfter)e.buttAfter=1;
  if(o.tackleFirst)e.tackleFirst=1;
- if(o.name&&T.big)e.aggr=1;  // 中ボスの大男・力士は積極的に攻める  // 近づいたら、まずタックル
+ if(o.name&&T.big)e.aggr=1;
+ // アクロバティックな登場（ギャルは側転、忍者は連続ジャンプ）。端から入ってくるときだけ
+ if(o.acro&&(e.type==='woman'||e.type==='ninja')&&(o.s==='R'||o.s==='L'||o.s==='D')&&e.st==='walk'){e.st='acro';e.t=0;e.acroN=0;e.face=P.x>=e.x?1:-1;e.y=clamp(P.y+(Math.random()*16-8),GY0,GY1);manYell(e)}  // 中ボスの大男・力士は積極的に攻める  // 近づいたら、まずタックル
  if(o.butt){e.y=clamp(P?P.y:150,GY0+4,GY1-4);e.face=-side;e.st='atk';e.t=0;e.dash=true;e.hitDone=false;e.dashTo=100;snd('whiff')}  // 画面の外から、ぶちかましで登場
  ents.push(e);
  if(o.msg)showMsg(o.msg,170);
@@ -1758,7 +1760,16 @@ function doMove(e){const p=P,A=e.T.atk;
 }
 // バイカーが拾った武器の攻撃
 const RWA={pipe:{wind:16,act:8,rec:24,r0:6,range:38,dmg:12,heavy:1},nunchaku:{wind:16,act:8,rec:24,r0:6,range:44,dmg:10},knife:{wind:10,act:6,rec:18,r0:4,range:28,dmg:9}};
+// 登場の動き：側転（ギャル）／連続ジャンプ（忍者）。終わるまでは無敵
+function acroStep(e){const nin=e.type==='ninja',p=P;
+ if(e.z<=0&&e.vz<=0){
+  const inside=e.x>cam+36&&e.x<cam+W-36,near=Math.abs(p.x-e.x)<(nin?60:70);
+  if(e.acroN>=(nin?4:3)||(inside&&(near||e.acroN>=2))){e.z=0;e.vz=0;e.vx=0;e.st='idle';e.t=0;e.cool=nin?6:10;e.face=p.x>=e.x?1:-1;dust(e.x,e.y);return}
+  e.acroN++;e.t=0;e.face=p.x>=e.x?1:-1;e.vz=nin?2.5:2.1;e.vx=e.face*(nin?3.6:2.6);if(e.acroN>1)snd('whiff');if(nin&&e.acroN>1)dust(e.x,e.y)}
+ e.t++;e.x+=e.vx;e.z+=e.vz;e.vz-=nin?.24:.2;if(e.z<=0){e.z=0}
+ e.y+=clamp(p.y-e.y,-.6,.6);e.y=clamp(e.y,GY0,GY1);if(e.flash>0)e.flash--}
 function updEnemy(e){
+ if(e.st==='acro'){acroStep(e);return}
  if(e.st==='drop'){e.t++;e.vz-=.22;e.z+=e.vz;if(e.flash>0)e.flash--;if(e.z<=0){e.z=0;e.vz=0;e.st=isGiant(e)?'idle':'walk';e.t=0;dust(e.x,e.y);snd('thud');if(isGiant(e)){shake=9;snd('boom');for(let k=0;k<3;k++)dust(e.x+(k-1)*22,e.y)}}return}
  if(e.type==='bike'){updBike(e);return}
  if(isGiant(e)){const n0=fx.length;AOEMINI=!!e.T.mini;updGiant(e);AOEMINI=false;for(let i=n0;i<fx.length;i++){fx[i].boss=1;if(e.T.mini)fx[i].mini=1}return}
@@ -2546,7 +2557,7 @@ function frameOf(e){
   case 'pick':return 'crouch';
   case 'drop':return 'jump';
   case 'walk':case 'emerge':return 'walk'+(((t/6)|0)%4);
-  case 'leap':case 'flip':return 'jump';
+  case 'leap':case 'flip':case 'acro':return 'jump';
   case 'fkick':return 'jkick';
   case 'nthrow':return t<10?'raise':'jab';
   case 'perch':return t>30?'crouch':'idle'+((t>>3)&1);
@@ -2569,6 +2580,7 @@ function frameOf(e){
 }
 // 力士・大男の新しい絵のコマ割り
 function gyaruFrame(e){const t=e.t,st=e.st;
+ if(st==='acro'){const k=e.vz>.8?0:(e.vz>-.8?1:2);return ['cw1','cw2','cw3'][k]}
  switch(st){
   case 'walk':case 'emerge':return 'w'+(((t/8)|0)%4);
   case 'wind':return 'knee';
@@ -2711,6 +2723,7 @@ function sumoFrame(e){const t=e.t,st=e.st;
   case 'dying':return t<8?'hit':(t<20?'air':'down');
   default:return 'idle'}}
 function ninjaFrame(e){const t=e.t,st=e.st;
+ if(st==='acro')return e.vz>0?'j0':'j1';
  switch(st){
   case 'walk':case 'emerge':return 'k'+(((t/9)|0)%4);
   case 'wind':return 's0';
