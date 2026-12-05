@@ -1097,7 +1097,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月6日 7時50分版';
+const BUILD='12月6日 8時05分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1117,10 +1117,9 @@ function helpHTML(){
  const combo=['jab','straight','upper','sobat'].map((f,i)=>img('c'+i,[hr(f,16)],46,68)).join('<span class="ha">▶</span>');
  let h='<div class="hg">';
  h+=card('移動',img('mv',[hr('walk1',22)],44,68),MV);
- h+=card('必殺技',img('sp',[hr('spin0',22)],44,68),SP,'無敵の回転攻撃。囲まれた時やつかまれた時の脱出に。体力を10%使い、10%以下では出せない');
+ h+=card('必殺技',img('sp',[hr('spin0',22)],44,68),SP,'無敵の回転攻撃。囲まれた時やつかまれた時の脱出に。敵に当たると体力を8%使う。8%以下では出せない');
  h+=card('連続技','<div class="hrow">'+combo+'</div>',P+P+P+P,'当て続けると ジャブ→ストレート→アッパー→ソバット',1);
  h+=card('飛び蹴り',img('jk',[hr('jump',14),hr('jkick',44,{z:12})],70,62),J+'<span class="hp">→</span>'+P,'バイクも叩き落とせる');
- h+=card('後ろ攻撃',img('bk',[en('hurt',10,{flip:0}),hr('belbow',44)],64,68),P+'<span class="hp">＋</span>'+J+'<span class="hd">同時</span>'+(T?'':'<span class="hd">または</span>'+k('B')));
  h+=card('つかむ',img('gr',[hr('grab',20),en('grabbed',36)],60,68),'敵に向かって歩く');
  h+=card('武器',img('wp',[hr('pick',16),hr('slash',48)],74,68),'<span class="hl">拾う</span>近くで'+P+'<br><span class="hl">投げる</span>'+SP,'ナイフ・鉄パイプ・チェーン。殴った敵は一撃で倒れる。食べ物やお金も、上に立ってパンチで拾う');
  h+=card('投げる（つかんだまま）','<div class="hrow">'+img('tp',[hr('throw',22)],46,68)+img('kn',[hr('knee',20),en('grabbed',35)],54,68)+'</div>',
@@ -1499,8 +1498,8 @@ function updThrowK(){
 }
 let spNoT=0;
 function doSpecial(){const p=P;
- if(p.hp<=p.max*.1){if(!(spNoT>0)){snd('nosp');showMsg('体力が足りない',50);spNoT=40}return}
- p.spCost=Math.ceil(p.max*.1);  // 体力は敵に当たったときに減らす
+ if(p.hp<=p.max*.08){if(!(spNoT>0)){snd('nosp');showMsg('体力が足りない',50);spNoT=40}return}
+ p.spCost=Math.ceil(p.max*.08);  // 体力は敵に当たったときに減らす
  if(p.heldBy)releasePlayer();
  releaseHeld();
  p.st='special';p.t=0;p.inv=1;p.vx=0;p.hitSet=new Set();snd('special');jvoice('jama');flashT=5;shake=3;
@@ -1545,13 +1544,12 @@ function updPlayer(){
   case 'idle':case 'walk':
    if(mx||my){p.x+=mx*(KAIN?1.5:1.3);p.y+=my*(KAIN?.95:.85);if(mx)p.face=mx;if(p.st!=='walk'){p.st='walk';p.t=0}p.t++}else{if(p.st!=='idle'){p.st='idle';p.t=0}p.t++}
    if(clearT<=0){
-    if((PR.j&&(PR.p||IN.p))||(PR.p&&IN.j)||PR.b)startBack();
-    else if(PR.j)startJump(mx,my);
+    if(PR.j)startJump(mx,my);  // 後ろ攻撃はなし
     else if(PR.p){const it=nearItem(),bm=it?null:nearBomb(),w=it||bm?null:nearWeapon();if(it){pickItem(it);p.st='pick';p.t=0}else if(bm)pickBomb(bm);else if(w)pickWeapon(w);else if(p.weapon&&p.weapon.type==='bomb')throwWeapon();else if(p.weapon)startWeaponAtk();else startPunch()}
     else checkAutoGrab(mx,my);
    }
    break;
-  case 'jump':if(p.t<=3&&PR.p&&clearT<=0){startBack();break}updJump();break;
+  case 'jump':updJump();break;
   case 'back':updBack();break;
   case 'land':p.t++;if(p.t>=5){p.st='idle';p.t=0}break;
   case 'pick':p.t++;if(p.t>=8){p.st='idle';p.t=0}break;
@@ -1563,7 +1561,7 @@ function updPlayer(){
    if(PR.p&&p.t>w.act+2)p.buf=1;
    if(p.t>=w.dur2){p.st='idle';p.t=0;if(p.buf){p.buf=0;if(p.weapon)startWeaponAtk()}}
    break}
-  case 'punch':{if(p.t<=3&&PR.j&&clearT<=0){startBack();break}p.t++;const k=p.pk,big=k===3,act=(KAIN?[3,3,4,6]:[4,4,5,8])[k],dur=(KAIN?[9,9,11,20]:[12,12,14,26])[k];
+  case 'punch':{p.t++;const k=p.pk,big=k===3,act=(KAIN?[3,3,4,6]:[4,4,5,8])[k],dur=(KAIN?[9,9,11,20]:[12,12,14,26])[k];
    if(p.t===act){hitSnd=big?'punchH':'punch';const ph=playerAttack(4,[KAIN?40:46,43,41,KAIN?54:49][k],10,(KAIN?[5,6,8,12]:[8,9,11,18])[k],big?'heavy':'light',.25);hitSnd=null;if(ph){p.landed=true}else p.landed=false}
    if(PR.p&&p.t>3)p.buf=1;
    if(p.t>=dur){p.st='idle';p.t=0;p.comboT=24;if(p.buf){p.buf=0;startPunch()}}
