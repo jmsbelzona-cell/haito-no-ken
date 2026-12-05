@@ -12,14 +12,14 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 #c{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 #hud{position:absolute;inset:0;pointer-events:none;font-size:calc(var(--u)*3);text-shadow:2px 2px 0 #000;display:none}
 #pl{position:absolute;left:2.5%;top:3%;width:36%}
-#en{position:absolute;right:2.5%;top:10%;width:30%;text-align:right;opacity:0;transition:opacity .2s}
+#en{position:absolute;right:2.5%;top:3%;width:30%;text-align:right;opacity:0;transition:opacity .2s}
 #wp{display:flex;align-items:center;gap:.3em;min-height:1.2em;line-height:1.2;margin-top:calc(var(--u)*.5)}#wp b{font-weight:normal}#wp .pips{display:flex;gap:1px}#wp .pips i{display:block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.6);background:#ffd23a;box-shadow:1px 1px 0 #000}#wp .pips i.e{background:#3a3440}#wp .pips i.lo{background:#ff4a3a}
 .row{display:flex;justify-content:space-between;align-items:baseline;line-height:1.2;gap:.4em}#estar{white-space:nowrap}
 .bar{height:calc(var(--u)*2.2);background:#3a0e14;border:calc(var(--u)*.45) solid #f3e6c4;box-shadow:0 0 0 1px #000;margin-top:calc(var(--u)*.6);position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#ffd23a;width:100%}
 .face{height:calc(var(--u)*3.4);width:calc(var(--u)*3.4);image-rendering:pixelated;vertical-align:middle;margin-right:.15em}#eface{margin:0 0 0 .3em;align-self:center}#eface[src=""]{display:none}#lv{display:flex;align-items:center}#en .row{justify-content:flex-end}
 #en .bar i{background:#ff7a3a;left:auto;right:0}#en .bar{margin-left:auto}#estar{color:#ffd23a;letter-spacing:.05em}
-#scbox{position:absolute;left:50%;top:7%;transform:translateX(-50%);text-align:center;white-space:nowrap}#sc{color:#ffd23a;letter-spacing:.1em}
+#scbox{position:absolute;left:50%;top:3%;transform:translateX(-50%);text-align:center;white-space:nowrap}#sc{color:#ffd23a;letter-spacing:.1em}
 #msg{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:calc(var(--u)*5.2);color:#fff;text-shadow:3px 3px 0 #a0201a,-1px -1px 0 #000;opacity:0;transition:opacity .3s;letter-spacing:.08em}
 #msg.on{opacity:1}
 #screen{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,4,14,.86);text-align:center;padding:4vh 6vw;box-sizing:border-box;font-size:clamp(14px,min(4.2vw,3.6vh),22px);line-height:1.75}
@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .b{width:var(--bs,60px);height:var(--bs,60px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs,60px)*.23);white-space:nowrap;color:#fff;border:3px solid rgba(255,255,255,.45);text-shadow:1px 1px 0 #000;touch-action:none}
 .b.on{transform:scale(.9);filter:brightness(1.5)}
 .b[data-k=p]{background:#b8302a}.b[data-k=j]{background:#2a8a4a}.b[data-k=s]{background:#c89a1a}
-#pausebtn{position:fixed;top:4px;right:6px;z-index:30;font-size:13px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;display:none}
+#pausebtn{pointer-events:auto;display:none;margin:calc(var(--u)*.6) auto 0;width:max-content;font-size:calc(var(--u)*2);text-shadow:none;padding:2px 9px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;display:none}
 #tally{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:calc(var(--u)*3.6);line-height:1.6;color:#fff;text-shadow:2px 2px 0 #000;display:none}
 #hi{color:#c8c0e0;font-size:.8em;letter-spacing:.1em}#chain{color:#ffd23a;font-size:1.1em;font-weight:bold;text-shadow:2px 2px 0 #a0201a;min-height:1.3em}
 #mute{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:30;font-size:13px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer}
@@ -85,7 +85,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
   <div id="cap"></div><div id="skipm">決定ボタンでスキップ</div>
   <div id="hud">
     <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="chain"></div></div>
-    <div id="scbox"><div id="hi"></div><div id="sc">0000000</div></div>
+    <div id="scbox"><div id="hi"></div><div id="sc">0000000</div><div id="pausebtn">一時停止</div></div>
     <div id="en"><div class="row"><span id="estar"></span><span id="enm"></span><img id="eface" class="face" alt=""></div><div class="bar" id="ebar"><i id="ehp"></i></div></div>
     <div id="msg"></div>
     <div id="tally"></div>
@@ -93,7 +93,6 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 </div>
 <div id="screen"></div>
 <div id="mute">♪ 音楽：オン</div>
-<div id="pausebtn">一時停止</div>
 <div id="pad">
   <div id="stick"><div id="knob"></div></div>
   <div id="btns">
@@ -963,7 +962,8 @@ setInterval(()=>{if(AC&&AC.state!=='running'&&!paused&&!document.hidden&&(frame%
  if(!AC||!mTrack||AC.state!=='running')return;const sd=60/mTrack.bpm/4;if(mNext<AC.currentTime-.2)mNext=AC.currentTime+.05;
  while(mNext<AC.currentTime+.15){try{playStep(mTrack,mStep,mNext,sd)}catch(e){}mStep++;mNext+=sd}},30);
 const muteEl=$('mute');
-muteEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();musOn=!musOn;if(musGain)musGain.gain.value=musOn?1:0;muteEl.textContent='♪ 音楽：'+(musOn?'オン':'オフ')});
+function toggleMus(){initAudio();musOn=!musOn;if(musGain)musGain.gain.value=musOn?1:0;muteEl.textContent='♪ 音楽：'+(musOn?'オン':'オフ')}
+muteEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleMus()});
 
 /* ===== 入力 ===== */
 const KEYS=['l','r','u','d','p','j','s','start','b','pause'];
@@ -1095,7 +1095,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 22時50分版';
+const BUILD='12月5日 23時00分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -2404,8 +2404,9 @@ function updParts(){
  parts=parts.filter(q=>q.life>0);
  if(S)for(const f of S.fires){const sx=f.x-cam;if(sx>-20&&sx<W+20&&Math.random()<.12)parts.push({t:'emb',x:f.x+3+Math.random()*6,y:f.y-20,vx:(Math.random()-.5)*.3,vy:-.3-Math.random()*.5,life:40+(Math.random()*40|0)})}
 }
+function showPause(){showScreen('<div class="big">一時停止中</div>'+menuHTML([{label:'再開',act:togglePause},{label:'♪ 音楽：'+(musOn?'オン':'オフ'),act:()=>{toggleMus();showPause()}},{label:'タイトルに戻る',act:quitToTitle}]))}  // 音楽の切り替えは一時停止の中で
 function togglePause(){
- if(!paused){paused=true;screenT=0;menuSel=0;showScreen('<div class="big">一時停止中</div>'+menuHTML([{label:'再開',act:togglePause},{label:'タイトルに戻る',act:quitToTitle}]));if(AC&&AC.state==='running')AC.suspend()}
+ if(!paused){paused=true;screenT=0;menuSel=0;showPause();if(AC&&AC.state==='running')AC.suspend()}
  else{paused=false;hideScreen();if(AC)AC.resume()}
 }
 pauseBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(mode==='play')latch.pause=1});
@@ -2460,7 +2461,7 @@ function update(){
 }
 const HPU=100,LCOL=['#ff7a3a','#ffd23a','#7ad04a','#4ab8ff','#c86aff'],ebarEl=document.getElementById('ebar'),estarEl=document.getElementById('estar');let wpKey=null;const wpEl=document.getElementById('wp');
 function updHud(){
- pauseBtn.style.display=mode==='play'?'block':'none';
+ pauseBtn.style.display=mode==='play'?'block':'none';muteEl.style.display=mode==='play'?'none':'';
  if(score>hiScore)hiEl.textContent='HI '+String(score).padStart(7,'0');else hiEl.textContent='HI '+String(hiScore).padStart(7,'0');
  if(score>=nextExtend){nextExtend=EXTEND.find(v=>v>nextExtend)||Infinity;gainLife(P.x,P.y-60)}
  php.style.width=(P.hp/P.max*100)+'%';php.style.background=P.hp<=30?'#ff4a3a':'#ffd23a';
