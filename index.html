@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .row{display:flex;justify-content:space-between;align-items:baseline;line-height:1.2;gap:.4em}#estar{white-space:nowrap}
 .bar{height:calc(var(--u)*2.2);background:#3a0e14;border:calc(var(--u)*.45) solid #f3e6c4;box-shadow:0 0 0 1px #000;margin-top:calc(var(--u)*.6);position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#ffd23a;width:100%}
-.face{height:calc(var(--u)*3.4);width:calc(var(--u)*3.4);image-rendering:pixelated;vertical-align:middle;margin-right:.15em}#eface{margin:0 0 0 .3em;align-self:center}#eface[src=""]{display:none}#lv{display:flex;align-items:center;font-size:1.45em;line-height:1}#lv .face{height:calc(var(--u)*5.6);width:calc(var(--u)*5.6);margin-right:.1em}#pl .row{align-items:center}#en .row{justify-content:flex-end}
+.face{height:calc(var(--u)*3.4);width:calc(var(--u)*3.4);image-rendering:pixelated;vertical-align:middle;margin-right:.15em}#eface{margin:0 0 0 .3em;align-self:center}#eface[src=""]{display:none}#lv{display:flex;align-items:center}#en .row{justify-content:flex-end}
 #en .bar i{background:#ff7a3a;left:auto;right:0}#en .bar{margin-left:auto}#estar{color:#ffd23a;letter-spacing:.05em}
 #sc{color:#ffd23a;margin-top:calc(var(--u)*.5);letter-spacing:.1em}
 #msg{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:calc(var(--u)*5.2);color:#fff;text-shadow:3px 3px 0 #a0201a,-1px -1px 0 #000;opacity:0;transition:opacity .3s;letter-spacing:.08em}
@@ -1094,7 +1094,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 22時05分版';
+const BUILD='12月5日 22時15分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -2463,7 +2463,7 @@ function updHud(){
  if(score>hiScore)hiEl.textContent='HI '+String(score).padStart(7,'0');else hiEl.textContent='HI '+String(hiScore).padStart(7,'0');
  if(score>=nextExtend){nextExtend=EXTEND.find(v=>v>nextExtend)||Infinity;gainLife(P.x,P.y-60)}
  php.style.width=(P.hp/P.max*100)+'%';php.style.background=P.hp<=30?'#ff4a3a':'#ffd23a';
- {const fu=faceURL(P),k=fu.length+'|'+lives;if(k!==lvKey){lvKey=k;lv.innerHTML=(fu?'<img class="face" src="'+fu+'">':'残り ')+'×'+Math.max(0,lives)}}  // 残機は顔×数{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+WPN[w.type].name+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
+ {const fu=faceURL(P),k=fu.length+'|'+lives;if(k!==lvKey){lvKey=k;lv.innerHTML=(fu?'<img class="face" src="'+fu+'">':'残り ')+'×'+Math.max(0,lives)}}/* 残機は顔×数 */{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+WPN[w.type].name+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
  const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead);if(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
  if(enemyHudT>0&&lastEnemy){enemyHudT--;enEl.style.opacity=1;enm.textContent=lastEnemy.name;{const fe=lastEnemy,fu=faceURL(fe);if(fu!==efKey){efKey=fu;efaceEl.src=fu}}{const e=lastEnemy,hp=Math.max(0,e.hp),n=Math.ceil(e.max/HPU),cur=Math.max(1,Math.ceil(hp/HPU)),rest=hp-(cur-1)*HPU,cap=n>1?HPU:e.max;ebarEl.style.width=(Math.min(e.max,HPU)/HPU*100)+'%';ehp.style.width=(rest/cap*100)+'%';ehp.style.background=LCOL[(cur-1)%LCOL.length];ebarEl.style.background=cur>1?LCOL[(cur-2)%LCOL.length]:'#3a0e14';estarEl.textContent=cur-1>3?'★×'+(cur-1):'★'.repeat(cur-1)}}else enEl.style.opacity=0;
 }
