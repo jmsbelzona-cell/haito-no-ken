@@ -13,13 +13,13 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 #hud{position:absolute;inset:0;pointer-events:none;font-size:calc(var(--u)*3);text-shadow:2px 2px 0 #000;display:none}
 #pl{position:absolute;left:2.5%;top:3%;width:36%}
 #en{position:absolute;right:2.5%;top:10%;width:30%;text-align:right;opacity:0;transition:opacity .2s}
-#wp{display:flex;align-items:center;gap:.3em;min-height:1.2em;line-height:1.2}#wp b{font-weight:normal}#wp .pips{display:flex;gap:1px}#wp .pips i{display:block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.6);background:#ffd23a;box-shadow:1px 1px 0 #000}#wp .pips i.e{background:#3a3440}#wp .pips i.lo{background:#ff4a3a}
+#wp{display:flex;align-items:center;gap:.3em;min-height:1.2em;line-height:1.2;margin-top:calc(var(--u)*.5)}#wp b{font-weight:normal}#wp .pips{display:flex;gap:1px}#wp .pips i{display:block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.6);background:#ffd23a;box-shadow:1px 1px 0 #000}#wp .pips i.e{background:#3a3440}#wp .pips i.lo{background:#ff4a3a}
 .row{display:flex;justify-content:space-between;align-items:baseline;line-height:1.2;gap:.4em}#estar{white-space:nowrap}
 .bar{height:calc(var(--u)*2.2);background:#3a0e14;border:calc(var(--u)*.45) solid #f3e6c4;box-shadow:0 0 0 1px #000;margin-top:calc(var(--u)*.6);position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#ffd23a;width:100%}
 .face{height:calc(var(--u)*3.4);width:calc(var(--u)*3.4);image-rendering:pixelated;vertical-align:middle;margin-right:.15em}#eface{margin:0 0 0 .3em;align-self:center}#eface[src=""]{display:none}#lv{display:flex;align-items:center}#en .row{justify-content:flex-end}
 #en .bar i{background:#ff7a3a;left:auto;right:0}#en .bar{margin-left:auto}#estar{color:#ffd23a;letter-spacing:.05em}
-#sc{color:#ffd23a;margin-top:calc(var(--u)*.5);letter-spacing:.1em}
+#scbox{position:absolute;left:50%;top:7%;transform:translateX(-50%);text-align:center;white-space:nowrap}#sc{color:#ffd23a;letter-spacing:.1em}
 #msg{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:calc(var(--u)*5.2);color:#fff;text-shadow:3px 3px 0 #a0201a,-1px -1px 0 #000;opacity:0;transition:opacity .3s;letter-spacing:.08em}
 #msg.on{opacity:1}
 #screen{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,4,14,.86);text-align:center;padding:4vh 6vw;box-sizing:border-box;font-size:clamp(14px,min(4.2vw,3.6vh),22px);line-height:1.75}
@@ -84,7 +84,8 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
   <canvas id="c"></canvas>
   <div id="cap"></div><div id="skipm">決定ボタンでスキップ</div>
   <div id="hud">
-    <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="sc">0000000</div><div id="hi"></div><div id="chain"></div></div>
+    <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="chain"></div></div>
+    <div id="scbox"><div id="sc">0000000</div><div id="hi"></div></div>
     <div id="en"><div class="row"><span id="estar"></span><span id="enm"></span><img id="eface" class="face" alt=""></div><div class="bar" id="ebar"><i id="ehp"></i></div></div>
     <div id="msg"></div>
     <div id="tally"></div>
@@ -1094,7 +1095,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 22時30分版';
+const BUILD='12月5日 22時45分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -3060,7 +3061,7 @@ function render(){
  drawParts();
  if(S.th.rain&&!S.norain)drawRain();
  if(S.shaft&&S.travelT>0&&mode==='play'&&((frame>>4)&1)){for(let pass=0;pass<2;pass++){g.fillStyle=pass?'#ffd23a':'#1a0a10';for(let i=0;i<9;i++)g.fillRect(W/2-i+(pass?0:1),24+i+(pass?0:1),i*2+1,1);g.fillRect(W/2-3+(pass?0:1),33+(pass?0:1),7,8)}}
- if(mode==='play'&&goT>0&&(96-goT)%32<20){if(S.th.rev){ptext('GO',34,40,'#ffd23a',3);for(let pass=0;pass<2;pass++){g.fillStyle=pass?'#ffd23a':'#1a0a10';for(let i=0;i<8;i++)g.fillRect(27-i+(pass?0:1),40+i+(pass?0:1)-1,1,17-2*i)}}else{ptext('GO',W-56,40,'#ffd23a',3);for(let pass=0;pass<2;pass++){g.fillStyle=pass?'#ffd23a':'#1a0a10';for(let i=0;i<8;i++)g.fillRect(W-28+i+(pass?0:1),40+i+(pass?0:1)-1,1,17-2*i)}}}
+ if(mode==='play'&&goT>0&&(96-goT)%32<20){if(S.th.rev){ptext('GO',34,56,'#ffd23a',3);for(let pass=0;pass<2;pass++){g.fillStyle=pass?'#ffd23a':'#1a0a10';for(let i=0;i<8;i++)g.fillRect(27-i+(pass?0:1),56+i+(pass?0:1)-1,1,17-2*i)}}else{ptext('GO',W-56,56,'#ffd23a',3);for(let pass=0;pass<2;pass++){g.fillStyle=pass?'#ffd23a':'#1a0a10';for(let i=0;i<8;i++)g.fillRect(W-28+i+(pass?0:1),56+i+(pass?0:1)-1,1,17-2*i)}}}
  g.restore();
  if(S.fade>0)mosaic(Math.min(1,S.fade));  // 場面の切り替えは、暗転ではなくモザイク
  if(S.lf>0){g.globalAlpha=Math.min(.5,S.lf*.05);g.fillStyle='#c8d8ff';g.fillRect(0,0,W,H);g.globalAlpha=1}
