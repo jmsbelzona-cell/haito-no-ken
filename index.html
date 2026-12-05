@@ -1036,7 +1036,7 @@ function saveHi(){if(runMode==='select')return;if(score>hiScore){hiScore=score;t
 const hiEl=$('hi'),tallyEl=$('tally'),pauseBtn=$('pausebtn');
 const efaceEl=$('eface');let lvKey='',efKey='';
 // キャラクターの顔（立ち絵の頭の部分を切り出して小さな絵にする）
-const faceCache={};
+const faceCache={},FACEBOX={gyaru:[23.5,3,17],nin:[27.5,0,16]};  // [中心x,上y,大きさ]
 function faceURL(e){const mech=e.T&&e.T.mech;let set,pal,fn;
  if(mech){set=golSet(e);pal={id:'gol'};fn='ready'}
  else{set=e.art||e.spr;pal=e.pal||{id:'x'};if(e.kind==='hero'){fn=['idle','idle0'].find(n=>SPR.sprites[set]&&SPR.sprites[set][n])}else{const st=e.st,t=e.t,mv=e.move;e.st='idle';e.t=0;e.move=null;try{fn=e.art?midFrame(e):frameOf(e)}catch(x){}e.st=st;e.t=t;e.move=mv}}
@@ -1044,7 +1044,7 @@ function faceURL(e){const mech=e.T&&e.T.mech;let set,pal,fn;
  const c=frameCanvas(set,pal,fn,''),w=c.width,h=c.height;if(!w||!h)return '';let d;try{d=c.getContext('2d').getImageData(0,0,w,h).data}catch(x){return ''}
  let top=-1;for(let y=0;y<h&&top<0;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){top=y;break}if(top<0)return '';
  const sz=Math.round(h*(mech?.24:.32));let sx=0,n=0;for(let y=top;y<Math.min(h,top+sz);y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){sx+=x;n++}const cx=n?sx/n+.5:w/2  // 頭の部分の重心を中心にする
-,o=mk(32,32),ox=o.getContext('2d');ox.imageSmoothingEnabled=false;ox.drawImage(c,Math.round(cx-sz/2),top,sz,sz,0,0,32,32);
+,o=mk(32,32),ox=o.getContext('2d');ox.imageSmoothingEnabled=false;const FB=Object.entries(FACEBOX).find(([p])=>set.startsWith(p));if(FB){const [fx,fy,fs]=FB[1];ox.drawImage(c,Math.round(fx-fs/2),fy,fs,fs,0,0,32,32)}else ox.drawImage(c,Math.round(cx-sz/2),top,sz,sz,0,0,32,32);
  const u=o.toDataURL();faceCache[k]=u;return u}
 const hud=$('hud'),php=$('php'),lv=$('lv'),scEl=$('sc'),enEl=$('en'),enm=$('enm'),ehp=$('ehp'),msgEl=$('msg');
 function showMsg(t,d){msgEl.textContent=t;msgEl.style.fontSize='calc(var(--u)*'+Math.min(5.2,86/t.length).toFixed(2)+')';msgEl.classList.add('on');msgT=d||150}
@@ -1094,7 +1094,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 21時30分版';
+const BUILD='12月5日 21時40分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
