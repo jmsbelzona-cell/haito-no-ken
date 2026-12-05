@@ -1081,7 +1081,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 20時40分版';
+const BUILD='12月5日 21時00分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1866,7 +1866,7 @@ function updEnemy(e){
  if(e.noKnife){let best=null,bd=170;for(const w of ents)if(w.kind==='weapon'&&(e.type==='rider'?['pipe','nunchaku','knife'].includes(w.type):w.type===eDropType(e))&&!w.remove&&w.x>cam+6&&w.x<cam+W-6){const d=Math.abs(w.x-e.x)+Math.abs(w.y-e.y)*2;if(d<bd){bd=d;best=w}}
   if(best){if(Math.abs(best.x-e.x)<7&&Math.abs(best.y-e.y)<5){e.st='pick';e.t=0;e.pickW=best;e.token=false;return}
    e.x+=Math.sign(best.x-e.x)*Math.min(e.T.sp,Math.abs(best.x-e.x));e.y=clamp(e.y+Math.sign(best.y-e.y)*Math.min(e.T.sp*.7,Math.abs(best.y-e.y)),GY0,GY1);e.face=best.x>=e.x?1:-1;if(e.st!=='walk'){e.st='walk';e.t=0}e.t++;return}}
- if((wp==='gun'||wp==='bomb'||(e.T.shuriken&&e.hov>18))&&!(e.token&&adx<34)){tx=p.x+side*(100+e.hov);ty=e.token?p.y:e.lane}
+ if((wp==='gun'||wp==='bomb'||(e.T.shuriken&&e.rank&&e.hov>18))&&!(e.token&&adx<34)){tx=p.x+side*(100+e.hov);ty=e.token?p.y:e.lane}
  else if(e.token&&!pDown){tx=p.x+side*(A.range*.75);ty=p.y}
  else{tx=p.x+side*(62+e.hov);ty=e.lane;if(Math.random()<.006){e.lane=GY0+Math.random()*(GY1-GY0);e.hov=Math.random()*40}}
  tx=clamp(tx,cam+12,cam+W-12);
@@ -1883,7 +1883,7 @@ function updEnemy(e){
  if(e.token&&!pDown&&on&&p.z<20){
   if(wp==='gun'&&adx>50&&Math.abs(dy)<=6&&Math.sign(dx)===e.face){e.st='aim';e.t=0;return}
   if(wp==='bomb'&&adx>50&&adx<220&&Math.sign(dx)===e.face&&Math.random()<.03){e.st='bthrow';e.t=0;return}
-  if(e.T.shuriken&&adx>55&&Math.abs(dy)<=6&&Math.sign(dx)===e.face&&Math.random()<.035){e.st='nthrow';e.t=0;return}
+  if(e.T.shuriken&&e.rank&&adx>55&&Math.abs(dy)<=6&&Math.sign(dx)===e.face&&Math.random()<.035){e.st='nthrow';e.t=0;return}
   if(e.T.fkick&&adx>45&&adx<100&&Math.abs(dy)<=5&&Math.sign(dx)===e.face&&Math.random()<.04){e.st='fkick';e.t=0;e.vz=2.6;e.vx=e.face*3;e.hitDone=false;snd('jump');snd('kfk');return}  // 拳法家の飛び蹴り「ほあたっ」
   if(e.T.tackle&&adx>(e.T.tackleMin||60)&&adx<(e.T.tackleMax||200)&&Math.abs(dy)<=5&&Math.sign(dx)===e.face&&Math.random()<(e.T.bgrab?.02:.015)){e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}
   if(Math.abs(dy)<=5&&adx>=A.r0&&adx<=A.range&&Math.sign(dx)===e.face){
@@ -2149,14 +2149,14 @@ function updExit(){
  if(!S.gateIn){if(walk(gx,GY0,1.4)||t>600){p.x=gx;p.y=GY0;p.face=dir;S.gateIn=t}return}
  if(!S.gateUp){if(walk(gx,BG_HZ+3,1)||t-S.gateIn>80){S.gateUp=t}return}
  const k=t-S.gateUp,T=ex.t;
- const CL=T==='stairs'?ex.n:(T==='hole'?28:(T==='enter'||T==='door'?40:(T==='ramp'?50:(T==='walk'?40:96)))),EN=T==='stairs'?CL+24:CL;
- if(k<CL){p.st=T==='ladder'?'climb':'walk';p.t++;
+ const CL=T==='stairs'?ex.n:(T==='hole'?54:(T==='enter'||T==='door'?40:(T==='ramp'?50:(T==='walk'?40:60)))),EN=T==='stairs'?CL+24:CL;
+ if(k<CL){p.st=T==='ladder'?'climb':(T==='hole'?'climbd':'walk');p.t++;
   if(T==='stairs'){p.x+=dir*ex.run/CL;p.z+=ex.rise/CL;p.face=dir;S.fade=Math.max(0,(k-(CL-30))/54)}
-  else if(T==='hole'){p.z-=1.6;p.face=dir;S.fade=k/CL}  // 穴に飛び降りる
+  else if(T==='hole'){p.z-=48/CL;p.face=1;S.fade=Math.max(0,(k-20)/(CL-20))}  // はしごを下りる（背中向き）
   else if(T==='enter'||T==='door'){p.y-=.35;S.fade=k/CL}  // エレベーター・大扉に入る
   else if(T==='walk'){p.x+=dir*1.2;p.face=dir;S.fade=k/CL}  // 歩いて次の部屋へ
   else if(T==='ramp'){p.x+=dir*.9;p.z-=.45;p.face=dir;S.fade=k/CL}  // スロープを下りていく
-  else{p.z+=56/CL;p.face=1;S.fade=Math.max(0,(k-40)/(CL-40))}}  // はしごを上がる（1回分の登りの動きを見せてから暗くする）
+  else{p.z+=56/CL;p.face=1;S.fade=Math.max(0,(k-30)/(CL-30))}}  // はしごを上がる
  else if(k<EN){p.x+=dir*.8;p.face=dir;p.st='walk';p.t++;S.fade=Math.min(1,(k-(CL-30))/54)}
  else if(k===EN){switchArea((S.area||0)+1)}
  else if(k<EN+40){S.fade=1-(k-EN)/40;if(!S.shaft){p.x+=(rv?-1:1)*.8;p.st='walk';p.t++}else p.st='idle'}
@@ -2460,7 +2460,7 @@ function frameOf(e){
  if((e.st==='fall'||e.st==='sink')&&SPR.sprites[e.spr]&&SPR.sprites[e.spr].down)return 'down';
  if(e.fr)return e.fr;
  const st=e.st,t=e.t;
- if(st==='climb'){const SP=SPR.sprites[e.spr];if(SP&&SP.climb0)return 'climb'+(((t/4.8)|0)%22);return 'walk'+(((t/6)|0)%4)}  // はしごを登る（ジンは専用の絵、カインは歩きの絵）
+ if(st==='climb'||st==='climbd'){const SP=SPR.sprites[e.spr];if(SP&&SP.climb0){const i=((t/3)|0)%11;return 'climb'+2*(st==='climb'?i:10-i)}return 'walk'+(((t/6)|0)%4)}  // はしご（22コマを1つおきに使って速く。下りは逆再生）  // はしごを登る（ジンは専用の絵、カインは歩きの絵）
  if(e.kind==='npc'){if(st==='tied')return 'tied';if(st==='cheer')return (t>>4)&1?'mstand':(SPR.sprites.mika.relief?'relief':'cheer');return 'mstand'}
  if(e.kind==='hero'){
   if(SPR.sprites[e.spr].sobat_turn){const held=e.heldBy&&e.heldBy.st==='bhold'&&e.z>8;switch(st){
@@ -2877,6 +2877,7 @@ function drawAppear(e){
  g.save();g.globalAlpha=Math.min(1,a*1.15);g.filter='brightness('+(.25+.75*a).toFixed(2)+')';g.drawImage(APC,0,0);g.restore();
 }
 function drawEnt(e){
+ if(e.st==='climbd'&&!e._cl){e._cl=1;g.save();g.beginPath();g.rect(0,0,W,Math.round(e.y)-1);g.clip();drawEnt(e);g.restore();e._cl=0;return}  // はしごを下りるとき、床より下は見せない
  const sc=e.sc||1,sx=Math.round(e.x-cam),gy=Math.round(e.y);
  const sr=e.type==='bike'&&e.riderArt?24:Math.max(4,Math.round(10*sc*(e.spr==='brute'||e.spr==='sumo'?1.35:1)-e.z*.1));
  g.globalAlpha=.35;pellipse(g,sx,e.st==='perch'?gy-Math.round(e.z):gy,sr,Math.max(2,Math.round(sr/6)),'#000000');g.globalAlpha=1;
