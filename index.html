@@ -1081,7 +1081,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月5日 21時00分版';
+const BUILD='12月5日 21時10分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1835,7 +1835,7 @@ function updEnemy(e){
    if(e.t===36){p.heldBy=null;p.esc=0;p.hp=Math.max(0,p.hp-14);p.flash=6;knockP(e.face,3.4,1.6);shake=6;hitstop=5;snd('heavy');e.st='rec';e.t=0;e.thrown=1}
    return;
   case 'aim':
-   e.t++;e.aiming=true;if(Math.abs(p.y-e.y)>1)e.y+=Math.sign(p.y-e.y)*.25;
+   e.t++;e.aiming=true;  // 照準中は動かない（ジンが上下にずれれば外れる）
    if(e.t>=46){e.aiming=false;const MZ=e.art&&SPR.sprites[e.art].aim?SPR.sprites[e.art].aim.hF:[17,-40];fx.push({k:'bullet',x:e.x+e.face*MZ[0],y:e.y,h:-MZ[1],vx:e.face*5,t:0});snd('shot');spark(e.x+e.face*(MZ[0]+1),e.y+MZ[1],0);e.st='rec';e.t=0;e.shot=1}
    return;
   case 'wind':
@@ -1881,7 +1881,7 @@ function updEnemy(e){
  if(e.aggr&&!pDown&&on&&p.z<20&&adx>60&&adx<190&&Math.abs(dy)<=14&&Math.random()<.05){e.aimY=1;e.face=dx>=0?1:-1;e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}
  if(e.tackleFirst&&!pDown&&on&&p.z<20&&adx<170&&adx>45){e.tackleFirst=0;e.aimY=1;e.face=dx>=0?1:-1;e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}  // 近づいたら、まずタックル（構えの間にジンの列へ寄せる）
  if(e.token&&!pDown&&on&&p.z<20){
-  if(wp==='gun'&&adx>50&&Math.abs(dy)<=6&&Math.sign(dx)===e.face){e.st='aim';e.t=0;return}
+  if(wp==='gun'&&adx>50&&Math.abs(dy)<=3&&Math.sign(dx)===e.face){e.st='aim';e.t=0;return}  // 歩いてジンの高さに合わせてから構える
   if(wp==='bomb'&&adx>50&&adx<220&&Math.sign(dx)===e.face&&Math.random()<.03){e.st='bthrow';e.t=0;return}
   if(e.T.shuriken&&e.rank&&adx>55&&Math.abs(dy)<=6&&Math.sign(dx)===e.face&&Math.random()<.035){e.st='nthrow';e.t=0;return}
   if(e.T.fkick&&adx>45&&adx<100&&Math.abs(dy)<=5&&Math.sign(dx)===e.face&&Math.random()<.04){e.st='fkick';e.t=0;e.vz=2.6;e.vx=e.face*3;e.hitDone=false;snd('jump');snd('kfk');return}  // 拳法家の飛び蹴り「ほあたっ」
