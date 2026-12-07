@@ -267,11 +267,11 @@ const THEMES=[
  {name:'第4区　貨物エレベーター',kind:'city2',boxk:'drum',len:320,gates:[1,6],maxTok:3,music:'stage4',
   bgs:[{p:'pk',sky:'pkSky',pw:W,len:W,farB:136,midT:0,g:'ul',ids:[],solo:{k:'pkDock',x:120},norain:1,exit:{t:'ramp',x:292,dir:1}},
        {p:'pk',sky:null,pw:184,len:1656,farB:0,midT:0,ids:['S01','S02','S03'],end:'S04',norain:1,exit:{t:'enter',x:134,dir:1},
-        endDoor:{x:134,w:40,top:30},barrels:[[300,160,'one'],[450,165,'apple'],[700,150,'apple'],[950,160,'apple'],[1150,165,'apple'],[1300,150,'apple']]},
+        endDoor:{x:134,w:40,top:30},barrels:[[150,150,'apple'],[300,160,'one'],[450,165,'apple'],[700,150,'apple'],[950,160,'apple'],[1150,165,'apple'],[1300,150,'apple']]},
        {elev:1,barrels:[[60,140,'apple'],[200,165,'apple']]}],
   walk:[{b:2,a:1,at:150,en:[{k:'rider',s:'R',d:0},{k:'woman',s:'R',d:45,acro:1}]},{b:3,a:1,at:550,en:[{k:'ninja',s:'R',d:0,acro:1},{k:'rider',s:'R',d:45}]},{b:3,a:1,at:700,en:[{k:'bomber',s:'R',d:0},{k:'guard',s:'L',d:45}]},{b:4,a:1,at:1250,en:[{k:'woman',s:'R',d:0,acro:1},{k:'ninja',s:'L',d:45,acro:1},{k:'bomber',s:'R',d:90},{k:'bomber',s:'L',d:135}]}],
   waves:[
-   {at:0,cap:6,en:[{k:'guard',s:'R',d:40},{k:'punk',s:'R',d:60},{k:'chain',s:'L',d:80},{k:'woman',s:'R',d:120,acro:1},{k:'punk',s:'L',d:180},{k:'woman',s:'L',d:240,w:3,acro:1},{k:'knife',s:'R',d:300,w:3},{k:'punk',s:'L',d:360,w:3}]},
+   {at:0,cap:6,en:[{k:'guard',s:'R',d:40},{k:'punk',s:'R',d:60},{k:'chain',s:'L',d:80},{k:'woman',s:'T',d:200},{k:'punk',s:'T',d:240},{k:'woman',s:'T',d:300,w:3},{k:'knife',s:'T',d:340,w:3},{k:'punk',s:'T',d:380,w:3}]},
    {at:0,cap:6,en:[{k:'guard',s:'R',d:40},{k:'brute',s:'R',d:100},{k:'punk',s:'L',d:130},{k:'chain',s:'L',d:150},{k:'bomber',s:'R',d:200,w:3},{k:'punk',s:'R',d:260,w:3},{k:'woman',s:'L',d:310,w:3,acro:1},{k:'guard',s:'R',d:370,w:3},{k:'knife',s:'L',d:430,w:3}]},
    {at:450,cap:6,en:[{k:'gun',s:'R',d:0},{k:'gun',s:'L',d:40},{k:'punk',s:'R',d:70},{k:'punk',s:'L',d:90},{k:'ninja',s:'R',d:200,w:3,acro:1},{k:'chain',s:'L',d:260,w:3},{k:'gun',s:'L',d:380,w:3},{k:'woman',s:'R',d:440,w:3,acro:1},{k:'punk',s:'R',d:500,w:3}]},
    {at:900,cap:6,en:[{k:'brute',s:'R',d:0},{k:'bomber',s:'L',d:50},{k:'bomber',s:'R',d:100},{k:'punk',s:'R',d:140},{k:'punk',s:'L',d:160},{k:'chain',s:'R',d:260,w:3},{k:'woman',s:'L',d:320,w:3,acro:1},{k:'kungfu',s:'R',d:400,w:3},{k:'ninja',s:'L',d:500,w:3,acro:1}]},
@@ -286,7 +286,7 @@ const THEMES=[
   ],
   weapons:[[220,160,'pipe']],
   barrels:[[60,160,'apple']],
-  dropItems:[[0,'apple'],[1,'apple'],[2,'apple'],[3,'apple'],[4,'apple'],[5,'meat'],[7,'apple'],[8,'apple'],[9,'coin'],[11,'meat'],[11,'apple']]},
+  dropItems:[[4,'apple'],[5,'meat'],[7,'apple'],[8,'apple'],[9,'coin'],[11,'meat'],[11,'apple']]},
  {name:'第5区　デッドエンド団アジト',kind:'city2',boxk:'vasebox',len:2385,gates:[6,7],maxTok:3,music:'stage5',
   bgs:[{p:'ho',sky:null,pw:159,len:2385,farB:154,midT:0,ids:['S01','S02','S03'],end:'Door0',norain:1,exit:{t:'door',x:109,dir:1}},
        {p:'kr',sky:null,pw:W,len:W,farB:0,midT:0,ids:[],end:'Back',norain:1,fixed:1,exit:{t:'walk',x:300,dir:1},barrels:[[270,160,'apple']]},
@@ -1107,7 +1107,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月8日 7時版';
+const BUILD='12月8日 7時20分版';
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}]))+'</div></div>'+helpHTML();
 }
@@ -1624,6 +1624,7 @@ function spawnEnemy(o){
  if(o.s==='C'){const cand=(S.cars||[]).filter(c=>c.x>cam+30&&c.x<cam+W-30);if(cand.length&&!T.giant&&!T.big&&o.k!=='bike'){const c=rpick(cand);if(c.kind==='car'&&Math.random()<.5){e.x=c.x+(Math.random()*40-20);e.y=c.y-4;e.z=0;e.st='hide';e.hideCar=c;e.t=0;e.face=P.x>=e.x?1:-1}else{e.x=c.x+(Math.random()*16-8);e.y=c.y+(c.kind==='car'?.5:0);e.z=c.z;e.st='perch';e.t=0;e.face=P.x>=e.x?1:-1}}else o.s='D'}
  if(o.s==='G'){if(S.th.gateAt&&!S.area){e.x=(GATE_X0+GATE_X1)/2+(Math.random()*8-4);e.y=BG_HZ+2;e.st='emerge';e.t=0;e.face=-1;snd('door')}else o.s='R'}  // 門の奥から出てくる
  if(o.s==='D'&&S.doors&&!T.giant){const cand=S.doors.filter(d=>d.x>cam+24&&d.x<cam+W-24);if(cand.length){const d=rpick(cand);d.open=80;e.x=d.x;e.y=d.bot;e.st='emerge';e.t=0;e.face=P.x>=d.x?1:-1;if(d.noDraw)e.appear=0;else snd('door')}else{e.x=S.th.rev?cam-26:cam+W+26;e.face=S.th.rev?1:-1}}
+ if(o.s==='T'){e.x=cam+266;e.y=103;e.st='emerge';e.stairs=1;e.t=0;e.face=1}  // 階段から駆け下りてくる
  if(o.s==='F'&&o.k==='ninja')o.s='A';  // 忍者は上から降ってくる
  if(o.s==='F'){if(S.shaft&&!T.giant){const db=Math.round(S.ev%S.TL)+LAND_Y-4;e.x=cam+40+Math.random()*150;e.y=GY0+2;e.z=e.y-db;e.st='perch';e.t=14;e.face=P.x>=e.x?1:-1;e.appear=0}else o.s='A'}  // 部屋の奥に現れ、柵を飛び越えて乗り込んでくる
  if(o.s==='A'&&o.ceil){shake=Math.max(shake,5);snd('thud');setTimeout(()=>{},0)}
@@ -1857,7 +1858,7 @@ function updEnemy(e){
   case 'hide':e.t++;e.face=p.x>=e.x?1:-1;if(e.t>=70||(e.t>=25&&Math.abs(p.x-e.x)<60)){e.st='leap';e.t=0;e.vz=3.4;const ty=GY0+8+Math.random()*10;e.vy=(ty-e.y)/40;e.vx=Math.sign(p.x-e.x)*.5;snd('jump');manYell(e)}return;
   case 'perch':e.t++;e.face=p.x>=e.x?1:-1;if(e.t>=45){e.st='leap';e.t=0;e.vz=2.2;const ty=GY0+4+Math.random()*12;e.vy=(ty-e.y)/36;e.vx=Math.sign(p.x-e.x)*.6;snd('jump');manYell(e)}return;
   case 'leap':e.t++;e.x+=e.vx;e.y+=e.vy;e.z+=e.vz;e.vz-=.18;if(e.z<=0){e.z=0;e.y=Math.max(e.y,GY0);e.st='walk';e.t=0;dust(e.x,e.y);snd('thud')}return;
-  case 'emerge':e.t++;if(e.t>18){e.y+=.7;if(e.y>=GY0+3){e.st='walk';e.t=0}}
+  case 'emerge':e.t++;if(e.stairs){e.face=1;if(e.x<cam+297){e.x+=.9;e.y+=.5}else e.y+=.9;if(e.y>=GY0+3){e.st='walk';e.t=0;e.stairs=0}return}if(e.t>18){e.y+=.7;if(e.y>=GY0+3){e.st='walk';e.t=0}}
    if(e.buttAfter&&e.t>18&&(e.appear===undefined||e.appear>=1)){e.buttAfter=0;e.appear=1;e.face=p.x>=e.x?1:-1;e.st='atk';e.t=0;e.dash=true;e.hitDone=false;e.dashTo=80;snd('whiff')}return;  // 現れ終わると同時にぶちかまし
   case 'grab':
    e.t++;if(p.heldBy!==e){e.st='idle';e.t=0;return}
