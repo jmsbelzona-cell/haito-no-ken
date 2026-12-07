@@ -2466,7 +2466,7 @@ function update(){
  if(slowT>0){slowT--;if(slowT&1){updHud();return}}
  if(S)S.time=(S.time||0)+1;
  checkGate();if(S.enterT>0)updEnter();else if(S.gateT>0)updGate();else if(S.cs&&!S.cs.done)updCS();else if(S.cs&&S.cs.keep)updCSKeep();else updPlayer();if(mode!=='play')return;
- for(const e of ents){if(e.kind==='enemy'){updEnemy(e);if((e.st==='thrown'||e.st==='air')&&Math.abs(e.vx||0)>=2.4&&!isGiant(e)&&!e.T.mech){if(frame&1){(e.tr||(e.tr=[])).push([e.x,e.y,e.z]);if(e.tr.length>3)e.tr.shift()}}else if(e.tr)e.tr=null;if(S.bow&&!e.noDraw&&e.st!=='held'&&e.st!=='grabbed')bowClamp(e,isGiant(e)?18:10)}else if(e.kind==='item'||e.kind==='weapon'||e.kind==='npc')e.t++;
+ for(const e of ents){if(e.kind==='enemy'){updEnemy(e);if(S.bow&&!e.noDraw&&e.st!=='held'&&e.st!=='grabbed')bowClamp(e,isGiant(e)?18:10)}else if(e.kind==='item'||e.kind==='weapon'||e.kind==='npc')e.t++;
   if(e.kind==='barrel'&&e.z>0){e.vz=(e.vz||0)-.22;e.z=Math.max(0,e.z+e.vz);if(e.z===0){e.vz=0;dust(e.x,e.y);snd('thud');shake=Math.max(shake,2)}}
   if(S.shaft&&(e.kind==='barrel'||e.kind==='item'||e.kind==='weapon')&&e.x>cam+PITX-12)e.x=cam+PITX-12}
  ents=ents.filter(e=>!e.remove);
@@ -2944,7 +2944,6 @@ function drawEnt(e){
  const c=frameCanvas(e.art||e.spr,e.pal,fname,mode);
  if(e.st==='emerge'&&e.t<18)g.globalAlpha=Math.max(.15,e.t/18);
  let by=gy-Math.round(e.z)-(e.type==='bike'?11:0);
- if(e.tr){const wc=frameCanvas(e.art||e.spr,e.pal,fname,'w');e.tr.forEach((t,i)=>{g.globalAlpha=.12+i*.09;g.save();g.translate(Math.round(t[0]-cam),Math.round(t[1])-Math.round(t[2]));if(e.face<0)g.scale(-1,1);g.drawImage(wc,Math.round(fr.x*sc),Math.round(fr.y*sc),Math.round(fr.w*sc),Math.round(fr.h*sc));g.restore()});g.globalAlpha=1}
  g.save();g.translate(sx,by);if(e.face<0)g.scale(-1,1);
  g.drawImage(c,Math.round(fr.x*sc),Math.round(fr.y*sc),Math.round(fr.w*sc),Math.round(fr.h*sc));
  drawWeaponOverlay(e,fname,fr,sc);
