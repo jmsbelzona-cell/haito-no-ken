@@ -1124,7 +1124,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夜明けの光が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から朝日を見つめていた。','「……借りは、これで返したぜ」','東の空が、静かに白んでいく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 7時版';
+const BUILD='12月9日 8時50分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1549,7 +1549,7 @@ function doSpecial(){const p=P;
  releaseHeld();
  p.st='special';p.t=0;p.inv=1;p.vx=0;p.hitSet=new Set();snd('special');jvoice('jama');flashT=5;shake=3;
  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;parts.push({t:'deb',x:p.x,y:p.y,z:20,vx:Math.cos(a)*2.5,vz:Math.sin(a)*1.5+1.5,col:rpick(['#ffffff','#7ff0ff','#ffd23a']),life:30})}}
-function spPay(){const p=P;if(p.spCost){p.hp=Math.max(1,p.hp-p.spCost);p.spCost=0}}
+function spPay(){const p=P;if(p.spCost){const h0=p.hp;p.hp=Math.max(1,p.hp-p.spCost);p.spCost=0;const k=tLast;tlHit({src:'spcost'},h0-p.hp);tLast=k}}
 function updSpecial(){const p=P;p.t++;
  if(KAIN){if(p.t===1){p.spd=p.face;snd('swingH');kvoice('haa')}p.face=p.spd;if(p.t<=24){p.x=clamp(p.x+p.spd*4.6,cam+10,cam+W-10);if(p.t%3===0)dust(p.x-p.spd*8,p.y);
   for(const e of ents){if(e.kind==='enemy'&&vulnerable(e)&&!p.hitSet.has(e)&&Math.abs(e.x-p.x)<=26+(e.T.rad||0)&&Math.abs(e.y-p.y)<=14+(e.T.rad?4:0)){p.hitSet.add(e);spPay();hurtEnemy(e,16,'heavy',p.spd,0)}else if(e.kind==='barrel'&&!e.remove&&Math.abs(e.x-p.x)<=26&&Math.abs(e.y-p.y)<=14)breakBarrel(e)}}
@@ -1578,8 +1578,8 @@ function inPit(x){return !!(S&&S.shaft)&&x>cam+PITX}
 function updPlayer(){
  const p=P;
  if(p.weapon&&p.weapon.type==='bomb'&&!hitstop){p.weapon.fuse--;if(p.weapon.fuse%6===0)parts.push({t:'spark',x:p.x+p.face*10,y:p.y-44,life:4,max:4,big:false});
-  if(p.weapon.fuse<=0){p.weapon=null;bombBlast(p.x+p.face*8,p.y);if(p.inv<=0&&!['down','air','fall'].includes(p.st))enemyHitsPlayer({face:-p.face},12,true)}}
- if(p.st==='fall'){p.t++;p.z-=2.4;if(p.t===1){snd('fall');shake=3}if(p.t>=42){p.hp-=Math.round(p.max*.3);p.flash=6;snd('low');if(p.hp<=0){p.hp=0;p.z=0;p.x=cam+200;if(KAIN)kvoice('oreto');else jvoice('guaa');playerDie();return}p.x=cam+200;p.y=150;p.z=0;p.st='idle';p.t=0;p.inv=120}return}
+  if(p.weapon.fuse<=0){p.weapon=null;bombBlast(p.x+p.face*8,p.y);if(p.inv<=0&&!['down','air','fall'].includes(p.st))enemyHitsPlayer({src:'ownbomb',face:-p.face},12,true)}}
+ if(p.st==='fall'){p.t++;p.z-=2.4;if(p.t===1){snd('fall');shake=3}if(p.t>=42){p.hp-=Math.round(p.max*.3);tlHit({src:'fall'},Math.round(p.max*.3));p.flash=6;snd('low');if(p.hp<=0){p.hp=0;p.z=0;p.x=cam+200;if(KAIN)kvoice('oreto');else jvoice('guaa');playerDie();return}p.x=cam+200;p.y=150;p.z=0;p.st='idle';p.t=0;p.inv=120}return}
  if(p.z<=0&&inPit(p.x)&&!['held','fall','special'].includes(p.st)&&!p.heldBy){releaseHeld();dropWeapon();p.st='fall';p.t=0;p.vx=0;return}chainTick();chainUI();if(spNoT>0)spNoT--;if(p.flash>0)p.flash--;if(p.inv>0&&p.st!=='special')p.inv--;if(p.comboT>0)p.comboT--;
  if(PR.s&&clearT<=0&&p.weapon&&['idle','walk','punch','watk','land','pick','back'].includes(p.st))throwWeapon();
  else if(PR.s&&clearT<=0&&!['air','down','getup','special','jump','throwP','throwK','wthrow'].includes(p.st))doSpecial();
@@ -1812,7 +1812,7 @@ function doMove(e){const p=P,A=e.T.atk;
    if(e.t>=(e.type==='mech'?40:24))endMove(e);break;
   case 'missile':if(e.t>=2&&e.t<=42&&(e.t-2)%8===0){fx.push({k:'missile',x:e.x-e.face*18,y:e.y,z:122,ph:0,t:0,tx:clamp(p.x+(Math.random()-.5)*50,cam+12,cam+W-12),ty:clamp(p.y+(Math.random()-.5)*18,GY0,GY1)});snd('fire');parts.push({t:'smoke',x:e.x-e.face*18,y:e.y-120,life:24})}if(e.t>=52)endMove(e);break;
   case 'hmissile':{const mk=e.T.mk||1,LF=SPR.sprites[golSet(e)].launcher.fist;if(e.t===2||e.t===16){fx.push({k:'hmis',x:e.x+e.face*LF[0],y:e.y,z:-LF[1],vx:e.face*2.4,t:0});snd('fire');parts.push({t:'smoke',x:e.x+e.face*LF[0],y:e.y+LF[1],life:18})}if(e.t>=34)endMove(e);break}
-  case 'spin':{if(e.t%4===0)e.face=-e.face;if(e.t%6===0)snd('swingH');const hit=o=>Math.abs(o.x-e.x)<46&&Math.abs(o.y-e.y)<12&&o.z<30;if(!e.hitDone&&hit(p)&&enemyHitsPlayer({face:p.x>=e.x?1:-1,T:e.T},16,true))e.hitDone=true;aoe(hit,16,o=>o.x>=e.x?1:-1,e.aoeT||(e.aoeT=new Set()));if(e.t>=40){e.face=p.x>=e.x?1:-1;endMove(e)}break}
+  case 'spin':{if(e.t%4===0)e.face=-e.face;if(e.t%6===0)snd('swingH');const hit=o=>Math.abs(o.x-e.x)<46&&Math.abs(o.y-e.y)<12&&o.z<30;if(!e.hitDone&&hit(p)&&enemyHitsPlayer({type:e.type,face:p.x>=e.x?1:-1,T:e.T},16,true))e.hitDone=true;aoe(hit,16,o=>o.x>=e.x?1:-1,e.aoeT||(e.aoeT=new Set()));if(e.t>=40){e.face=p.x>=e.x?1:-1;endMove(e)}break}
   case 'stretch':{e.ext=e.t<6?e.t*10:(e.t<12?60:Math.max(0,60-(e.t-12)*8));const reach=40+e.ext;if(!e.hitDone&&e.t>=3&&e.t<=11&&inBox(e,p,-10,reach,12)&&enemyHitsPlayer(e,15,true))e.hitDone=true;if(e.t===2)snd('swingH');if(e.t>=22){e.ext=0;endMove(e)}break}
   case 'hook':
    if(e.hooked){if(p.heldBy!==e){e.hooked=false;endMove(e);break}
@@ -1884,7 +1884,7 @@ function updEnemy(e){
   case 'grab':
    e.t++;if(p.heldBy!==e){e.st='idle';e.t=0;return}
    e.x=p.x-e.face*14;e.y=p.y;
-   if(e.t%32===20){p.hp-=4;p.flash=4;snd('hurt');spark(p.x,p.y-40,0);shake=2;if(p.hp<=0){p.hp=0;releasePlayer();knockP(e.face,1.6,2.4)}}
+   if(e.t%32===20){p.hp-=4;tlHit(e,4);p.flash=4;snd('hurt');spark(p.x,p.y-40,0);shake=2;if(p.hp<=0){p.hp=0;releasePlayer();knockP(e.face,1.6,2.4)}}
    if(e.t>=110&&p.heldBy===e){releasePlayer();p.st='hurt';p.t=0;p.vx=e.face*1.5;e.cool=80}
    return;
   case 'bgrab':// 踏み込んでつかむ
@@ -1977,7 +1977,7 @@ if(e.hitT>0){e.hitT--;if(e.hitT===0)e.hits=0}if(e.vcd>0)e.vcd--;
    if(!e.hitDone&&inBox(e,p,-4,26,8)&&p.z<30&&enemyHitsPlayer(e,11,true))e.hitDone=true;
    if(e.z<=0&&e.t>3){e.z=0;e.st='rr';e.t=0;dust(e.x,e.y)}clampE(e);return true;
   case 'rs':e.t++;e.inv=Math.max(e.inv,2);if(e.t===1)e.aoeT=new Set();if(e.t%6===2&&!(AOEMINI=false))aoe(o=>Math.abs(o.x-e.x)<36&&Math.abs(o.y-e.y)<10,9,o=>o.x>=e.x?1:-1,e.aoeT);
-   if(e.t%6===2&&!e.hitDone&&Math.abs(p.x-e.x)<36&&Math.abs(p.y-e.y)<10&&p.z<30){if(enemyHitsPlayer({face:p.x>=e.x?1:-1},9,true))e.hitDone=true}
+   if(e.t%6===2&&!e.hitDone&&Math.abs(p.x-e.x)<36&&Math.abs(p.y-e.y)<10&&p.z<30){if(enemyHitsPlayer({type:e.type,face:p.x>=e.x?1:-1},9,true))e.hitDone=true}
    if(e.t>=30){e.st='rr';e.t=0;e.inv=10}return true;
   case 'rb':{e.t++;const d=e.fast?8:12;e.x-=e.face*(e.fast?4.2:2.6);e.z=Math.max(0,Math.sin(e.t/d*Math.PI)*6);if(e.t>=d){e.z=0;e.st='idle';e.t=0;e.cool=e.fast?4:12;e.fast=0}clampE(e);return true}
   case 'ukemi':e.t++;e.x+=e.vx;e.z+=e.vz;e.vz-=.2;if(e.z<=0&&e.t>3){e.z=0;e.vx=0;e.st='rr';e.t=12;dust(e.x,e.y);e.face=p.x>=e.x?1:-1}clampE(e);return true;
@@ -2240,28 +2240,28 @@ S.sky=h.sky;S.far=h.far;S.mid=h.mid;S.stage=h.stage;S.lamps=h.lamps.map(l=>({x:l
 /* ===== 飛び道具 ===== */
 function updFx(){
  for(const f of fx){f.t++;AOEMINI=!!f.mini;
-  if(f.k==='wave'){f.r+=2.6;if(f.r>0){aoe(o=>Math.abs(Math.hypot(o.x-f.x,(o.y-f.y)*2.5)-f.r)<5,12,o=>o.x>=f.x?1:-1,f.tag||(f.tag=new Set()));const d=Math.hypot(P.x-f.x,(P.y-f.y)*2.5);if(!f.hit&&P.z<3&&Math.abs(d-f.r)<5){if(enemyHitsPlayer({mini:f.mini,face:P.x>=f.x?1:-1},12,true))f.hit=true}}if(f.r>175)f.dead=true}
-  else if(f.k==='bullet'){f.x+=f.vx;f.y+=f.vy||0;if(f.y<GY0-12||f.y>GY1+12)f.dead=true;if(f.boss&&!f.dead&&aoe(o=>Math.abs(o.x-f.x)<6&&Math.abs(o.y-f.y)<6,f.dmg||10,o=>Math.sign(f.vx)||1))f.dead=true;if(Math.abs(P.x-f.x)<6&&Math.abs(P.y-f.y)<6&&P.z<14){if(enemyHitsPlayer({mini:f.mini,face:Math.sign(f.vx)},f.dmg||10,!!f.kd)){f.dead=true}}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
-  else if(f.k==='shuriken'){f.x+=f.vx;if(Math.abs(P.x-f.x)<6&&Math.abs(P.y-f.y)<6&&P.z<14){if(enemyHitsPlayer({mini:f.mini,face:Math.sign(f.vx)},7,false))f.dead=true}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
+  if(f.k==='wave'){f.r+=2.6;if(f.r>0){aoe(o=>Math.abs(Math.hypot(o.x-f.x,(o.y-f.y)*2.5)-f.r)<5,12,o=>o.x>=f.x?1:-1,f.tag||(f.tag=new Set()));const d=Math.hypot(P.x-f.x,(P.y-f.y)*2.5);if(!f.hit&&P.z<3&&Math.abs(d-f.r)<5){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:P.x>=f.x?1:-1},12,true))f.hit=true}}if(f.r>175)f.dead=true}
+  else if(f.k==='bullet'){f.x+=f.vx;f.y+=f.vy||0;if(f.y<GY0-12||f.y>GY1+12)f.dead=true;if(f.boss&&!f.dead&&aoe(o=>Math.abs(o.x-f.x)<6&&Math.abs(o.y-f.y)<6,f.dmg||10,o=>Math.sign(f.vx)||1))f.dead=true;if(Math.abs(P.x-f.x)<6&&Math.abs(P.y-f.y)<6&&P.z<14){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:Math.sign(f.vx)},f.dmg||10,!!f.kd)){f.dead=true}}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
+  else if(f.k==='shuriken'){f.x+=f.vx;if(Math.abs(P.x-f.x)<6&&Math.abs(P.y-f.y)<6&&P.z<14){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:Math.sign(f.vx)},7,false))f.dead=true}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
   else if(f.k==='quake'){f.x+=f.vx;aoe(o=>Math.abs(o.x-f.x)<10&&Math.abs(o.y-f.y)<9,14,o=>Math.sign(f.vx)||1,f.tag||(f.tag=new Set()));if(f.t%3===0){for(let i=0;i<3;i++)parts.push({t:'deb',x:f.x+(Math.random()-.5)*8,y:f.y,z:2,vx:(Math.random()-.5)*1.2,vz:1.5+Math.random()*2.5,col:rpick(['#6a5a4a','#8a7a6a','#4a3a2a']),life:30});shake=Math.max(shake,2)}
-   if(!f.hit&&Math.abs(P.x-f.x)<10&&Math.abs(P.y-f.y)<9&&P.z<5){if(enemyHitsPlayer({mini:f.mini,face:Math.sign(f.vx)},14,true))f.hit=true}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
-  else if(f.k==='drum'){f.x+=f.vx;if(f.boss)aoe(o=>Math.abs(o.x-f.x)<(SPR.sprites.props&&SPR.sprites.props.drum?18:10)&&Math.abs(o.y-f.y)<7,12,o=>Math.sign(f.vx)||1,f.tag||(f.tag=new Set()));if(!f.hit&&Math.abs(P.x-f.x)<(SPR.sprites.props&&SPR.sprites.props.drum?18:10)&&Math.abs(P.y-f.y)<7&&P.z<10){if(enemyHitsPlayer({mini:f.mini,face:Math.sign(f.vx)},f.dmg||12,true))f.hit=true}if(f.x<cam-30||f.x>cam+W+30)f.dead=true}
+   if(!f.hit&&Math.abs(P.x-f.x)<10&&Math.abs(P.y-f.y)<9&&P.z<5){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:Math.sign(f.vx)},14,true))f.hit=true}if(f.x<cam-20||f.x>cam+W+20)f.dead=true}
+  else if(f.k==='drum'){f.x+=f.vx;if(f.boss)aoe(o=>Math.abs(o.x-f.x)<(SPR.sprites.props&&SPR.sprites.props.drum?18:10)&&Math.abs(o.y-f.y)<7,12,o=>Math.sign(f.vx)||1,f.tag||(f.tag=new Set()));if(!f.hit&&Math.abs(P.x-f.x)<(SPR.sprites.props&&SPR.sprites.props.drum?18:10)&&Math.abs(P.y-f.y)<7&&P.z<10){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:Math.sign(f.vx)},f.dmg||12,true))f.hit=true}if(f.x<cam-30||f.x>cam+W+30)f.dead=true}
   else if(f.k==='marker'){if(f.t>=f.T)f.dead=true}
   else if(f.k==='cargo'){const u=Math.min(1,f.t/f.T);f.x=f.x0+(f.tx-f.x0)*u;f.y=f.y0+(f.ty-f.y0)*u;f.z=36*(1-u)+34*4*u*(1-u);
    if(u<1&&f.z<52&&aoe(o=>Math.abs(o.x-f.x)<12&&Math.abs(o.y-f.y)<9,14,o=>o.x>=f.x?1:-1)){f.t=f.T;f.tx=f.x;f.ty=f.y;f.x0=f.x;f.y0=f.y;f.z=0;f.hit=true}
-   if(u<1&&!f.hit&&Math.abs(P.x-f.x)<12&&Math.abs(P.y-f.y)<9&&f.z<P.z+52&&f.z+(SPR.sprites.props&&SPR.sprites.props.crate?24:16)>P.z){if(enemyHitsPlayer({mini:f.mini,face:P.x>=f.x?1:-1},14,true)){f.hit=true;f.t=f.T;f.tx=f.x;f.ty=f.y;f.x0=f.x;f.y0=f.y;f.z=0}}
+   if(u<1&&!f.hit&&Math.abs(P.x-f.x)<12&&Math.abs(P.y-f.y)<9&&f.z<P.z+52&&f.z+(SPR.sprites.props&&SPR.sprites.props.crate?24:16)>P.z){if(enemyHitsPlayer({src:f.k,mini:f.mini,face:P.x>=f.x?1:-1},14,true)){f.hit=true;f.t=f.T;f.tx=f.x;f.ty=f.y;f.x0=f.x;f.y0=f.y;f.z=0}}
    if(u>=1||f.hit){f.dead=true;snd('crate');snd('thud');shake=Math.max(shake,5);dust(f.x,f.y);for(let i=0;i<14;i++)parts.push({t:'deb',x:f.x,y:f.y,z:4,vx:(Math.random()-.5)*3.4,vz:1+Math.random()*3,col:rpick(['#8a6a3a','#a8844a','#5a4220','#d8c8a0']),life:50});
     aoe(o=>Math.abs(o.x-f.x)<15&&Math.abs(o.y-f.y)<9,14,o=>o.x>=f.x?1:-1);
-    if(!f.hit&&Math.abs(P.x-f.x)<15&&Math.abs(P.y-f.y)<9&&P.z<12)enemyHitsPlayer({mini:f.mini,face:P.x>=f.x?1:-1},14,true)}}
-  else if(f.k==='missile'){if(f.ph===0){f.z+=5;if(f.t>=22){f.ph=1;f.x=f.tx;f.y=f.ty;f.z=170;f.t=0}}else{f.z-=4.5;if(f.z<=0){f.dead=true;boom(f.x,f.y-6,true);snd('boom');shake=Math.max(shake,5);aoe(o=>Math.hypot(o.x-f.x,(o.y-f.y)*2)<22,12,o=>o.x>=f.x?1:-1);if(Math.hypot(P.x-f.x,(P.y-f.y)*2)<22&&P.z<10)enemyHitsPlayer({mini:f.mini,face:P.x>=f.x?1:-1},12,true)}}}
+    if(!f.hit&&Math.abs(P.x-f.x)<15&&Math.abs(P.y-f.y)<9&&P.z<12)enemyHitsPlayer({src:f.k,mini:f.mini,face:P.x>=f.x?1:-1},14,true)}}
+  else if(f.k==='missile'){if(f.ph===0){f.z+=5;if(f.t>=22){f.ph=1;f.x=f.tx;f.y=f.ty;f.z=170;f.t=0}}else{f.z-=4.5;if(f.z<=0){f.dead=true;boom(f.x,f.y-6,true);snd('boom');shake=Math.max(shake,5);aoe(o=>Math.hypot(o.x-f.x,(o.y-f.y)*2)<22,12,o=>o.x>=f.x?1:-1);if(Math.hypot(P.x-f.x,(P.y-f.y)*2)<22&&P.z<10)enemyHitsPlayer({src:f.k,mini:f.mini,face:P.x>=f.x?1:-1},12,true)}}}
   else if(f.k==='hmis'){f.x+=f.vx;if(aoe(o=>Math.abs(o.x-f.x)<9&&Math.abs(o.y-f.y)<7&&f.z<o.z+52,12,o=>Math.sign(f.vx)||1)){f.dead=true;boom(f.x,f.y-f.z+6,false);snd('boom');continue}if(f.z>30)f.z=Math.max(30,f.z-2.4);f.y+=clamp(P.y-f.y,-.35,.35);if(f.t%3===0)parts.push({t:'smoke',x:f.x-Math.sign(f.vx)*6,y:f.y-f.z,life:12});
-   if(Math.abs(P.x-f.x)<9&&Math.abs(P.y-f.y)<7&&Math.abs(P.z+28-f.z)<24){f.dead=true;boom(f.x,f.y-f.z+6,false);snd('boom');enemyHitsPlayer({mini:f.mini,face:Math.sign(f.vx)},12,true)}
+   if(Math.abs(P.x-f.x)<9&&Math.abs(P.y-f.y)<7&&Math.abs(P.z+28-f.z)<24){f.dead=true;boom(f.x,f.y-f.z+6,false);snd('boom');enemyHitsPlayer({src:f.k,mini:f.mini,face:Math.sign(f.vx)},12,true)}
    if(f.x<cam-30||f.x>cam+W+30||f.t>260)f.dead=true}
   else if(f.k==='tnt'){
    if(f.ph===0){const u=Math.min(1,f.t/f.T);f.x=f.x0+(f.tx-f.x0)*u;f.y=f.y0+(f.ty-f.y0)*u;f.z=44*(1-u)+(f.back?30:36)*4*u*(1-u);if(u>=1){f.ph=1;f.t=0;f.z=0;snd('thud');if(f.keep!=null)f.fuse=Math.max(6,f.keep);else if(f.back)f.fuse=1;else f.fuse=50}}
    else{f.fuse--;if(f.t%6===0)parts.push({t:'spark',x:f.x+3,y:f.y-9,life:4,max:4,big:false});
     if(f.fuse<=0){f.dead=true;bombBlast(f.x,f.y);
-     if(Math.hypot(P.x-f.x,(P.y-f.y)*2)<30&&P.z<16)enemyHitsPlayer({face:P.x>=f.x?1:-1},12,true)}}}
+     if(Math.hypot(P.x-f.x,(P.y-f.y)*2)<30&&P.z<16)enemyHitsPlayer({src:f.k,face:P.x>=f.x?1:-1},12,true)}}}
   else if(f.k==='hook'){const e=f.owner;if(!e||e.dead||e.st!=='atk'||e.move!=='hook'){f.dead=true;continue}
    if(!f.back){f.x+=f.vx;if(f.t%3===0)snd('chain');const p=P;
     if(Math.abs(p.x-f.x)<10&&Math.abs(p.y-f.y)<7&&p.z<20&&p.inv<=0&&!['air','down','getup','special','held','throwP','throwK'].includes(p.st)){f.dead=true;e.hooked=true;e.t=0;releaseHeld();dropWeapon();if(p.heldBy)releasePlayer();p.st='held';p.t=0;p.heldBy=e;p.esc=-9999;snd('hit');spark(p.x,p.y-36,1);showMsg('必殺技で逃げろ！',90)}
@@ -2284,14 +2284,14 @@ function updFx(){
    else{const dx=o.x-f.x,sp=Math.min(6,2+f.t*.04);f.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);f.y+=(o.y-f.y)*.08;if(Math.abs(dx)<10){f.dead=true;o.hamOut=0;snd('catch');continue}}
    if(f.t%6===0)snd('whiff');
    const hit=Math.abs(P.x-f.x)<14&&Math.abs(P.y-f.y)<9&&P.z<34;
-   if(hit&&!(f.ret?f.h2:f.h1)&&enemyHitsPlayer({mini:f.mini,face:(f.ret?-1:1)*Math.sign(f.vx||1),T:o.T},f.mini?10:14,true)){if(f.ret)f.h2=true;else f.h1=true}}
+   if(hit&&!(f.ret?f.h2:f.h1)&&enemyHitsPlayer({src:f.k,mini:f.mini,face:(f.ret?-1:1)*Math.sign(f.vx||1),T:o.T},f.mini?10:14,true)){if(f.ret)f.h2=true;else f.h1=true}}
   else if(f.k==='wreck'){f.x+=f.vx;f.vx*=.92;
    if(f.t<90){if(f.t%(f.t>45?2:4)===0)parts.push({t:'smoke',x:f.x+(Math.random()-.5)*10,y:f.y-8,life:24})}
    else{const bt=f.t-90;if(bt===0){boom(f.x,f.y-6,true);snd('boom');shake=Math.max(shake,7);flashT=3;f.tag=new Set();f.pHit=false;
      for(let i=0;i<12;i++)parts.push({t:'deb',x:f.x,y:f.y,z:6,vx:(Math.random()-.5)*4,vz:1.5+Math.random()*3,col:rpick(['#c8302a','#2a2a2e','#9aa4b4','#ffd23a']),life:50})}
     else if(bt%10===0&&bt<110){boom(f.x+(Math.random()-.5)*24,f.y-2-Math.random()*8,Math.random()<.4);if(bt%30===0)snd('boom');shake=Math.max(shake,2)}
     AOEMINI=false;aoe(o=>Math.hypot(o.x-f.x,(o.y-f.y)*2)<30,12,o=>o.x>=f.x?1:-1,f.tag,true);
-    if(!f.pHit&&Math.hypot(P.x-f.x,(P.y-f.y)*2)<30&&P.z<16&&enemyHitsPlayer({face:P.x>=f.x?1:-1},12,true))f.pHit=true;
+    if(!f.pHit&&Math.hypot(P.x-f.x,(P.y-f.y)*2)<30&&P.z<16&&enemyHitsPlayer({src:f.k,face:P.x>=f.x?1:-1},12,true))f.pHit=true;
     if(bt>=120)f.dead=true}}
  }
  fx=fx.filter(f=>!f.dead);
@@ -2459,11 +2459,11 @@ function updParts(){
    区のクリア結果と、ミスした場所も残す。タイトルか一時停止の「テスト記録」で見て、コピーできる。 */
 const TEST=/[?&]test/.test(location.search),TSID=Date.now();
 let TLOG=null,tSeg=null,tPrev=null,tLast='?';
-const TNAME={punk:'パンク',chain:'鎖男',knife:'ナイフ男',woman:'ギャル',brute:'大男',hammer:'ハンマー',rider:'バイク乗り',bike:'バイク',kungfu:'拳法家',guard:'盾役',sumo:'力士',bull:'ブル',gun:'銃',bomber:'爆弾魔',ninja:'忍者',anchor:'アンカー',mech:'ゴリアテ',proto:'試作ゴリアテ',rival:'カイン',grave:'グレイヴ'};
+const TNAME={punk:'パンク',chain:'鎖男',knife:'ナイフ男',woman:'ギャル',brute:'大男',hammer:'ハンマー',rider:'バイク乗り',bike:'バイク',kungfu:'拳法家',guard:'盾役',sumo:'力士',bull:'ブル',gun:'銃',bomber:'爆弾魔',ninja:'忍者',anchor:'アンカー',mech:'ゴリアテ',proto:'試作ゴリアテ',rival:'カイン',grave:'グレイヴ',bullet:'銃弾',tnt:'爆弾',drum:'ドラム缶',cargo:'積み荷',hboom:'爆風',hmis:'誘導弾',hook:'錨フック',marker:'砲撃',missile:'ミサイル',proj:'飛び道具',quake:'地響き',shuriken:'手裏剣',wave:'衝撃波',wreck:'残骸',ownbomb:'自分の爆弾',fall:'転落',spcost:'必殺の消費'};
 function tlLoad(){try{TLOG=JSON.parse(localStorage.getItem('haito_log')||'null')}catch(e){}if(!TLOG||TLOG.v!==1)TLOG={v:1,segs:[],deaths:[],stages:[]}}
 function tlSave(){try{localStorage.setItem('haito_log',JSON.stringify(TLOG))}catch(e){}}
 function tlClose(){if(!tSeg)return;if(tSeg.f>20||tSeg.dmg||tSeg.die)TLOG.segs.push(tSeg);tSeg=null;for(const k of ['segs','deaths','stages'])if(TLOG[k].length>900)TLOG[k].splice(0,TLOG[k].length-900);tlSave()}
-function tlHit(e,dmg){tLast=e?(e.type||'?'):'?';if(tSeg)tSeg.by[tLast]=(tSeg.by[tLast]||0)+dmg}
+function tlHit(e,dmg){tLast=e?(e.type||e.src||'?'):'?';if(tSeg)tSeg.by[tLast]=(tSeg.by[tLast]||0)+dmg}
 function tlTick(){if(!TEST)return;if(!TLOG)tlLoad();
  if(mode!=='play'||!S||!P){if(tSeg&&mode!=='continue')tlClose();return}if(paused)return;
  const k=stageIdx+'|'+(S.area||0)+'|'+waveI+'|'+(lock?1:0);
