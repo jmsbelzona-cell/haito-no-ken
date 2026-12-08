@@ -234,11 +234,11 @@ const THEMES=[
  {name:'第2区　鉄橋',kind:'city2',len:1840,gateAt:4,maxTok:2,music:'stage2',
   bgs:[{p:'ul',sky:'ulSky',farB:50,midT:-48,ids:['S01','S02','S03'],end:'S04',stair:{k:'ulStair',x:28},exit:{t:'stairs',x:34,dir:1,run:126,rise:129,n:126}},
        {p:'br',sky:'ulSky',farB:120,midT:-46,ids:['S05','S06','S07'],end:'S08'}],
-  walk:[{b:1,a:0,at:250,en:[{k:'punk',s:'R',d:0},{k:'rider',s:'R',d:50}]},{b:2,a:0,at:700,en:[{k:'punk',s:'C',d:0},{k:'bike',s:'R',d:40},{k:'woman',s:'R',d:90,acro:1}]},{b:3,a:0,at:1100,en:[{k:'rider',s:'C',d:0},{k:'kungfu',s:'C',d:50}]},{b:3,a:0,at:1350,en:[{k:'bike',s:'R',d:0},{k:'rider',s:'L',d:50}]},{b:4,a:1,at:150,en:[{k:'bike',s:'R',d:0},{k:'punk',s:'R',d:50}]},{b:5,a:1,at:500,en:[{k:'punk',s:'C',d:0},{k:'rider',s:'C',d:50},{k:'woman',s:'R',d:100,acro:1}]},{b:6,a:1,at:1150,en:[{k:'rider',s:'C',d:0},{k:'kungfu',s:'C',d:50},{k:'rider',s:'L',d:100}]}],
+  walk:[{b:1,a:0,at:250,en:[{k:'bike',s:'R',d:0},{k:'punk',s:'R',d:50},{k:'rider',s:'R',d:90}]},{b:2,a:0,at:700,en:[{k:'punk',s:'C',d:0},{k:'bike',s:'R',d:40},{k:'woman',s:'R',d:90,acro:1}]},{b:3,a:0,at:1100,en:[{k:'bike',s:'L',d:0},{k:'rider',s:'C',d:50}]},{b:3,a:0,at:1350,en:[{k:'bike',s:'R',d:0},{k:'rider',s:'L',d:50}]},{b:4,a:1,at:150,en:[{k:'bike',s:'R',d:0},{k:'punk',s:'R',d:50}]},{b:5,a:1,at:500,en:[{k:'bike',s:'R',d:0},{k:'punk',s:'C',d:50},{k:'rider',s:'C',d:100}]},{b:6,a:1,at:1150,en:[{k:'rider',s:'C',d:0},{k:'kungfu',s:'C',d:50},{k:'rider',s:'L',d:100}]}],
   waves:[
    {at:0,en:[{k:'bike',s:'R',d:60},{k:'punk',s:'C',d:220},{k:'punk',s:'R',d:330,w:2},{k:'rider',s:'R',d:390,w:2}]},
    {at:420,en:[{k:'kungfu',s:'C',d:0},{k:'punk',s:'C',d:50},{k:'woman',s:'R',d:100,acro:1},{k:'kungfu',s:'R',d:200,w:1},{k:'chain',s:'L',d:260,w:2},{k:'punk',s:'L',d:380,w:2}]},
-   {at:900,en:[{k:'guard',s:'C',d:0},{k:'bike',s:'L',d:140,w:1},{k:'bike',s:'R',d:220},{k:'punk',s:'C',d:280,w:1},{k:'woman',s:'L',d:340,w:2,acro:1},{k:'punk',s:'R',d:460,w:2},{k:'kungfu',s:'L',d:520,w:2}]},
+   {at:900,en:[{k:'bike',s:'R',d:0},{k:'bike',s:'L',d:80},{k:'rider',s:'C',d:140},{k:'rider',s:'C',d:200,w:2},{k:'bike',s:'R',d:320,w:2},{k:'bike',s:'L',d:360},{k:'punk',s:'C',d:460,w:2},{k:'guard',s:'C',d:520,w:2}]},
    {at:1520,en:[{k:'sumo',s:'R',d:0,name:'大岩',hp:150},{k:'kungfu',s:'L',d:120},{k:'punk',s:'R',d:270,w:1},{k:'woman',s:'L',d:420,w:1,acro:1}]},
    {at:300,cap:6,gap:14,en:[{k:'punk',s:'R',d:20},{k:'punk',s:'R',d:34},{k:'chain',s:'R',d:48},{k:'punk',s:'R',d:62},{k:'rider',s:'R',d:76},{k:'guard',s:'L',d:300,w:2},{k:'kungfu',s:'R',d:400,w:2},{k:'woman',s:'L',d:480,w:2,acro:1}]},
    {at:900,en:[{k:'kungfu',s:'R',d:0},{k:'kungfu',s:'L',d:40},{k:'bike',s:'L',d:200,w:2},{k:'bike',s:'R',d:260},{k:'knife',s:'C',d:380,w:1},{k:'kungfu',s:'L',d:460,w:1}]},
@@ -1113,7 +1113,7 @@ const END_TXT='assets/img/END_TXT-159df235.webp';
 const END_IMG_JW='assets/img/END_IMG_JW-0855ded3.webp';
 const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW;return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><img class="endmk" src="'+END_TXT+'" alt="END"><div class="tov"><div class="hs" style="font-size:.75em">▼</div></div></div>'}
-const BUILD='12月8日 12時50分版';
+const BUILD='12月8日 13時版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}]))+'</div></div>'+helpHTML();
@@ -2450,6 +2450,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='pl
 const CREWK=['punk','chain','knife','gun','kungfu','ninja','woman'];
 function updBossCrew(){
  const B=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead&&e.st!=='drop');if(!B||clearT>0||B.T.rival||B.type==='grave'){return}
+ if(B.type==='bull'&&!B.T.mini&&!ents.some(o=>o.kind==='enemy'&&o.type==='bike'&&!o.dead)){S.bikeT=(S.bikeT||0)+1;if(S.bikeT>=540){S.bikeT=0;const b=spawnEnemy({k:'bike',s:Math.random()<.5?'L':'R'});b.once=1}}  // 鉄橋のボス戦では、9秒ごとにバイクが1台だけ駆け抜ける
  const n=ents.filter(o=>o.kind==='enemy'&&!o.dead&&!isBoss(o)&&o.type!=='bike'&&!(o.T&&o.T.giant)).length;
  if(!S.crewGoal||n>=S.crewGoal){if(n>=2)S.crewGoal=0;S.crewT=0;if(n>=2)return}
  if(!S.crewGoal)S.crewGoal=2+(Math.random()<.5?1:0);
