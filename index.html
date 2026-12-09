@@ -1124,7 +1124,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夜明けの光が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から朝日を見つめていた。','「……借りは、これで返したぜ」','東の空が、静かに白んでいく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 13時10分版';
+const BUILD='12月9日 21時20分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1394,8 +1394,8 @@ function hurtEnemy(e,dmg,kind,dir,kb){
   if(e.T.barCall&&Math.ceil(e.hp/HPU)<Math.ceil((e.hp+dmg)/HPU))e.pendCall=true;
   e.stg+=dmg;if(e.stg>=70&&e.st!=='stagger'){e.stg=0;e.st='stagger';e.t=0;e.glow=0}
   if(frame-(e.lhF||-999)>70)e.hc=0;e.hc=(e.hc||0)+1;e.lhF=frame;
-  if(e.hc>=3&&e.T.mech&&!e.T.spin&&!(e.bar>0)&&['idle','walk','hurt','rec','wind'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='idle';e.t=0;e.move=null;e.glow=0;e.aiming=false;e.bar=48;snd('special')}  // ゴリアテは3発続けて殴られたら、バリアを張ってはじき飛ばす
-  if(e.hc>=3&&ESC[e.type]&&!e.T.mech&&!['esc','stagger','dying','thrown','down','getup','grabbed'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='esc';e.ctr=1;e.t=0;e.face=P.x>=e.x?1:-1;e.vx=-e.face*2.8;e.lifted=false;snd('jump')}  // 3発続けて殴られたら、跳び退いて反撃
+  if(e.hc>=3&&frame>=(e.ctrNext||0)&&e.T.mech&&!e.T.spin&&!(e.bar>0)&&['idle','walk','hurt','rec','wind'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='idle';e.t=0;e.move=null;e.glow=0;e.aiming=false;e.bar=48;e.ctrNext=frame+300;snd('special')}  // ゴリアテは3発続けて殴られたら、バリアを張ってはじき飛ばす
+  if(e.hc>=3&&frame>=(e.ctrNext||0)&&ESC[e.type]&&!e.T.mech&&!['esc','stagger','dying','thrown','down','getup','grabbed'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='esc';e.ctr=1;e.t=0;e.face=P.x>=e.x?1:-1;e.vx=-e.face*2.8;e.lifted=false;e.ctrNext=frame+300;snd('jump')}  // 3発続けて殴られたら、跳び退いて反撃
   return;
  }
  if(P.heldBy===e)releasePlayer();
@@ -1592,7 +1592,8 @@ function updPlayer(){
  if(p.weapon&&p.weapon.type==='bomb'&&!hitstop){p.weapon.fuse--;if(p.weapon.fuse%6===0)parts.push({t:'spark',x:p.x+p.face*10,y:p.y-44,life:4,max:4,big:false});
   if(p.weapon.fuse<=0){p.weapon=null;bombBlast(p.x+p.face*8,p.y);if(p.inv<=0&&!['down','air','fall'].includes(p.st))enemyHitsPlayer({src:'ownbomb',face:-p.face},12,true)}}
  if(p.st==='fall'){p.t++;p.z-=2.4;if(p.t===1){snd('fall');shake=3}if(p.t>=42){p.hp-=Math.round(p.max*.3);tlHit({src:'fall'},Math.round(p.max*.3));p.flash=6;snd('low');if(p.hp<=0){p.hp=0;p.z=0;p.x=cam+200;if(KAIN)kvoice('oreto');else jvoice('guaa');playerDie();return}p.x=cam+200;p.y=150;p.z=0;p.st='idle';p.t=0;p.inv=120}return}
- if(p.z<=0&&inPit(p.x)&&!['held','fall','special'].includes(p.st)&&!p.heldBy){releaseHeld();dropWeapon();p.st='fall';p.t=0;p.vx=0;return}chainTick();chainUI();if(spNoT>0)spNoT--;if(p.flash>0)p.flash--;if(p.inv>0&&p.st!=='special')p.inv--;if(p.comboT>0)p.comboT--;
+ if(inPit(p.x)&&!['air','down','hurt','fall'].includes(p.st)&&!p.heldBy)p.x=cam+PITX;  // 自分から穴へは入れない
+ if(p.z<=0&&inPit(p.x)&&['air','down','hurt'].includes(p.st)&&!p.heldBy){releaseHeld();dropWeapon();p.st='fall';p.t=0;p.vx=0;return}  // 攻撃で吹き飛ばされた時だけ落ちるchainTick();chainUI();if(spNoT>0)spNoT--;if(p.flash>0)p.flash--;if(p.inv>0&&p.st!=='special')p.inv--;if(p.comboT>0)p.comboT--;
  if(PR.s&&clearT<=0&&p.weapon&&['idle','walk','punch','watk','land','pick','back'].includes(p.st))throwWeapon();
  else if(PR.s&&clearT<=0&&!['air','down','getup','special','jump','throwP','throwK','wthrow'].includes(p.st))doSpecial();
  let mx=(IN.r?1:0)-(IN.l?1:0),my=(IN.d?1:0)-(IN.u?1:0);
@@ -1928,7 +1929,8 @@ function updEnemy(e){
    return;
   case 'taunt':e.t++;if(e.t>=64){e.st='idle';e.t=0;e.cool=30}return;
   case 'rec':e.t++;if(e.t>=A.rec&&e.T.taunt&&e.landed&&Math.random()<.6){e.landed=0;e.st='taunt';e.t=0;e.token=false;return}
-   if(e.t>=A.rec){e.st='idle';e.t=0;e.token=false;e.cool=(50+Math.random()*70)*(e.rkCool||1);
+   if(e.t>=A.rec){e.st='idle';e.t=0;e.token=false;e.cool=(50+Math.random()*70)*(e.rkCool||1)*(e.rng?2:1);e.rng=0;  // 銃・手裏剣の後は休みを2倍
+
    if(e.T.flip&&Math.abs(p.x-e.x)<50&&Math.random()<.45){e.st='flip';e.t=0;e.vz=2.6;e.vx=-e.face*2.2;snd('jump')}}return;
  }
  const dx=p.x-e.x,dy=p.y-e.y,adx=Math.abs(dx);
@@ -1957,9 +1959,9 @@ function updEnemy(e){
  if(e.aggr&&!pDown&&on&&p.z<20&&adx>60&&adx<190&&Math.abs(dy)<=14&&Math.random()<.05){e.aimY=1;e.face=dx>=0?1:-1;e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}
  if(e.tackleFirst&&!pDown&&on&&p.z<20&&adx<170&&adx>45){e.tackleFirst=0;e.aimY=1;e.face=dx>=0?1:-1;e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}  // 近づいたら、まずタックル（構えの間にジンの列へ寄せる）
  if(e.token&&!pDown&&on&&p.z<20){
-  if(wp==='gun'&&adx>50&&Math.abs(dy)<=3&&Math.sign(dx)===e.face){e.st='aim';e.t=0;return}  // 歩いてジンの高さに合わせてから構える
+  if(wp==='gun'&&adx>50&&Math.abs(dy)<=3&&Math.sign(dx)===e.face){e.st='aim';e.t=0;e.rng=1;return}  // 歩いてジンの高さに合わせてから構える
   if(wp==='bomb'&&adx>50&&adx<220&&Math.sign(dx)===e.face&&Math.random()<.03){e.st='bthrow';e.t=0;return}
-  if(e.T.shuriken&&e.rank&&adx>55&&Math.abs(dy)<=6&&Math.sign(dx)===e.face&&Math.random()<.035){e.st='nthrow';e.t=0;return}
+  if(e.T.shuriken&&e.rank&&adx>55&&Math.abs(dy)<=6&&Math.sign(dx)===e.face&&Math.random()<.018){e.st='nthrow';e.t=0;e.rng=1;return}
   if(e.T.fkick&&adx>45&&adx<100&&Math.abs(dy)<=5&&Math.sign(dx)===e.face&&Math.random()<.04){e.st='fkick';e.t=0;e.vz=2.6;e.vx=e.face*3;e.hitDone=false;snd('jump');snd('kfk');return}  // 拳法家の飛び蹴り「ほあたっ」
   if(e.T.tackle&&adx>(e.T.tackleMin||60)&&adx<(e.T.tackleMax||200)&&Math.abs(dy)<=5&&Math.sign(dx)===e.face&&Math.random()<(e.T.bgrab?.02:.015)){e.st='wind';e.t=0;e.dash=true;bossAtkVoice(e);return}
   if(Math.abs(dy)<=5&&adx>=A.r0&&adx<=A.range&&Math.sign(dx)===e.face){
