@@ -228,7 +228,7 @@ const THEMES=[
    {at:0,en:[{k:'punk',s:'C',d:30},{k:'punk',s:'R',d:90},{k:'punk',s:'C',d:220,w:1},{k:'chain',s:'R',d:300,w:2}]},
    {at:380,en:[{k:'punk',s:'R',d:0},{k:'punk',s:'C',d:40},{k:'chain',s:'R',d:120,w:1},{k:'punk',s:'R',d:180,w:1},{k:'punk',s:'C',d:260,w:2},{k:'woman',s:'L',d:330,w:2,acro:1}]},
    {at:800,en:[{k:'knife',s:'C',d:0},{k:'knife',s:'C',d:160,w:0},{k:'chain',s:'R',d:260,w:0}]},
-   {at:1524,en:[{k:'brute',s:'G',d:0,name:'ドーザ',hp:150},{k:'chain',s:'L',d:240},{k:'woman',s:'L',d:390,w:1,acro:1},{k:'chain',s:'R',d:540,w:1}]},
+   {at:1524,en:[{k:'brute',s:'G',d:0,name:'ドーザ',hp:150,mb:1},{k:'chain',s:'L',d:240},{k:'woman',s:'L',d:600,acro:1},{k:'chain',s:'R',d:960}]},
    {at:300,cap:5,gap:14,en:[{k:'punk',s:'R',d:20},{k:'punk',s:'R',d:34},{k:'chain',s:'R',d:48},{k:'punk',s:'R',d:62},{k:'punk',s:'R',d:76},{k:'woman',s:'L',d:300,w:2,acro:1}]},
    {at:900,en:[{k:'knife',s:'C',d:0},{k:'punk',s:'C',d:140,w:1},{k:'punk',s:'R',d:200,w:1},{k:'knife',s:'R',d:270,w:2},{k:'woman',s:'L',d:330,w:2,acro:1},{k:'chain',s:'R',d:390,w:2}]},
    {at:1524,en:[{k:'hammer',s:'A',d:60},{k:'punk',s:'L',d:500},{k:'punk',s:'L',d:900}]}
@@ -245,7 +245,7 @@ const THEMES=[
    {at:0,en:[{k:'bike',s:'R',d:60},{k:'punk',s:'C',d:220},{k:'punk',s:'R',d:330,w:2},{k:'rider',s:'R',d:390,w:2}]},
    {at:420,en:[{k:'kungfu',s:'C',d:0},{k:'punk',s:'C',d:50},{k:'woman',s:'R',d:100,acro:1},{k:'kungfu',s:'R',d:200,w:1},{k:'chain',s:'L',d:260,w:2},{k:'punk',s:'L',d:380,w:2}]},
    {at:900,en:[{k:'bike',s:'R',d:0},{k:'bike',s:'L',d:80},{k:'rider',s:'C',d:140},{k:'rider',s:'C',d:200,w:2},{k:'bike',s:'R',d:320,w:2},{k:'bike',s:'L',d:360},{k:'punk',s:'C',d:460,w:2},{k:'guard',s:'C',d:520,w:2}]},
-   {at:1520,en:[{k:'sumo',s:'R',d:0,name:'大岩',hp:150},{k:'kungfu',s:'L',d:120},{k:'punk',s:'R',d:270,w:1},{k:'woman',s:'L',d:420,w:1,acro:1}]},
+   {at:1520,en:[{k:'sumo',s:'R',d:0,name:'大岩',hp:150,mb:1},{k:'kungfu',s:'L',d:120},{k:'punk',s:'R',d:500},{k:'woman',s:'L',d:860,acro:1}]},
    {at:300,cap:6,gap:14,en:[{k:'punk',s:'R',d:20},{k:'punk',s:'R',d:34},{k:'chain',s:'R',d:48},{k:'punk',s:'R',d:62},{k:'rider',s:'R',d:76},{k:'guard',s:'L',d:300,w:2},{k:'kungfu',s:'R',d:400,w:2},{k:'woman',s:'L',d:480,w:2,acro:1}]},
    {at:900,en:[{k:'kungfu',s:'R',d:0},{k:'kungfu',s:'L',d:40},{k:'bike',s:'L',d:200,w:2},{k:'bike',s:'R',d:260},{k:'knife',s:'C',d:380,w:1},{k:'kungfu',s:'L',d:460,w:1}]},
    {at:1520,en:[{k:'bull',s:'R',d:60},{k:'kungfu',s:'L',d:600},{k:'woman',s:'L',d:1000,acro:1}]}
@@ -1124,7 +1124,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夜明けの光が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から朝日を見つめていた。','「……借りは、これで返したぜ」','東の空が、静かに白んでいく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 10時45分版';
+const BUILD='12月9日 13時10分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1328,7 +1328,7 @@ function buzz(ms){if(isTouch&&navigator.vibrate)try{navigator.vibrate(ms)}catch(
 // ボス・中ボスを倒した瞬間：スローモーションで寄る
 function koFx(e,big){slowT=big?84:50;zoomE=e;zoomT=zoomMax=big?120:76;buzz(big?90:50)}
 function popup(x,y,str){parts.push({t:'pop',x,y,str,life:50})}
-function setEnemyHud(e){lastEnemy=e;enemyHudT=150}
+function setEnemyHud(e){lastEnemy=e;enemyHudT=(isBoss(e)&&(e.x<cam-8||e.x>cam+W+8))?0:150}
 let AOEMINI=false;
 function aoe(pred,dmg,dirFn,tag,full){let n=0;for(const o of ents){
   // バイクの敵も爆発やボスの技で倒れる（バイクから落ちる）
@@ -2378,8 +2378,9 @@ function updCamera(){
  const W2=S.th.len-W;
  if(!lock){
   const rv=!!S.th.rev,wc=a=>rv?W2-a:a,has=waveI<S.waves.length;
-  if(!rv){const nextAt=has?S.waves[waveI].at:W2,tx=P.x-W*.42;if(tx>cam)cam=Math.min(tx,nextAt,W2)}
-  else{const nextAt=has?W2-S.waves[waveI].at:0,tx=P.x-W*.58;if(tx<cam)cam=Math.max(tx,nextAt,0)}
+  const step=d=>Math.min(d,Math.max(1.3,Math.min(3.5,d*.06)));  // 画面は一気に飛ばず、ジンに追いつくまでなめらかに進む
+  if(!rv){const nextAt=has?S.waves[waveI].at:W2,tx=P.x-W*.42;if(tx>cam)cam=Math.min(cam+step(tx-cam),nextAt,W2)}
+  else{const nextAt=has?W2-S.waves[waveI].at:0,tx=P.x-W*.58;if(tx<cam)cam=Math.max(cam-step(cam-tx),nextAt,0)}
   if(has&&(rv?cam<=wc(S.waves[waveI].at):cam>=S.waves[waveI].at)){cam=wc(S.waves[waveI].at);lock=true;waveT=0;goT=0;if(S.th.dropItems)for(const di of S.th.dropItems)if(di[0]===waveI){const bx=cam+40+Math.random()*(S.shaft?170:W-80),by=GY0+Math.random()*(GY1-GY0);if(S.shaft)ents.push({kind:'barrel',x:bx,y:by,z:170,item:di[1],look:Math.random()<.5?'crate':'drum'});else ents.push({kind:'barrel',x:bx,y:by,z:170,item:di[1]})}spawnQ=S.waves[waveI].en.filter(o=>!o.pre).map(o=>Object.assign({},o,{d:o.d||0,done:false})).sort((a,b)=>a.d-b.d);spawnQ.nextT=0}
  }
 }
@@ -2445,13 +2446,13 @@ function updWaves(){
  if(!lock&&waveI<S.waves.length&&S.preWave!==waveI){const wv=S.waves[waveI],o=wv.en.find(q=>q.pre);if(o){S.preWave=waveI;const e=spawnEnemy(o),W2=S.th.len-W,cx=S.th.rev?W2-wv.at:wv.at;e.x=cx+(o.px||110);e.y=(GY0+GY1)/2;e.z=0;e.vz=0;e.vx=0;e.st='idle';e.t=0;e.face=1;e.await=1}}
  if(!lock)return;
  waveT++;
- if(ents.some(e=>e.kind==='enemy'&&isGiant(e)&&(!e.T.mini||stageIdx===LAST)&&e.dead))for(const q of spawnQ)q.done=true;
+ if(ents.some(e=>e.kind==='enemy'&&(e.mb||isGiant(e)&&(!e.T.mini||stageIdx===LAST))&&e.dead))for(const q of spawnQ)q.done=true;  // ボス・中ボス(mb)を倒したら、まだ出ていない雑魚は出さない
  {const WV=S.waves[waveI]||{},CAP=WV.cap||[4,5,5,6,6][stageIdx]||5;let n=ents.filter(e=>e.kind==='enemy'&&!e.dead&&!e.remove).length;
   for(const q of spawnQ){if(q.done)continue;
    if(waveT<q.d||waveT<(spawnQ.nextT||0))break;           // まだ出る時間ではない
    if(q.w!=null&&n>q.w)break;                            // 前の敵が減るのを待つ（増援）
    if(n>=CAP&&!(q.k&&ETYPES[q.k]&&ETYPES[q.k].giant))break; // 画面の敵が多いときは待つ
-   q.done=true;spawnEnemy(q);n++;const nx=spawnQ.find(o=>!o.done);if(nx)spawnQ.nextT=waveT+Math.max(WV.gap||20,nx.d-q.d)}}
+   q.done=true;{const ne=spawnEnemy(q);if(q.mb&&ne)ne.mb=1}n++;const nx=spawnQ.find(o=>!o.done);if(nx)spawnQ.nextT=waveT+Math.max(WV.gap||20,nx.d-q.d)}}
  const alive=ents.some(e=>e.kind==='enemy'&&!e.dead);
  if(!spawnQ.some(q=>!q.done)&&!alive&&waveT>30){lock=false;waveI++;
   if(waveI>=S.waves.length){clearT=stageIdx===LAST?320:230;clearT+=80;{const hb=Math.max(0,Math.round(P.hp))*100,nb=stageDied?0:10000,s0=score;score+=hb+nb;saveHi();const rk=stageRank();S.tally={t:0,s0,lines:['体力ボーナス　'+hb,'ノーミスボーナス　'+(stageDied?'なし':nb),'最大連続ヒット　'+(S.maxChain||0)],tot:hb+nb,rk,rkNew:saveRank(rk)};tallyEl.innerHTML='';tallyEl.style.display='block'}showMsg(stageIdx===LAST?'デッドエンド団　壊滅！':('第'+(stageIdx+1)+'区　突破！'),220);playMusic('_mute');if(!S.cs)S.clearMus=1;
@@ -2574,7 +2575,7 @@ function updHud(){
  if(score>=nextExtend){nextExtend=EXTEND.find(v=>v>nextExtend)||Infinity;gainLife(P.x,P.y-60)}
  php.style.width=(P.hp/P.max*100)+'%';php.style.background=P.hp<=30?'#ff4a3a':'#ffd23a';
  {const fu=faceURL(P),k=fu.length+'|'+lives;if(k!==lvKey){lvKey=k;lv.innerHTML=(fu?'<img class="face" src="'+fu+'">':TR('残り '))+'×'+Math.max(0,lives)}}/* 残機は顔×数 */{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+TR(WPN[w.type].name)+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
- const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead);if(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
+ const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead&&e.x>cam-8&&e.x<cam+W+8&&!e.noDraw);  // 画面に入る前のボスのゲージは出さないif(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
  if(enemyHudT>0&&lastEnemy){enemyHudT--;enEl.style.opacity=1;enm.textContent=TR(lastEnemy.name);{const fe=lastEnemy,fu=faceURL(fe);if(fu!==efKey){efKey=fu;efaceEl.src=fu}}{const e=lastEnemy,hp=Math.max(0,e.hp),n=Math.ceil(e.max/HPU),cur=Math.max(1,Math.ceil(hp/HPU)),rest=hp-(cur-1)*HPU,cap=n>1?HPU:e.max;ebarEl.style.width=(Math.min(e.max,HPU)/HPU*100)+'%';ehp.style.width=(rest/cap*100)+'%';ehp.style.background=LCOL[(cur-1)%LCOL.length];ebarEl.style.background=cur>1?LCOL[(cur-2)%LCOL.length]:'#3a0e14';estarEl.textContent=cur-1>3?'★×'+(cur-1):'★'.repeat(cur-1)}}else enEl.style.opacity=0;
 }
 
