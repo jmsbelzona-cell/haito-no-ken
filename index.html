@@ -908,7 +908,7 @@ function buildMusBus(){mPump=AC.createGain();mPump.connect(musGain);
 function setDly(){if(mDly&&mTrack)mDly.delayTime.value=60/mTrack.bpm*.75}
 /* 録音した曲（1面）。効果音が聞こえるよう控えめの音量で鳴らす */
 const BGMB64={};
-const BGMFILES={"stage1": "bgm/stage1.mp3", "gameover": "bgm/gameover.mp3", "rival": "bgm/rival.mp3", "boss14": "bgm/boss14.mp3", "final": "bgm/final.mp3", "stage3": "bgm/stage3.mp3", "stage4": "bgm/stage4.mp3", "ending": "bgm/ending.mp3", "stage2": "bgm/stage2.mp3", "demo": "bgm/demo.mp3", "stage5": "bgm/stage5.mp3", "title": "bgm/title.mp3"},BGMSTART={stage1:65.91},BGMLOOP0={stage1:1},BGMVOLS={"stage1": 0.95, "gameover": 0.96, "rival": 0.88, "boss14": 0.81, "final": 0.99, "stage3": 0.7, "stage4": 0.8, "ending": 0.59, "stage2": 1.44, "demo": 0.84, "stage5": 1.0, "title": 0.77},BGMALIAS={clear:'demo',boss:'boss14',boss2:'boss14',boss3:'boss14',boss4:'boss14'},BGMVOL=.7,BOSSNAMES=['boss','boss2','boss3','boss4','final','rival'];  // 曲はbgmフォルダのmp3を読み込む
+const BGMFILES={"cast": "bgm/cast.mp3", "stage1": "bgm/stage1.mp3", "gameover": "bgm/gameover.mp3", "rival": "bgm/rival.mp3", "boss14": "bgm/boss14.mp3", "final": "bgm/final.mp3", "stage3": "bgm/stage3.mp3", "stage4": "bgm/stage4.mp3", "ending": "bgm/ending.mp3", "stage2": "bgm/stage2.mp3", "demo": "bgm/demo.mp3", "stage5": "bgm/stage5.mp3", "title": "bgm/title.mp3"},BGMSTART={stage1:65.91},BGMLOOP0={stage1:1},BGMVOLS={"stage1": 0.95, "gameover": 0.96, "rival": 0.88, "boss14": 0.81, "final": 0.99, "stage3": 0.7, "stage4": 0.8, "ending": 0.59, "stage2": 1.44, "demo": 0.84, "stage5": 1.0, "title": 0.77},BGMALIAS={clear:'demo',boss:'boss14',boss2:'boss14',boss3:'boss14',boss4:'boss14'},BGMVOL=.7,BOSSNAMES=['boss','boss2','boss3','boss4','final','rival'];  // 曲はbgmフォルダのmp3を読み込む
 let bgmBuf={},bgmSrc=null,bgmG=null,bgmName=null,bgmLoading={};
 function loadBgm(name){if(!AC||bgmBuf[name]||bgmLoading[name])return;bgmLoading[name]=1;const done=b=>{bgmBuf[name]=b;if(curMusic&&(BGMALIAS[curMusic]||curMusic)===name&&!bgmSrc)startBgm(name)};
  if(BGMB64[name])decB64(BGMB64[name],done);else if(BGMFILES[name])fetch(BGMFILES[name]).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a,done,()=>{bgmLoading[name]=0})).catch(()=>{bgmLoading[name]=0})}
@@ -1126,7 +1126,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 23時00分版';
+const BUILD='12月9日 22時20分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1176,7 +1176,7 @@ function startStage(i){
  for(const [i,w] of (S.th.weapons||[]).entries()){if(EL)ents.push({kind:'barrel',x:Math.min(mx(w[0]),PITX-20),y:w[1],z:240+i*90,item:w[2],look:'crate'});else ents.push({kind:'weapon',type:w[2],x:mx(w[0]),y:w[1],z:0,t:30})}
  mode='play';stageDied=false;tallyEl.style.display='none';document.getElementById('pname').textContent=TR(KAIN?'カイン':'ジン');hideScreen();hud.style.display='block';showMsg(S.th.name,170);playMusic(S.th.music,true);
 }
-function showEnding(){mode='ending';hud.style.display='none';playMusic('ending');showScreen(endKeyHTML()+'<div class="big" style="margin-top:.6em">おわり</div><p>スコア '+score+'</p><p>ハイスコア '+Math.max(hiScore,score)+'</p><div class="blink">タップで次へ</div>');fitEndLines()}
+function showEnding(){mode='ending';hud.style.display='none';playMusic('ending');loadBgm('cast');showScreen(endKeyHTML()+'<div class="big" style="margin-top:.6em">おわり</div><p>スコア '+score+'</p><p>ハイスコア '+Math.max(hiScore,score)+'</p><div class="blink">タップで次へ</div>');fitEndLines()}
 // エンディングの文は1行に収める（はみ出す行だけ文字を小さくする）
 function fitEndLines(){const ps=[...document.querySelectorAll('.ekey .dtx p')];let m=99;for(const p of ps){p.style.whiteSpace='nowrap';p.style.fontSize='';let f=parseFloat(getComputedStyle(p).fontSize);while(p.scrollWidth>p.clientWidth+1&&f>9){f-=.5;p.style.fontSize=f+'px'}m=Math.min(m,f)}for(const p of ps)p.style.fontSize=m+'px'}  // 全部の行を同じ大きさにそろえる
 addEventListener('resize',()=>{if(mode==='ending')fitEndLines()})
@@ -1358,7 +1358,7 @@ function castMk(k,vn,cy){
  if(e.T.mech)e.poseF=CAST_POSE[set];else for(const p in CAST_POSE)if(set.startsWith(p)){e.poseF=CAST_POSE[p];break}
  if(e.poseF&&!SP[e.poseF])e.poseF=null;
  return e}
-function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castSkip.textContent=LANG==='en'?'SKIP ▶▶':'スキップ ▶▶';castSkip.style.display='block';castEl.style.display='block';castBgC={};castScene(0)}
+function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castSkip.textContent=LANG==='en'?'SKIP ▶▶':'スキップ ▶▶';castSkip.style.display='block';castEl.style.display='block';castBgC={};playMusic('cast');castScene(0)}
 function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
  if(sc.fin){
   castE=[{a:{spr:'hero',pal:HEROPAL,x:-24,y:152,z:0,face:1,f:'walk0'},tx:142},{a:{spr:'mika',pal:Object.assign({},BASEPAL,PALS.mika,{id:'mika_cast'}),x:W+24,y:150,z:0,face:-1,f:'mstand'},tx:178}];
@@ -1369,7 +1369,7 @@ function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc)
  h+='<div class="ct">'+(en?sc.t[1]:sc.t[0])+'</div><div class="cs">'+(en?CAST_STG_E[sc.st]:CAST_STG[sc.st])+'</div>';
  for(const e of castE)h+='<div class="cn'+(sc.boss?' bs':'')+'" style="left:'+(e.tx/W*100)+'%;top:'+((Math.max(...castE.map(q=>q.y))+6)/H*100)+'%">'+TR(e.name)+'</div>';
  castEl.innerHTML=h}
-function castDur(){const sc=CAST[castI];return sc.fin?420:sc.boss?230:sc.bike?170:180}
+function castDur(){const sc=CAST[castI];return sc.fin?600:sc.boss?250:sc.bike?190:200}  // 全体で約75秒（曲の区切りに合わせる）
 function castUpd(){
  const sc=CAST[castI];castT++;updParts();
  if(PR.pause){endCast();return}
