@@ -1124,7 +1124,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夜明けの光が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から朝日を見つめていた。','「……借りは、これで返したぜ」','東の空が、静かに白んでいく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 9時20分版';
+const BUILD='12月9日 10時30分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1387,12 +1387,14 @@ function hurtEnemy(e,dmg,kind,dir,kb){
  if(isGiant(e)){
   if(e.dead)return;
   if(e.st==='esc'&&e.ctr){spark(e.x-dir*6,e.y-50,1);snd('catch');hitstop=2;return}  // 反撃の間は攻撃が効かない
+  if(e.bar>0){spark(P.x+P.face*16,P.y-P.z-34,1);snd('clang');hitstop=2;return}  // ゴリアテのバリア中は攻撃をはじく
   e.hp-=dmg;e.flash=3;score+=dmg*10;setEnemyHud(e);
   const heavy=kind==='heavy';hitSpark(P.x+P.face*16,P.y-P.z-34,heavy);impact(P.x+P.face*16,P.y-P.z-34,P.face,heavy);hitstop=heavy?5:2;shake=heavy?3:1;hitE=e;snd(e.T.mech?'drumS':(e.hp<=0?hitSndOf(true):(hitSnd==='punchH'?'low':hitSnd||(heavy?'heavy':'hit'))));
   if(e.hp<=0){giantDie(e);return}
   if(e.T.barCall&&Math.ceil(e.hp/HPU)<Math.ceil((e.hp+dmg)/HPU))e.pendCall=true;
   e.stg+=dmg;if(e.stg>=70&&e.st!=='stagger'){e.stg=0;e.st='stagger';e.t=0;e.glow=0}
   if(frame-(e.lhF||-999)>70)e.hc=0;e.hc=(e.hc||0)+1;e.lhF=frame;
+  if(e.hc>=3&&e.T.mech&&!(e.bar>0)&&['idle','walk','hurt','rec','wind'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='idle';e.t=0;e.move=null;e.glow=0;e.aiming=false;e.bar=48;snd('special')}  // ゴリアテは3発続けて殴られたら、バリアを張ってはじき飛ばす
   if(e.hc>=3&&ESC[e.type]&&!e.T.mech&&!['esc','stagger','dying','thrown','down','getup','grabbed'].includes(e.st)){e.hc=0;if(P.held===e)P.held=null;e.st='esc';e.ctr=1;e.t=0;e.face=P.x>=e.x?1:-1;e.vx=-e.face*2.8;e.lifted=false;snd('jump')}  // 3発続けて殴られたら、跳び退いて反撃
   return;
  }
@@ -1722,6 +1724,7 @@ function updGiant(e){
   return}
  if(e.type==='grave'){const n=ents.filter(o=>o.kind==='enemy'&&!o.dead&&!isGiant(o)).length;if(n<2){e.guardT=(e.guardT||0)+1;if(e.guardT>=(e.guarded?70:20)){e.guardT=0;e.guarded=true;e.callT=36;const o=spawnEnemy({k:'gun',s:(e.guardSide=!e.guardSide)?'L':'R'});o.cool=40}}else e.guardT=0}
  if(e.st==='grabbed')return;
+ if(e.bar>0){e.bar--;const t=48-e.bar;if(e.flash>0)e.flash--;if(t===14){const p=P;shake=5;snd('boom');if(Math.abs(p.x-e.x)<e.T.rad+46&&Math.abs(p.y-e.y)<16&&p.z<40){e.face=p.x>=e.x?1:-1;enemyHitsPlayer(e,8,true)}}return}  // バリア：張る(0〜13)→はじく(14)→消える
  if(e.st==='esc'){updEsc(e);return}
  if(e.st==='thrown'){e.t++;e.x+=e.vx;e.z+=e.vz;e.vz-=.18;e.x=clamp(e.x,cam+14,cam+W-14);if(e.z<=0){e.z=0;e.vx=0;shake=7;hitstop=6;snd('fall');snd('thud');dust(e.x,e.y);if(e.hp<=0){giantDie(e);return}e.st='down';e.t=0}return}
  if(e.st==='down'){e.t++;if(e.t>=50){e.st='getup';e.t=0;if(e.hp>0)bossGetupVoice(e)}return}
@@ -2060,6 +2063,10 @@ function drawGol(e,sx,gy){
   if(tint){g.globalAlpha=.45;g.fillStyle=e.T.tint.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]+\)/,'rgb($1,$2,$3)');g.fillRect(Math.round(fx-2),Math.round(fy-hh/2),Math.ceil(L),hh);g.globalAlpha=1}
   const fw=Math.round(hh*1.4),fh=Math.round(hh*1.8),srcX=Math.round(fx-fr.x-fw+1),srcY=Math.round(fy-fr.y-fh/2);if(srcX>=0)g.drawImage(c,srcX,Math.max(0,srcY),fw,fh,Math.round(fx-fw+1+L),Math.round(fy-fh/2),fw,fh)}
  g.restore();
+ if(e.bar>0){const t=48-e.bar,k=Math.min(1,t/8),cy=Math.round(gy-e.z+fr.y+fr.h/2),rx=Math.round((fr.w/2+8)*k),ry=Math.round((fr.h/2+6)*k);  // バリアの見た目
+  g.globalAlpha=(e.bar<10?e.bar/10:1)*(.16+.06*Math.sin(t*.8));g.fillStyle='#7ff0ff';g.beginPath();g.ellipse(sx,cy,Math.max(1,rx),Math.max(1,ry),0,0,Math.PI*2);g.fill();
+  g.globalAlpha=e.bar<10?e.bar/10:1;ring(sx,cy,rx,ry,t%4<2?'#7ff0ff':'#ffffff','#2a8ab8');ring(sx,cy,Math.round(rx*.8),Math.round(ry*.8),'#2a8ab8','#7ff0ff');
+  if(t>=14&&t<24){const q=(t-14)/10;g.globalAlpha=1-q;ring(sx,cy,Math.round(rx*(1+q*.9)),Math.round(ry*(1+q*.5)),'#ffffff','#7ff0ff')}g.globalAlpha=1}
  // 損傷の火花と煙
  if(e.st==='stagger'||e.st==='dying'||e.hp<e.max*.3){const mk2=e.T.mk||1;if((frame+e.t)%7===0)parts.push({t:'spark',x:e.x+(Math.random()-.5)*40*mk2,y:e.y-(60+Math.random()*50)*mk2,life:6,max:6,big:false})}
 }
