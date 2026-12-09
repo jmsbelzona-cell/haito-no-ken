@@ -1125,7 +1125,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 23時00分版';
+const BUILD='12月9日 23時05分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1343,7 +1343,7 @@ const CAST_POSE={punk:['p1','land0','p2','land'],chain:['s1','p1','s0'],knife:['
  hamN:['sm0'],hamL:['e1'],bullN:['v0'],bullL:['c1'],ancN:['s1'],ancL:['c1'],graveN:['f0'],rivalcy:['raise'],rival:['hkick'],goliath:['signal'],golP:['pext2'],golB:['spinA']};
 // 中ボス・ボスの声（ポーズを取ったときに鳴らす）
 const CAST_VOICE={brute:['ba3','ba4','bg1'],sumo:['ba4','ba3','bg1'],hammer:['ba1'],hammerL:['bg4'],bull:['ba2'],bullL:['bg2'],anchor:['ba5'],anchorL:['bg3'],rival:['kv_taa'],grave:['gv_mg']};
-let castI=0,castT=0,castE=[],castBgC={},castB=[];
+let castI=0,castT=0,castE=[],castBgC={};
 const castEl=document.getElementById('cast');
 function castBg(i,a){const key=i+'_'+a;if(castBgC[key])return castBgC[key];const th=THEMES[i],L0=th.len;let o;
  if(a===0)o=buildStage(i);else{o={th,fires:[],lamps:[],doors:[],cars:[]};buildArea2(a,o,L0)}
@@ -1365,7 +1365,7 @@ function castMk(k,vn,cy,idx){
  if(e.poseF&&!SP[e.poseF])e.poseF=null;
  return e}
 function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castEl.style.display='block';castBgC={};playMusic('cast');castScene(0)}
-function castScene(i){sndStop('mg',.1);castB=[];castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
+function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
  if(sc.fin){
   castE=[{a:{spr:'hero',pal:HEROPAL,x:-24,y:152,z:0,face:1,f:'walk0'},tx:142},{a:{spr:'mika',pal:Object.assign({},BASEPAL,PALS.mika,{id:'mika_cast'}),x:W+24,y:150,z:0,face:-1,f:'mstand'},tx:178}];
   castEl.innerHTML='';return}
@@ -1393,11 +1393,10 @@ function castUpd(){
   if(sc.bike){e.st='ride';if(castT>=e.poseAt&&ns[k])ns[k].classList.add('on');return}
   const p=castT-e.poseAt;e.st='idle';
   e.fr=(p>=0&&e.poseF)?e.poseF:e.idleF;
-  if(e.type==='grave'&&p>=0){if(p<96){e.fr=(p>>1)&1?'f1':'f0';if(p%4===0){const MZ=gMuz(e);castB.push({x:e.x+e.face*MZ[0],y:e.y-MZ[1]+Math.sin(p*.3)*2,vx:e.face*5.5});e.muz=2}}if(p===0)snd('mg');if(p===96)sndStop('mg',.15)}  // グレイヴはマシンガンを撃つ  // ポーズを取ったら、その場面の終わりまで止める
   if(p===0){if(ns[k])ns[k].classList.add('on');if(e.voice)snd(e.voice);else if(e.T.mech){snd('golstep');snd('special')}else if(e.cyborg)snd('special');else if(e.poseF)snd('swingM')}
   });
 }
-function endCast(){sndStop('mg',.1);castEl.style.display='none';castEl.innerHTML='';castE=[];toTitle()}
+function endCast(){castEl.style.display='none';castEl.innerHTML='';castE=[];toTitle()}
 function renderCast(){
  g.fillStyle='#000';g.fillRect(0,0,W,H);const sc=CAST[castI];if(!sc)return;
  const B=castBg(sc.bg[0],sc.bg[1]),c=B.fixed?0:Math.round(Math.max(0,B.stage.width-W)*sc.bg[2]);
@@ -1408,9 +1407,6 @@ function renderCast(){
  cam=0;
  if(sc.fin){for(const o of castE)drawActor(o.a)}
  else{const L=castE.filter(e=>castT>=e.cd).sort((a,b)=>a.y-b.y);for(const e of L)drawEnt(e)}
- // グレイヴのマシンガン：弾と銃口の光
- for(const b of castB){b.x+=b.vx;g.fillStyle='#ffe070';g.fillRect(Math.round(b.x)-3,Math.round(b.y),6,1);g.fillStyle='#fff8d0';g.fillRect(Math.round(b.x)+(b.vx<0?-3:1),Math.round(b.y),2,1)}castB=castB.filter(b=>b.x>-10&&b.x<W+10);
- for(const e of castE)if(e.muz>0){e.muz--;const MZ=gMuz(e),mx=Math.round(e.x+e.face*(MZ[0]+3)),my=Math.round(e.y-MZ[1]);g.fillStyle='#fff4b0';g.fillRect(mx-3,my-1,7,3);g.fillRect(mx-1,my-3,3,7);g.fillStyle='#ffffff';g.fillRect(mx-1,my-1,3,3)}
  drawParts();
  g.fillStyle='#000';g.fillRect(0,0,W,10);g.fillRect(0,H-10,W,10);
  const d=castDur(),fa=castT<14?1-castT/14:(castT>d-14?(castT-(d-14))/14:0);if(fa>0){g.globalAlpha=Math.min(1,fa);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
