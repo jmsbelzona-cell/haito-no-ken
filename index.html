@@ -986,9 +986,9 @@ function updMuteLabel(){muteEl.textContent=TR('♪ 音楽：'+(musOn?'オン':'�
 muteEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleMus()});
 
 /* ===== 入力 ===== */
-const KEYS=['l','r','u','d','p','j','s','start','b','pause'];
+const KEYS=['l','r','u','d','p','j','s','start','pause'];
 const keys={},touch={},latch={},IN={},PR={};
-const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',KeyJ:'p',KeyZ:'p',KeyK:'j',KeyX:'j',KeyL:'j',KeyC:'j',Space:'s',KeyV:'s',Enter:'start',KeyB:'b',KeyQ:'b',Escape:'pause',KeyP:'pause'};
+const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',KeyJ:'p',KeyZ:'p',KeyK:'j',KeyX:'j',KeyL:'j',KeyC:'j',Space:'s',KeyV:'s',Enter:'start',Escape:'pause',KeyP:'pause'};
 addEventListener('keydown',e=>{const m=KM[e.code];if(!m)return;e.preventDefault();initAudio();if(!e.repeat){latch[m]=1}keys[m]=1});
 document.getElementById('c').addEventListener('pointerdown',()=>{if(mode==='movie'||mode==='cast'){initAudio();latch.start=1}});
 addEventListener('keyup',e=>{const m=KM[e.code];if(m)keys[m]=0});
@@ -1125,7 +1125,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月10日 8時05分版';
+const BUILD='12月10日 8時30分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1724,12 +1724,12 @@ function updPlayer(){
    if(w.act2&&p.t===w.act2-3)snd(p.weapon&&(p.weapon.type==='pipe'||p.weapon.type==='nunchaku')?'wswing':'swingM');
    if(w.act2&&p.t===w.act2&&p.weapon){const fr=SPR.sprites.hero.nunback,tb=-(fr&&fr.hF?fr.hF[0]:-12)+WTIP.nunchaku;hitSnd=WSND.nunchaku;const wh=playerAttack(-(tb+7),-2,12,w.dmg,'heavy',0,-p.face);hitSnd=null;if(wh||p.whit){p.whit=false;p.weapon.dur--;if(p.weapon.dur<=0)breakWeapon()}}
    if(PR.p&&p.t>w.act+2)p.buf=1;
-   if(p.t>=w.dur2){p.st='idle';p.t=0;if(p.buf){p.buf=0;if(p.weapon)startWeaponAtk()}}
+   if(p.t>=w.dur2){p.st='idle';p.t=0;if(p.buf){p.buf=0;if(mx)p.face=mx;if(p.weapon)startWeaponAtk()}}
    break}
   case 'punch':{p.t++;const k=p.pk,big=k===3,act=(KAIN?[3,3,4,6]:[4,4,5,8])[k],dur=(KAIN?[9,9,11,20]:[12,12,14,26])[k];
    if(p.t===act){hitSnd=big?'punchH':'punch';const ph=playerAttack(4,[KAIN?40:46,43,41,KAIN?54:49][k],10,(KAIN?[5,6,8,12]:[8,9,11,18])[k],big?'heavy':'light',.25);hitSnd=null;if(ph){p.landed=true}else p.landed=false}
    if(PR.p&&p.t>3)p.buf=1;
-   if(p.t>=dur){p.st='idle';p.t=0;p.comboT=24;if(p.buf){p.buf=0;startPunch()}}
+   if(p.t>=dur){p.st='idle';p.t=0;p.comboT=24;if(p.buf){p.buf=0;if(mx)p.face=mx;startPunch()}}  // 次のパンチはレバーの向きへ振り向いて出す
    break}
   case 'grab':updGrab(mx,my);break;
   case 'knee':updStrike();break;
