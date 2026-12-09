@@ -60,6 +60,8 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .endimg{width:min(92vw,62vh);border-color:#e8a060}
 #screen{overflow-y:auto;justify-content:safe center;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#screen *{touch-action:pan-y}
 #cap{position:absolute;left:0;right:0;bottom:1.2%;text-align:center;pointer-events:none;display:none;font-size:calc(var(--u)*3.1);color:#fff;text-shadow:2px 2px 0 #000;padding:0 4%;line-height:1.3}#cap span{animation:capin .5s;transition:opacity .3s}#cap.fo span{opacity:0}#cap.two{font-size:calc(var(--u)*2.6);line-height:1.2;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}@keyframes capin{from{opacity:0}to{opacity:1}}
+#cast{position:absolute;inset:0;pointer-events:none;display:none;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}#cast .ct{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:calc(var(--u)*4.6);letter-spacing:.12em;color:#ffd23a;animation:capin .6s}#cast .cs{position:absolute;left:0;right:0;top:20.5%;text-align:center;font-size:calc(var(--u)*2.2);letter-spacing:.2em;color:#c8c0e0;animation:capin .6s}#cast .cn{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:calc(var(--u)*2.5);opacity:0;transition:opacity .35s,transform .35s;margin-top:calc(var(--u)*1)}#cast .cn.on{opacity:1;margin-top:0}#cast .cn.bs{color:#ff8a8a}#cast .ty{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:calc(var(--u)*5);letter-spacing:.1em;color:#ffd23a;animation:capin 1.2s}
+#castskip{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2.2);color:#e8e0f0;padding:.3em .8em;border:1px solid rgba(255,255,255,.4);border-radius:1em;background:rgba(0,0,0,.45);display:none;cursor:pointer;z-index:5}
 #skipm{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2);color:#c8c0e0;pointer-events:none;display:none}
 .menu{margin:.7em 0 .9em;display:flex;flex-direction:column;gap:.35em;align-items:center}.mi{padding:.3em 1.2em;border:2px solid #5a4a7a;color:#e8e0f0;min-width:14em;box-sizing:border-box;cursor:pointer;background:#1a1028}.mi.on{border-color:#ffd23a;color:#ffd23a;background:#3a1a30}.mi.on::before{content:'▶ '}.note{color:#c8c0e0;font-size:.85em}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -91,7 +93,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 <body>
 <div id="game">
   <canvas id="c"></canvas>
-  <div id="cap"></div><div id="skipm">決定ボタンでスキップ</div>
+  <div id="cap"></div><div id="cast"></div><div id="castskip">スキップ ▶▶</div><div id="skipm">決定ボタンでスキップ</div>
   <div id="hud">
     <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="chain"></div></div>
     <div id="scbox"><div id="hi"></div><div id="sc">0000000</div></div>
@@ -114,7 +116,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 'use strict';
 /* ===== 言語（日本語／英語）。画面に出す直前に英語へ置き換える ===== */
 let LANG='ja';try{LANG=localStorage.getItem('haito_lang')||'ja'}catch(e){}
-const TRD={"夕日が、二人とエンドシティを照らしていた。": "The setting sun shone on the two of them, and on END CITY.", "カインは何も言わず、屋上から夕日を見つめていた。": "Without a word, Kain watched the sunset from the rooftop.", "街が、静かに夕焼けに染まっていく。": "The city quietly turned red in the evening glow.", "グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。": "Grave fell, and the DEAD END fled in all directions.","警察はやつらの言いなりだ。": "The police do whatever they say.", "俺が行くしかない！": "It's up to me!","第1区　ダウンタウン": "AREA 1  DOWNTOWN", "第2区　ベイブリッジ": "AREA 2  BAY BRIDGE", "第3区　第七埠頭": "AREA 3  PIER 7", "第4区　廃ビル入口": "AREA 4  THE ENTRANCE","夜明けの光が、二人とエンドシティを照らしていた。": "The light of dawn fell over the two of them, and over END CITY.", "カインは何も言わず、屋上から朝日を見つめていた。": "Without a word, Kain watched the sunrise from the rooftop.", "東の空が、静かに白んでいく。": "The eastern sky quietly turned pale.","この街は、デッドエンド団のものだ。": "This city belongs to the DEAD END gang.", "ある夜――": "One night...", "ジンは恋人のミカと、いつもの道を歩いていた。": "Jin was walking his usual way home with his girlfriend, Mika.", "そこへ、デッドエンド団が立ちはだかった。": "Then the DEAD END gang blocked their path.", "連中はミカをさらい、闇に消えた。": "They grabbed Mika and vanished into the dark.", "警察は、やつらの言いなりだ。": "The police do whatever they say.", "ジンは拳を握りしめ、ひとりで後を追った。": "Clenching his fists, Jin went after them alone.", "橋の方から、バイクの爆音が響いてくる。": "The roar of motorcycles echoes from the bridge.", "冷たい雨が降りだした。": "A cold rain began to fall.", "「アジトは廃ビルの最上階だ……たどり着けりゃの話だがな」": "\"The hideout's on the top floor of the abandoned tower... if you can make it that far.\"", "ジンは廃ビルの地下駐車場へ向かった。": "Jin headed for the tower's underground parking garage.", "入り口では、やつらが待ち構えていた。": "At the entrance, they were lying in wait.", "その奥で、ひとりの男が待っていた。": "Deep inside, a man was waiting.", "かつて同じ道場で腕を競った、ジンのライバルだ。": "Jin's old rival, from the dojo where they once trained together.","エンドシティ。": "END CITY.", "この街を好きに操るデッドエンド団。": "The DEAD END gang runs it as they please.", "ある日の夜…": "One night...", "ジンは恋人のミカと、いつもの街を歩いていた。": "Jin was walking through town with his girlfriend, Mika.", "すると突然、二人の前にデッドエンド団が現れた。": "Suddenly, the DEAD END gang blocked their way.", "連中はミカをさらい、夜の街に消えた。": "They grabbed Mika and vanished into the night.", "警察もやつらに牛耳られていて動かない。": "The police are in their pocket. No help there.", "ジンは拳を握りしめ、ひとり連中を追った。": "Clenching his fists, Jin went after them alone.", "「あの女なら……橋の向こうだ」": "\"The girl...? She's across the bridge.\"", "遠くでバイクの爆音が聞こえる。": "The roar of motorcycles echoes in the distance.", "「……港だ。女は倉庫に運んだ」": "\"...The harbor. We took her to the warehouse.\"", "冷たい雨が降りはじめる…": "A cold rain begins to fall...", "ジンは橋を渡り、埠頭へ急いだ。": "Jin crossed the bridge and hurried to the docks.", "「アジトはあの廃ビルの最上階だ……お前じゃ無理だがな」": "\"The hideout's on the top floor of that abandoned tower... not that you'll make it.\"", "ジンは廃ビルに向かうため、地下駐車場に向かった。": "To reach the tower, Jin headed for its underground parking garage.", "駐車場の入り口で、やつらが待ち構えている。": "They were lying in wait at the garage entrance.", "エレベーターが最上階で止まった。": "The elevator stopped at the top floor.", "部屋の奥では、一人の男がジンを待っていた。": "At the back of the room, a man was waiting for Jin.", "カイン。": "Kain.", "二人はかつて、同じ道場で腕を磨いたライバルだった。": "Long ago, the two had been rivals, training in the same dojo.","ザック": "Zack", "レイ": "Ray", "ジミー": "Jimmy", "トニー": "Tony", "マルコ": "Marco", "ディエゴ": "Diego", "ブッチ": "Butch", "キリ": "Kiri", "ジャック": "Jack", "ルーク": "Luke", "ヴィト": "Vito", "カルロ": "Carlo", "ルチアーノ": "Luciano", "ロン": "Ron", "フェイ": "Fei", "チェン": "Chen", "影丸": "Kagemaru", "疾風": "Hayate", "紅蓮": "Guren", "ボルト": "Bolt", "ダンテ": "Dante", "ゴードン": "Gordon", "ダイナ": "Dyna", "ユカ": "Yuka", "リリ": "Lili", "サユ": "Sayu", "大岩": "Oiwa", "雷電": "Raiden", "黒潮": "Kuroshio", "ドーザ": "Dozer", "バルク": "Bulk", "ゴンゾ": "Gonzo", "スピード": "Speed", "ジェット": "Jet", "暴走バイク": "Wild Bike", "マレット": "Mallet", "カーフ": "Calf", "ケッジ": "Kedge", "ハンマー": "Hammer", "ブル": "Bull", "アンカー": "Anchor", "ゴリアテ": "Goliath", "カイン": "Kain", "グレイヴ": "Grave", "ボマー": "Bomber", "ヒューズ": "Fuse", "サイボーグカイン": "Cyborg Kain", "ジン": "Jin", "ミカ": "Mika", "デッドエンド団": "DEAD END", "ナイフ": "Knife", "鉄パイプ": "Pipe", "チェーン": "Chain", "爆弾": "Bomb", "第1区　繁華街": "AREA 1  DOWNTOWN", "第2区　鉄橋": "AREA 2  IRON BRIDGE", "第3区　雨の埠頭": "AREA 3  RAINY DOCKS", "第4区　貨物エレベーター": "AREA 4  FREIGHT ELEVATOR", "第5区　デッドエンド団アジト": "AREA 5  DEAD END HIDEOUT", "ネオンがにじむ夜の街。": "A city of bleeding neon nights.", "暴力集団「デッドエンド団」が、この街の夜を支配していた。": "A violent gang called the DEAD END ruled its streets after dark.", "ある晩、ジンの恋人ミカが、団員たちに連れ去られた。": "One night, Jin's girlfriend Mika was taken by the gang.", "警察はあてにならない。": "The police were no help.", "ジンは拳を握りしめ、ひとり夜の街へ駆け出した。": "Clenching his fists, Jin ran alone into the night.", "ハンマーが、地響きとともに崩れ落ちた。": "Hammer crashed to the ground with a thunderous thud.", "「ミカは……橋の向こうだ……」": "\"Mika's... across the bridge...\"", "遠くで、バイクの爆音が響く。": "Engines roar in the distance.", "ジンは鉄橋へ走った。": "Jin raced to the iron bridge.", "ブルを倒し、ジンは鉄橋を渡りきった。": "With Bull down, Jin made it across the bridge.", "「女は……港の倉庫へ運んだ……」": "\"The girl... we took her to the harbor warehouse...\"", "冷たい雨が降りはじめた。": "A cold rain began to fall.", "ジンは夜の埠頭へ向かった。": "Jin headed for the docks.", "アンカーが、濡れた岸壁に沈んだ。": "Anchor sank onto the rain-soaked pier.", "「アジトは……あの廃ビルの最上階だ……」": "\"The hideout... top floor of that abandoned tower...\"", "ジンは貨物エレベーターに飛び乗った。": "Jin jumped onto the freight elevator.", "上の階から、男たちの足音が降ってくる。": "Footsteps thunder down from the floors above.", "エレベーターが最上階に着いた。": "The elevator reached the top floor.", "扉の向こうは、デッドエンド団のアジトだった。": "Beyond the door lay the DEAD END hideout.", "その奥に、見覚えのある男が待っている。": "Deep inside, a familiar face was waiting.", "かつて同じ道場で拳を磨いた男、カイン。": "Kain. They once trained side by side in the same dojo.", "グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。": "Grave fell, and the DEAD END fled in all directions.", "カインは誰にも告げず、崩れた屋敷をあとにした。": "Without a word to anyone, Kain left the ruined mansion.", "「……借りは、これで返したぜ」": "\"...Guess we're even now.\"", "東の空が白みはじめる。": "The eastern sky began to pale.", "夜明けの街に、ひとつの足音だけが消えていった。": "A single set of footsteps faded into the dawn.", "縄をほどくと、ミカはジンの胸に飛び込んだ。": "Freed from the ropes, Mika threw herself into Jin's arms.", "「来てくれるって、信じてた」": "\"I knew you'd come for me.\"", "夜明けの光が、二人と街を静かに照らしていた。": "The light of dawn quietly fell over the two of them and the city.", "ジンと恋人のミカは、いつものように夜道を歩いていた。": "Jin and his girlfriend Mika were walking home, like any other night.", "この街の夜は、暴力集団「デッドエンド団」が支配していた。": "The city's nights belonged to a violent gang: the DEAD END.", "ミカは、団員たちに連れ去られた。": "Mika was dragged away by the gang.", "警察は、あてにならない。": "The police were no help.", "読み込み中…": "LOADING…", "♪ 音楽：": "♪ MUSIC: ", "オン": "ON", "オフ": "OFF", "ステージセレクト": "STAGE SELECT", "もどる": "BACK", "ステージセレクトでは、選んだ1面だけを遊べます（ハイスコアは記録されません）。": "In Stage Select you play a single area (high scores are not recorded).", "エンディングは「はじめから」で1〜5面を通してクリアした時だけ見られます。": "The ending can only be seen by clearing Areas 1–5 in a row from NEW GAME.", "エンディングは「はじめから」で1〜5面を通してクリアすると見られます": "Clear Areas 1–5 in a row from NEW GAME to see the ending", "ハイスコア": "HIGH SCORE", "カイン戦（試遊）": "KAIN FIGHT (TRIAL)", "ラストバトル（試遊）": "FINAL BATTLE (TRIAL)", "はじめから": "NEW GAME", "カインでプレイ": "PLAY AS KAIN", "パンチ": "PUNCH", "ジャンプ": "JUMP", "必殺技": "SPECIAL", "必殺": "SPECIAL", "スペース": "SPACE", "レバー": "STICK", "矢印キー": "ARROWS", "移動": "MOVE", "無敵の回転攻撃。囲まれた時やつかまれた時の脱出に。敵に当たると体力を8%使う。8%以下では出せない": "Invincible spin attack. Use it to escape when surrounded or grabbed. Costs 8% health when it hits.", "連続技": "COMBO", "当て続けると ジャブ→ストレート→アッパー→ソバット": "Keep hitting: Jab → Straight → Uppercut → Spin Kick", "飛び蹴り": "JUMP KICK", "バイクも叩き落とせる": "Knocks riders off their bikes", "つかむ": "GRAB", "敵に向かって歩く": "Walk into an enemy", "武器": "WEAPONS", "拾う": "PICK UP", "近くで": " near ", "投げる（つかんだまま）": "THROWS (while grabbing)", "投げる": "THROW", "背負い投げ": "OVER THE SHOULDER", "後ろへ投げる": "BACK THROW", "膝蹴り": "KNEE", "ナイフ・鉄パイプ・チェーン。殴った敵は一撃で倒れる。食べ物やお金も、上に立ってパンチで拾う": "Knife, pipe, chain. Food and money: stand on them and punch to pick up.", "▶ タップで次へ": "▶ TAP TO CONTINUE", "おわり": "THE END", "スコア": "SCORE", "タップでタイトルへ": "TAP FOR TITLE", "コンティニュー？": "CONTINUE?", "コンティニューするとスコアは0に戻ります": "Continuing resets your score to 0", "タップでコンティニュー": "TAP TO CONTINUE", "ゲームオーバー": "GAME OVER", "が壊れた": " BROKE!", "体力が足りない": "NOT ENOUGH HEALTH", "必殺技で逃げろ！": "USE YOUR SPECIAL TO BREAK FREE!", "体力ボーナス": "HEALTH BONUS", "ノーミスボーナス": "NO-MISS BONUS", "なし": "NONE", "最大連続ヒット": "MAX COMBO", "デッドエンド団　壊滅！": "DEAD END DESTROYED!", "一時停止中": "PAUSED", "一時停止": "PAUSE", "再開": "RESUME", "タイトルに戻る": "QUIT TO TITLE", "ランク": "RANK", "自己ベスト！": "NEW BEST!", "クリア！": "CLEAR!", "タップでステージセレクトへ": "TAP FOR STAGE SELECT", "残り": "LIVES", "カイン編": "KAIN'S", "エンディング": "ENDING", "タップで再生": "TAP TO PLAY", "決定ボタンでスキップ": "PRESS A BUTTON TO SKIP"};
+const TRD={"夕日が、二人とエンドシティを照らしていた。": "The setting sun shone on the two of them, and on END CITY.", "カインは何も言わず、屋上から夕日を見つめていた。": "Without a word, Kain watched the sunset from the rooftop.", "街が、静かに夕焼けに染まっていく。": "The city quietly turned red in the evening glow.", "グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。": "Grave fell, and the DEAD END fled in all directions.","警察はやつらの言いなりだ。": "The police do whatever they say.", "俺が行くしかない！": "It's up to me!","第1区　ダウンタウン": "AREA 1  DOWNTOWN", "第2区　ベイブリッジ": "AREA 2  BAY BRIDGE", "第3区　第七埠頭": "AREA 3  PIER 7", "第4区　廃ビル入口": "AREA 4  THE ENTRANCE","夜明けの光が、二人とエンドシティを照らしていた。": "The light of dawn fell over the two of them, and over END CITY.", "カインは何も言わず、屋上から朝日を見つめていた。": "Without a word, Kain watched the sunrise from the rooftop.", "東の空が、静かに白んでいく。": "The eastern sky quietly turned pale.","この街は、デッドエンド団のものだ。": "This city belongs to the DEAD END gang.", "ある夜――": "One night...", "ジンは恋人のミカと、いつもの道を歩いていた。": "Jin was walking his usual way home with his girlfriend, Mika.", "そこへ、デッドエンド団が立ちはだかった。": "Then the DEAD END gang blocked their path.", "連中はミカをさらい、闇に消えた。": "They grabbed Mika and vanished into the dark.", "警察は、やつらの言いなりだ。": "The police do whatever they say.", "ジンは拳を握りしめ、ひとりで後を追った。": "Clenching his fists, Jin went after them alone.", "橋の方から、バイクの爆音が響いてくる。": "The roar of motorcycles echoes from the bridge.", "冷たい雨が降りだした。": "A cold rain began to fall.", "「アジトは廃ビルの最上階だ……たどり着けりゃの話だがな」": "\"The hideout's on the top floor of the abandoned tower... if you can make it that far.\"", "ジンは廃ビルの地下駐車場へ向かった。": "Jin headed for the tower's underground parking garage.", "入り口では、やつらが待ち構えていた。": "At the entrance, they were lying in wait.", "その奥で、ひとりの男が待っていた。": "Deep inside, a man was waiting.", "かつて同じ道場で腕を競った、ジンのライバルだ。": "Jin's old rival, from the dojo where they once trained together.","エンドシティ。": "END CITY.", "この街を好きに操るデッドエンド団。": "The DEAD END gang runs it as they please.", "ある日の夜…": "One night...", "ジンは恋人のミカと、いつもの街を歩いていた。": "Jin was walking through town with his girlfriend, Mika.", "すると突然、二人の前にデッドエンド団が現れた。": "Suddenly, the DEAD END gang blocked their way.", "連中はミカをさらい、夜の街に消えた。": "They grabbed Mika and vanished into the night.", "警察もやつらに牛耳られていて動かない。": "The police are in their pocket. No help there.", "ジンは拳を握りしめ、ひとり連中を追った。": "Clenching his fists, Jin went after them alone.", "「あの女なら……橋の向こうだ」": "\"The girl...? She's across the bridge.\"", "遠くでバイクの爆音が聞こえる。": "The roar of motorcycles echoes in the distance.", "「……港だ。女は倉庫に運んだ」": "\"...The harbor. We took her to the warehouse.\"", "冷たい雨が降りはじめる…": "A cold rain begins to fall...", "ジンは橋を渡り、埠頭へ急いだ。": "Jin crossed the bridge and hurried to the docks.", "「アジトはあの廃ビルの最上階だ……お前じゃ無理だがな」": "\"The hideout's on the top floor of that abandoned tower... not that you'll make it.\"", "ジンは廃ビルに向かうため、地下駐車場に向かった。": "To reach the tower, Jin headed for its underground parking garage.", "駐車場の入り口で、やつらが待ち構えている。": "They were lying in wait at the garage entrance.", "エレベーターが最上階で止まった。": "The elevator stopped at the top floor.", "部屋の奥では、一人の男がジンを待っていた。": "At the back of the room, a man was waiting for Jin.", "カイン。": "Kain.", "二人はかつて、同じ道場で腕を磨いたライバルだった。": "Long ago, the two had been rivals, training in the same dojo.","ザック": "Zack", "レイ": "Ray", "ジミー": "Jimmy", "トニー": "Tony", "マルコ": "Marco", "ディエゴ": "Diego", "ブッチ": "Butch", "キリ": "Kiri", "ジャック": "Jack", "ルーク": "Luke", "ヴィト": "Vito", "カルロ": "Carlo", "ルチアーノ": "Luciano", "ロン": "Ron", "フェイ": "Fei", "チェン": "Chen", "影丸": "Kagemaru", "疾風": "Hayate", "紅蓮": "Guren", "ボルト": "Bolt", "ダンテ": "Dante", "ゴードン": "Gordon", "ダイナ": "Dyna", "ユカ": "Yuka", "リリ": "Lili", "サユ": "Sayu", "大岩": "Oiwa", "雷電": "Raiden", "黒潮": "Kuroshio", "ドーザ": "Dozer", "バルク": "Bulk", "ゴンゾ": "Gonzo", "スピード": "Speed", "ジェット": "Jet", "暴走バイク": "Wild Bike", "マレット": "Mallet", "カーフ": "Calf", "ケッジ": "Kedge", "ハンマー": "Hammer", "ブル": "Bull", "アンカー": "Anchor", "ゴリアテ": "Goliath", "カイン": "Kain", "グレイヴ": "Grave", "ボマー": "Bomber", "ヒューズ": "Fuse", "サイボーグカイン": "Cyborg Kain", "ジン": "Jin", "ミカ": "Mika", "デッドエンド団": "DEAD END", "ナイフ": "Knife", "鉄パイプ": "Pipe", "チェーン": "Chain", "爆弾": "Bomb", "第1区　繁華街": "AREA 1  DOWNTOWN", "第2区　鉄橋": "AREA 2  IRON BRIDGE", "第3区　雨の埠頭": "AREA 3  RAINY DOCKS", "第4区　貨物エレベーター": "AREA 4  FREIGHT ELEVATOR", "第5区　デッドエンド団アジト": "AREA 5  DEAD END HIDEOUT", "ネオンがにじむ夜の街。": "A city of bleeding neon nights.", "暴力集団「デッドエンド団」が、この街の夜を支配していた。": "A violent gang called the DEAD END ruled its streets after dark.", "ある晩、ジンの恋人ミカが、団員たちに連れ去られた。": "One night, Jin's girlfriend Mika was taken by the gang.", "警察はあてにならない。": "The police were no help.", "ジンは拳を握りしめ、ひとり夜の街へ駆け出した。": "Clenching his fists, Jin ran alone into the night.", "ハンマーが、地響きとともに崩れ落ちた。": "Hammer crashed to the ground with a thunderous thud.", "「ミカは……橋の向こうだ……」": "\"Mika's... across the bridge...\"", "遠くで、バイクの爆音が響く。": "Engines roar in the distance.", "ジンは鉄橋へ走った。": "Jin raced to the iron bridge.", "ブルを倒し、ジンは鉄橋を渡りきった。": "With Bull down, Jin made it across the bridge.", "「女は……港の倉庫へ運んだ……」": "\"The girl... we took her to the harbor warehouse...\"", "冷たい雨が降りはじめた。": "A cold rain began to fall.", "ジンは夜の埠頭へ向かった。": "Jin headed for the docks.", "アンカーが、濡れた岸壁に沈んだ。": "Anchor sank onto the rain-soaked pier.", "「アジトは……あの廃ビルの最上階だ……」": "\"The hideout... top floor of that abandoned tower...\"", "ジンは貨物エレベーターに飛び乗った。": "Jin jumped onto the freight elevator.", "上の階から、男たちの足音が降ってくる。": "Footsteps thunder down from the floors above.", "エレベーターが最上階に着いた。": "The elevator reached the top floor.", "扉の向こうは、デッドエンド団のアジトだった。": "Beyond the door lay the DEAD END hideout.", "その奥に、見覚えのある男が待っている。": "Deep inside, a familiar face was waiting.", "かつて同じ道場で拳を磨いた男、カイン。": "Kain. They once trained side by side in the same dojo.", "グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。": "Grave fell, and the DEAD END fled in all directions.", "カインは誰にも告げず、崩れた屋敷をあとにした。": "Without a word to anyone, Kain left the ruined mansion.", "「……借りは、これで返したぜ」": "\"...Guess we're even now.\"", "東の空が白みはじめる。": "The eastern sky began to pale.", "夜明けの街に、ひとつの足音だけが消えていった。": "A single set of footsteps faded into the dawn.", "縄をほどくと、ミカはジンの胸に飛び込んだ。": "Freed from the ropes, Mika threw herself into Jin's arms.", "「来てくれるって、信じてた」": "\"I knew you'd come for me.\"", "夜明けの光が、二人と街を静かに照らしていた。": "The light of dawn quietly fell over the two of them and the city.", "ジンと恋人のミカは、いつものように夜道を歩いていた。": "Jin and his girlfriend Mika were walking home, like any other night.", "この街の夜は、暴力集団「デッドエンド団」が支配していた。": "The city's nights belonged to a violent gang: the DEAD END.", "ミカは、団員たちに連れ去られた。": "Mika was dragged away by the gang.", "警察は、あてにならない。": "The police were no help.", "読み込み中…": "LOADING…", "♪ 音楽：": "♪ MUSIC: ", "オン": "ON", "オフ": "OFF", "ステージセレクト": "STAGE SELECT", "もどる": "BACK", "ステージセレクトでは、選んだ1面だけを遊べます（ハイスコアは記録されません）。": "In Stage Select you play a single area (high scores are not recorded).", "エンディングは「はじめから」で1〜5面を通してクリアした時だけ見られます。": "The ending can only be seen by clearing Areas 1–5 in a row from NEW GAME.", "エンディングは「はじめから」で1〜5面を通してクリアすると見られます": "Clear Areas 1–5 in a row from NEW GAME to see the ending", "ハイスコア": "HIGH SCORE", "カイン戦（試遊）": "KAIN FIGHT (TRIAL)", "ラストバトル（試遊）": "FINAL BATTLE (TRIAL)", "はじめから": "NEW GAME", "カインでプレイ": "PLAY AS KAIN", "パンチ": "PUNCH", "ジャンプ": "JUMP", "必殺技": "SPECIAL", "必殺": "SPECIAL", "スペース": "SPACE", "レバー": "STICK", "矢印キー": "ARROWS", "移動": "MOVE", "無敵の回転攻撃。囲まれた時やつかまれた時の脱出に。敵に当たると体力を8%使う。8%以下では出せない": "Invincible spin attack. Use it to escape when surrounded or grabbed. Costs 8% health when it hits.", "連続技": "COMBO", "当て続けると ジャブ→ストレート→アッパー→ソバット": "Keep hitting: Jab → Straight → Uppercut → Spin Kick", "飛び蹴り": "JUMP KICK", "バイクも叩き落とせる": "Knocks riders off their bikes", "つかむ": "GRAB", "敵に向かって歩く": "Walk into an enemy", "武器": "WEAPONS", "拾う": "PICK UP", "近くで": " near ", "投げる（つかんだまま）": "THROWS (while grabbing)", "投げる": "THROW", "背負い投げ": "OVER THE SHOULDER", "後ろへ投げる": "BACK THROW", "膝蹴り": "KNEE", "ナイフ・鉄パイプ・チェーン。殴った敵は一撃で倒れる。食べ物やお金も、上に立ってパンチで拾う": "Knife, pipe, chain. Food and money: stand on them and punch to pick up.", "▶ タップで次へ": "▶ TAP TO CONTINUE", "おわり": "THE END", "スコア": "SCORE", "タップでタイトルへ": "TAP FOR TITLE", "タップで次へ": "TAP TO CONTINUE", "コンティニュー？": "CONTINUE?", "コンティニューするとスコアは0に戻ります": "Continuing resets your score to 0", "タップでコンティニュー": "TAP TO CONTINUE", "ゲームオーバー": "GAME OVER", "が壊れた": " BROKE!", "体力が足りない": "NOT ENOUGH HEALTH", "必殺技で逃げろ！": "USE YOUR SPECIAL TO BREAK FREE!", "体力ボーナス": "HEALTH BONUS", "ノーミスボーナス": "NO-MISS BONUS", "なし": "NONE", "最大連続ヒット": "MAX COMBO", "デッドエンド団　壊滅！": "DEAD END DESTROYED!", "一時停止中": "PAUSED", "一時停止": "PAUSE", "再開": "RESUME", "タイトルに戻る": "QUIT TO TITLE", "ランク": "RANK", "自己ベスト！": "NEW BEST!", "クリア！": "CLEAR!", "タップでステージセレクトへ": "TAP FOR STAGE SELECT", "残り": "LIVES", "カイン編": "KAIN'S", "エンディング": "ENDING", "タップで再生": "TAP TO PLAY", "決定ボタンでスキップ": "PRESS A BUTTON TO SKIP"};
 const TRX=[["第(\\d)区　突破！", "AREA $1 CLEAR!"], ["(\\d+)ヒット　ボーナス\\+(\\d+)", "$1 HITS  BONUS +$2"], ["(\\d+)ヒット", "$1 HITS"], ["残りコンティニュー\\s*(\\d+)\\s*回", "CONTINUES LEFT: $1"], ["(\\d+)月(\\d+)日 (\\d+)時(\\d+)分版", "BUILD $1/$2 $3:$4"], ["(\\d+)月(\\d+)日 (\\d+)時版", "BUILD $1/$2 $3:00"]].map(([a,b])=>[new RegExp(a,'g'),b]);
 const TRRE=new RegExp(Object.keys(TRD).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function TR(t){if(LANG!=='en'||typeof t!=='string'||!/[\u3000-\u30ff\u4e00-\u9fff\uff01-\uff5e]/.test(t))return t;for(const [r,b] of TRX)t=t.replace(r,b);return t.replace(TRRE,m=>TRD[m]).replace(/\u3000/g,' ').replace(/（/g,' (').replace(/）/g,')').replace(/：/g,': ')}
@@ -989,7 +991,7 @@ const KEYS=['l','r','u','d','p','j','s','start','b','pause'];
 const keys={},touch={},latch={},IN={},PR={};
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',KeyJ:'p',KeyZ:'p',KeyK:'j',KeyX:'j',KeyL:'j',KeyC:'j',Space:'s',KeyV:'s',Enter:'start',KeyB:'b',KeyQ:'b',Escape:'pause',KeyP:'pause'};
 addEventListener('keydown',e=>{const m=KM[e.code];if(!m)return;e.preventDefault();initAudio();if(!e.repeat){latch[m]=1}keys[m]=1});
-document.getElementById('c').addEventListener('pointerdown',()=>{if(mode==='movie'){initAudio();latch.start=1}});
+document.getElementById('c').addEventListener('pointerdown',()=>{if(mode==='movie'||mode==='cast'){initAudio();latch.start=1}});
 addEventListener('keyup',e=>{const m=KM[e.code];if(m)keys[m]=0});
 // ゲームパッド：十字キー／左スティック＝移動、□(X)＝パンチ、×(A)＝ジャンプ、○(B)＝必殺、START＝決定・一時停止
 const gp={};let gpOn=false;
@@ -1124,7 +1126,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 21時50分版';
+const BUILD='12月9日 23時00分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1174,7 +1176,7 @@ function startStage(i){
  for(const [i,w] of (S.th.weapons||[]).entries()){if(EL)ents.push({kind:'barrel',x:Math.min(mx(w[0]),PITX-20),y:w[1],z:240+i*90,item:w[2],look:'crate'});else ents.push({kind:'weapon',type:w[2],x:mx(w[0]),y:w[1],z:0,t:30})}
  mode='play';stageDied=false;tallyEl.style.display='none';document.getElementById('pname').textContent=TR(KAIN?'カイン':'ジン');hideScreen();hud.style.display='block';showMsg(S.th.name,170);playMusic(S.th.music,true);
 }
-function showEnding(){mode='ending';hud.style.display='none';playMusic('ending');showScreen(endKeyHTML()+'<div class="big" style="margin-top:.6em">おわり</div><p>スコア '+score+'</p><p>ハイスコア '+Math.max(hiScore,score)+'</p><div class="blink">タップでタイトルへ</div>');fitEndLines()}
+function showEnding(){mode='ending';hud.style.display='none';playMusic('ending');showScreen(endKeyHTML()+'<div class="big" style="margin-top:.6em">おわり</div><p>スコア '+score+'</p><p>ハイスコア '+Math.max(hiScore,score)+'</p><div class="blink">タップで次へ</div>');fitEndLines()}
 // エンディングの文は1行に収める（はみ出す行だけ文字を小さくする）
 function fitEndLines(){const ps=[...document.querySelectorAll('.ekey .dtx p')];let m=99;for(const p of ps){p.style.whiteSpace='nowrap';p.style.fontSize='';let f=parseFloat(getComputedStyle(p).fontSize);while(p.scrollWidth>p.clientWidth+1&&f>9){f-=.5;p.style.fontSize=f+'px'}m=Math.min(m,f)}for(const p of ps)p.style.fontSize=m+'px'}  // 全部の行を同じ大きさにそろえる
 addEventListener('resize',()=>{if(mode==='ending')fitEndLines()})
@@ -1187,7 +1189,7 @@ function screenNext(){
  else if(mode==='story'){const cb=storyCb;storyCb=null;if(cb)cb()}
  else if(mode==='gameover'){toTitle()}
  else if(mode==='continue'){doContinue()}
- else if(mode==='ending'){toTitle()}
+ else if(mode==='ending'){startCast()}
 }
 
 /* ===== オープニングムービー ===== */
@@ -1307,6 +1309,102 @@ function renderMovie(){
  g.fillStyle='#000';g.fillRect(0,0,W,16);g.fillRect(0,H-16,W,16);
  const fa=t<40?1-t/40:(t>MV_END-40?(t-(MV_END-40))/40:0);if(fa>0){g.globalAlpha=Math.min(1,fa);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
 }
+
+
+/* ===== エンディングのあとのおまけ：敵キャラ紹介 ===== */
+const CAST_STG=['ダウンタウン','ベイブリッジ','第七埠頭','廃ビル入口','デッドエンド団アジト'],CAST_STG_E=['DOWNTOWN','BAY BRIDGE','PIER 7','THE ENTRANCE','DEAD END HIDEOUT'];
+const CVS=k=>VARIANTS[k].map(v=>[k,v.name]);
+// t：見出し（日本語, 英語）、st：出てくる区、bg：[区, 場面, 横の位置]、m：並べるキャラ、boss：ボス
+const CAST=[
+ {t:['パンク','PUNKS'],st:0,bg:[0,0,.04],m:CVS('punk')},
+ {t:['チェーン','CHAIN'],st:0,bg:[0,0,.3],m:CVS('chain')},
+ {t:['ナイフ','KNIFE'],st:0,bg:[0,0,.55],m:CVS('knife')},
+ {t:['ギャル','WILDCATS'],st:0,bg:[0,0,.8],m:CVS('woman')},
+ {t:['大男','BRUTES'],st:0,bg:[0,0,.9],m:CVS('brute')},
+ {t:['ボス','BOSS'],st:0,bg:[0,0,1],m:[['hammer'],['hammerL']],boss:1},
+ {t:['カンフー','KUNG FU'],st:1,bg:[1,0,.1],m:CVS('kungfu')},
+ {t:['ガードマン','GUARDS'],st:1,bg:[1,0,.45],m:CVS('guard')},
+ {t:['ライダー','RIDERS'],st:1,bg:[1,0,.8],m:[['bike','スピード'],['bike','ジェット']],bike:1},
+ {t:['力士','SUMO'],st:1,bg:[1,1,.4],m:CVS('sumo')},
+ {t:['ボス','BOSS'],st:1,bg:[1,1,1],m:[['bull'],['bullL']],boss:1},
+ {t:['ガンマン','GUNMEN'],st:2,bg:[2,0,.15],m:CVS('gun')},
+ {t:['忍者','NINJA'],st:2,bg:[2,0,.5],m:CVS('ninja')},
+ {t:['ボマー','BOMBER'],st:2,bg:[2,0,.85],m:CVS('bomber')},
+ {t:['ボス','BOSS'],st:2,bg:[2,1,.0],m:[['anchor'],['anchorL']],boss:1},
+ {t:['ボス','BOSS'],st:3,bg:[3,1,.5],m:[['mech'],['proto'],['protoB']],boss:1},
+ {t:['ライバル','RIVAL'],st:4,bg:[4,1,0],m:[['rival'],['rival','',1]],boss:1},
+ {t:['首領','THE BOSS'],st:4,bg:[4,2,0],m:[['grave']],boss:1},
+ {fin:1,bg:[0,0,.04]}
+];
+const CAST_POSE={punk:'p1',chain:'s1',knife:'slash',gyaru:'kick',brute:'s1',kf:'k1',guard:'s1',gun:'aim',nin:'n0',bomb:'t1',sm:'t1',ham:'sm1',bull:'c1',anc:'s1',grave:'f1',rival:'sobat',goliath:'signal',golP:'pext2',golB:'spinA'};
+let castI=0,castT=0,castE=[],castBgC={};
+const castEl=document.getElementById('cast'),castSkip=document.getElementById('castskip');
+castSkip.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(mode==='cast')endCast()});
+function castBg(i,a){const key=i+'_'+a;if(castBgC[key])return castBgC[key];const th=THEMES[i],L0=th.len;let o;
+ if(a===0)o=buildStage(i);else{o={th,fires:[],lamps:[],doors:[],cars:[]};buildArea2(a,o,L0)}
+ th.len=L0;o.fixed=!!(th.bgs&&th.bgs[a]&&th.bgs[a].fixed);return castBgC[key]=o}
+function castMk(k,vn,cy){
+ const T=ETYPES[k],vs=k==='bike'?null:VARIANTS[k],vv=vs?(vs.find(v=>v.name===vn)||vs[0]):null;
+ const e={kind:'enemy',type:T.base||k,T,spr:T.spr,pal:makePal(T.pal||T.spr,vv),sc:T.sc||1,name:vv?vv.name:(T.names?T.names[0]:''),x:0,y:152,z:0,vx:0,vz:0,face:-1,st:'walk',t:0,inv:0,glow:0,flash:0,dead:false,move:null,lifted:false,aiming:false,hp:1,max:1};
+ if(k==='grave'&&SPR.sprites.graveN)e.art='graveN';
+ if((k==='anchor'||k==='anchorL')&&SPR.sprites.ancN)e.art=k==='anchor'?'ancN':'ancL';
+ if((k==='bull'||k==='bullL')&&SPR.sprites.bullN)e.art=k==='bull'?'bullN':'bullL';
+ if((k==='hammer'||k==='hammerL')&&SPR.sprites.hamN)e.art=k==='hammer'?'hamN':'hamL';
+ if(ART_MAP[e.name]&&SPR.sprites[ART_MAP[e.name]])e.art=ART_MAP[e.name];
+ if(k==='bike'){const v=VARIANTS.rider.find(v=>v.name===vn)||VARIANTS.rider[0];e.name=v.name;e.riderName=v.name;e.riderArt={'スピード':'riderS','ジェット':'riderJ'}[v.name];e.pal=makePal('rider',v);e.st='ride'}
+ if(cy){e.pal=makePal('cyborg');if(SPR.sprites.rivalcy)e.spr='rivalcy';e.name='サイボーグカイン';e.cyborg=1}
+ const set=e.T.mech?golSet(e):(e.art||e.spr),SP=SPR.sprites[set]||{};
+ e.idleF=['idle','idle0','ready'].find(n=>SP[n]);
+ if(e.T.mech)e.poseF=CAST_POSE[set];else for(const p in CAST_POSE)if(set.startsWith(p)){e.poseF=CAST_POSE[p];break}
+ if(e.poseF&&!SP[e.poseF])e.poseF=null;
+ return e}
+function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castSkip.textContent=LANG==='en'?'SKIP ▶▶':'スキップ ▶▶';castSkip.style.display='block';castEl.style.display='block';castBgC={};castScene(0)}
+function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
+ if(sc.fin){
+  castE=[{a:{spr:'hero',pal:HEROPAL,x:-24,y:152,z:0,face:1,f:'walk0'},tx:142},{a:{spr:'mika',pal:Object.assign({},BASEPAL,PALS.mika,{id:'mika_cast'}),x:W+24,y:150,z:0,face:-1,f:'mstand'},tx:178}];
+  castEl.innerHTML='';return}
+ const n=sc.m.length,big=sc.boss&&sc.m.some(m=>ETYPES[m[0]].mech),gap=W/(n+1);
+ sc.m.forEach((m,k)=>{const e=castMk(m[0],m[1],m[2]);e.tx=big?[92,192,272][k]:Math.round(gap*(k+1)+(sc.bike?-20:0));e.x=W+(e.T.mech&&!e.T.mk?90:30)+k*36;e.cd=k*6;e.y=sc.bike?(k?156:146):152;
+  e.vx=(e.x-e.tx)/(sc.bike?34:52);e.poseAt=(sc.boss?70:62)+k*14;castE.push(e)});
+ h+='<div class="ct">'+(en?sc.t[1]:sc.t[0])+'</div><div class="cs">'+(en?CAST_STG_E[sc.st]:CAST_STG[sc.st])+'</div>';
+ for(const e of castE)h+='<div class="cn'+(sc.boss?' bs':'')+'" style="left:'+(e.tx/W*100)+'%;top:'+((Math.max(...castE.map(q=>q.y))+6)/H*100)+'%">'+TR(e.name)+'</div>';
+ castEl.innerHTML=h}
+function castDur(){const sc=CAST[castI];return sc.fin?420:sc.boss?230:sc.bike?170:180}
+function castUpd(){
+ const sc=CAST[castI];castT++;updParts();
+ if(PR.pause){endCast();return}
+ if(castT>12&&(PR.start||PR.p||PR.j||PR.s)){if(sc.fin)endCast();else castScene(castI+1);return}
+ if(castT>=castDur()){if(sc.fin)endCast();else castScene(castI+1);return}
+ if(sc.fin){const[j,m]=castE;
+  if(j.a.x<j.tx){j.a.x=Math.min(j.tx,j.a.x+1.7);j.a.f=wk(castT,5)}else j.a.f=castT>200?'raise':'idle'+((castT>>4)&1);
+  if(m.a.x>m.tx){m.a.x=Math.max(m.tx,m.a.x-1.1);m.a.f='mwalk'+(((castT/7)|0)%4)}else m.a.f=castT>200?((castT>>3)&1?'cheer':'mstand'):'mstand';
+  if(castT===150)castEl.innerHTML='<div class="ty">'+(LANG==='en'?'THANK YOU FOR PLAYING':'Thank you for playing!')+'</div>';
+  return}
+ const ns=castEl.querySelectorAll('.cn');
+ castE.forEach((e,k)=>{if(castT<e.cd)return;e.t++;
+  if(e.x>e.tx){e.x=Math.max(e.tx,e.x-e.vx);if(!sc.bike)e.st='walk';e.fr=null;return}
+  if(sc.bike){e.st='ride';if(castT>=e.poseAt&&ns[k])ns[k].classList.add('on');return}
+  const p=castT-e.poseAt;e.st='idle';
+  e.fr=(p>=0&&p<44&&e.poseF)?e.poseF:e.idleF;
+  if(p===0){if(ns[k])ns[k].classList.add('on');if(e.poseF)snd(sc.boss?'heavy':'whiff')}
+  if(p>=0&&p<44&&e.T.mech&&e.T.mk&&e.T.twin){e.move='spin';e.st='atk';e.fr=null}else{e.move=null}});
+}
+function endCast(){castEl.style.display='none';castEl.innerHTML='';castSkip.style.display='none';castE=[];toTitle()}
+function renderCast(){
+ g.fillStyle='#000';g.fillRect(0,0,W,H);const sc=CAST[castI];if(!sc)return;
+ const B=castBg(sc.bg[0],sc.bg[1]),c=B.fixed?0:Math.round(Math.max(0,B.stage.width-W)*sc.bg[2]);
+ g.drawImage(B.sky,0,0);g.drawImage(B.far,-Math.round(c*.2),0);g.drawImage(B.mid,-Math.round(c*.5),0);g.drawImage(B.stage,-c,0);
+ // 文字を読みやすくするため、上と下を暗くする
+ let gr=g.createLinearGradient(0,0,0,56);gr.addColorStop(0,'rgba(6,2,14,.75)');gr.addColorStop(1,'rgba(6,2,14,0)');g.fillStyle=gr;g.fillRect(0,0,W,56);
+ gr=g.createLinearGradient(0,140,0,180);gr.addColorStop(0,'rgba(6,2,14,0)');gr.addColorStop(1,'rgba(6,2,14,.7)');g.fillStyle=gr;g.fillRect(0,140,W,40);
+ cam=0;
+ if(sc.fin){for(const o of castE)drawActor(o.a)}
+ else{const L=castE.filter(e=>castT>=e.cd).sort((a,b)=>a.y-b.y);for(const e of L)drawEnt(e)}
+ drawParts();
+ g.fillStyle='#000';g.fillRect(0,0,W,10);g.fillRect(0,H-10,W,10);
+ const d=castDur(),fa=castT<14?1-castT/14:(castT>d-14?(castT-(d-14))/14:0);if(fa>0){g.globalAlpha=Math.min(1,fa);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
+}
+if(/[?&]cast/.test(location.search))addEventListener('load',()=>setTimeout(()=>{initAudio&&0;startCast()},1500));
 
 /* ===== 判定 ===== */
 function isGiant(e){return !!(e.T&&e.T.giant)}
@@ -1652,6 +1750,7 @@ function updPlayer(){
 const VWEIGHT=[[74,26,0],[53,37,10],[37,43,20],[27,43,30],[18,42,40]];
 function pickVariant(vs){if(vs.length<2)return vs[0];const w=VWEIGHT[Math.min(stageIdx,4)],ws=vs.map((v,i)=>{const k=i/(vs.length-1)*2,j=Math.min(1,Math.floor(k)),f=k-j;return w[j]*(1-f)+w[j+1]*f});
  let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<vs.length;i++){r-=ws[i];if(r<0)return vs[i]}return vs[vs.length-1]}
+const ART_MAP={'大岩':'smO','雷電':'smR','黒潮':'smK','ゴンゾ':'bruteC','バルク':'bruteB','ドーザ':'bruteA','ユカ':'gyaruY','リリ':'gyaruR','サユ':'gyaruS','ザック':'punkZ','レイ':'punkR','ジミー':'punkJ','トニー':'punkT','マルコ':'chainM','影丸':'ninK','疾風':'ninH','紅蓮':'ninG','ボルト':'guardB','ダンテ':'guardD','ゴードン':'guardG','ダイナ':'bombD','ボマー':'bombB','ヒューズ':'bombH','ロン':'kfR','フェイ':'kfF','チェン':'kfC','ヴィト':'gunV','カルロ':'gunC','ルチアーノ':'gunL','スピード':'riderS','ジェット':'riderJ','ディエゴ':'chainD','ブッチ':'chainB','キリ':'knifeK','ジャック':'knifeJ','ルーク':'knifeL'};
 function spawnEnemy(o){
  const T=ETYPES[o.k],side=(o.s==='L'?-1:1)*(S.th.rev?-1:1),hp=o.hp||T.hp;if(o.k==='bike'&&o.s==='D')o.s='R';
  const vs=VARIANTS[o.k],vv=vs?pickVariant(vs):null;
@@ -1677,7 +1776,7 @@ function spawnEnemy(o){
  if((o.k==='anchor'||o.k==='anchorL')&&SPR.sprites.ancN)e.art=o.k==='anchor'?'ancN':'ancL';
  if((o.k==='bull'||o.k==='bullL')&&SPR.sprites.bullN)e.art=o.k==='bull'?'bullN':'bullL';
  if((o.k==='hammer'||o.k==='hammerL')&&SPR.sprites.hamN)e.art=o.k==='hammer'?'hamN':'hamL';
- {const AM={'大岩':'smO','雷電':'smR','黒潮':'smK','ゴンゾ':'bruteC','バルク':'bruteB','ドーザ':'bruteA','ユカ':'gyaruY','リリ':'gyaruR','サユ':'gyaruS','ザック':'punkZ','レイ':'punkR','ジミー':'punkJ','トニー':'punkT','マルコ':'chainM','影丸':'ninK','疾風':'ninH','紅蓮':'ninG','ボルト':'guardB','ダンテ':'guardD','ゴードン':'guardG','ダイナ':'bombD','ボマー':'bombB','ヒューズ':'bombH','ロン':'kfR','フェイ':'kfF','チェン':'kfC','ヴィト':'gunV','カルロ':'gunC','ルチアーノ':'gunL','スピード':'riderS','ジェット':'riderJ','ディエゴ':'chainD','ブッチ':'chainB','キリ':'knifeK','ジャック':'knifeJ','ルーク':'knifeL'};if((T.spr==='sumo'||T.spr==='brute'||T.spr==='woman'||T.spr==='punk'||T.spr==='knife'||T.spr==='gang'||T.spr==='mafia'||T.spr==='kungfu'||T.spr==='bomber'||T.spr==='guard'||T.spr==='ninja'||o.k==='rider')&&SPR.sprites[AM[e.name]]){e.art=AM[e.name];if(o.k==='rider'){e.noKnife=1;e.ew=null}}}
+ {const AM=ART_MAP;if((T.spr==='sumo'||T.spr==='brute'||T.spr==='woman'||T.spr==='punk'||T.spr==='knife'||T.spr==='gang'||T.spr==='mafia'||T.spr==='kungfu'||T.spr==='bomber'||T.spr==='guard'||T.spr==='ninja'||o.k==='rider')&&SPR.sprites[AM[e.name]]){e.art=AM[e.name];if(o.k==='rider'){e.noKnife=1;e.ew=null}}}
  if(o.buttAfter)e.buttAfter=1;
  if(o.tackleFirst)e.tackleFirst=1;
  if(o.name&&T.big)e.aggr=1;
@@ -2038,7 +2137,7 @@ function mBox(x,y,w,h,P3){x=Math.round(x);y=Math.round(y);g.fillStyle='#0c0810';
 function mJoint(x,y,r,P3){pcircle(g,Math.round(x),Math.round(y),r+1,'#0c0810');pcircle(g,Math.round(x),Math.round(y),r,P3[0]);pcircle(g,Math.round(x)-1,Math.round(y)-1,Math.max(1,r-3),P3[1])}
 function ik(ax,ay,bx,by,l1,l2,bend){const dx=bx-ax,dy=by-ay;let d=Math.hypot(dx,dy);const dd=Math.min(d,l1+l2-.01);const a=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+dd*dd-l2*l2)/(2*l1*dd))));const an=a+c*bend;return [ax+Math.cos(an)*l1,ay+Math.sin(an)*l1]}
 function golSet(e){if(e.T.mk){const k=e.T.twin?'golB':'golP';if(SPR.sprites[k])return k;return 'golmini'}return 'goliath'}
-function golFrame(e){const t=e.t,st=e.st,mv=e.move;
+function golFrame(e){if(e.fr)return e.fr;const t=e.t,st=e.st,mv=e.move;
  if(mv==='spin'&&(st==='wind'||st==='atk')&&SPR.sprites[golSet(e)].spinA)return (t>>2)&1?'spinB':'spinA';
  // 伸びるパンチ（小型）
  if(mv==='stretch'&&e.T.mk&&SPR.sprites.golmini.pext2){
@@ -2538,6 +2637,7 @@ function update(){
  if(msgT>0){msgT--;if(msgT===0)msgEl.classList.remove('on')}
  if(mode==='play'&&PR.pause){togglePause();return}
  if(paused){screenT++;if(screenT>10&&menuItems.length){const n=menuItems.length;if(PR.u){menuSel=(menuSel+n-1)%n;menuRefresh();snd('cursor')}if(PR.d){menuSel=(menuSel+1)%n;menuRefresh();snd('cursor')}if(PR.start||PR.p||PR.j)menuAct()}return}
+ if(mode==='cast'){castUpd();return}
  if(mode==='movie'){movieUpd();if(mode==='movie'&&movieT>30&&(PR.start||PR.p||PR.j||PR.s))endMovie();return}
  if(mode!=='play'){
   screenT++;if(P&&mode!=='continue')P.t++;updParts();
@@ -2977,7 +3077,7 @@ function bruteFrame(e){const t=e.t,st=e.st;
   case 'drop':case 'leap':case 'flip':return e.z>4?'s0':'t0';
   case 'dying':return t<12?'h2':(t<24?'a1':'d2');
   default:return 'idle'}}
-function midFrame(e){if(e.art.startsWith('grave'))return graveFrame(e);if(e.art.startsWith('anc'))return anchorFrame(e);if(e.art.startsWith('bull'))return bullFrame(e);if(e.art.startsWith('ham'))return hammerFrame(e);if(e.art.startsWith('sm'))return sumoFrame(e);if(e.art.startsWith('nin'))return ninjaFrame(e);if(e.art.startsWith('guard'))return guardFrame(e);if(e.art.startsWith('bomb'))return bomberFrame(e);if(e.art.startsWith('kf'))return kungfuFrame(e);if(e.art.startsWith('gun'))return gunFrame(e);if(e.art.startsWith('rider'))return riderFrame(e);if(e.art.startsWith('brute'))return bruteFrame(e);if(e.art.startsWith('gyaru'))return gyaruFrame(e);if(e.art.startsWith('knife'))return knifeFrame(e);if(e.art.startsWith('chain'))return chainFrame(e);if(e.art.startsWith('punk'))return punkFrame(e);const t=e.t,st=e.st,su=e.art.startsWith('sumo');
+function midFrame(e){if(e.fr)return e.fr;if(e.art.startsWith('grave'))return graveFrame(e);if(e.art.startsWith('anc'))return anchorFrame(e);if(e.art.startsWith('bull'))return bullFrame(e);if(e.art.startsWith('ham'))return hammerFrame(e);if(e.art.startsWith('sm'))return sumoFrame(e);if(e.art.startsWith('nin'))return ninjaFrame(e);if(e.art.startsWith('guard'))return guardFrame(e);if(e.art.startsWith('bomb'))return bomberFrame(e);if(e.art.startsWith('kf'))return kungfuFrame(e);if(e.art.startsWith('gun'))return gunFrame(e);if(e.art.startsWith('rider'))return riderFrame(e);if(e.art.startsWith('brute'))return bruteFrame(e);if(e.art.startsWith('gyaru'))return gyaruFrame(e);if(e.art.startsWith('knife'))return knifeFrame(e);if(e.art.startsWith('chain'))return chainFrame(e);if(e.art.startsWith('punk'))return punkFrame(e);const t=e.t,st=e.st,su=e.art.startsWith('sumo');
  switch(st){
   case 'walk':case 'emerge':return 'w'+(((t/7)|0)%4);
   case 'wind':e.wasDash=0;e.thrown=0;if(e.dash)return su?(t<10?'dpre':'dcr'):'land';return su?'swind':'wind';
@@ -3155,6 +3255,7 @@ function drawRain(){
  g.globalAlpha=1}
 function render(){
  if(mode==='movie'){renderMovie();return}
+ if(mode==='cast'){renderCast();return}
  g.fillStyle='#000';g.fillRect(0,0,W,H);
  if(!S)return;
  let ox=0,oy=0;if(shake>0){ox=Math.round((Math.random()*2-1)*shake);oy=Math.round((Math.random()*2-1)*shake)}
