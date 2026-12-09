@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 .endimg{width:min(92vw,62vh);border-color:#e8a060}
 #screen{overflow-y:auto;justify-content:safe center;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#screen *{touch-action:pan-y}
 #cap{position:absolute;left:0;right:0;bottom:1.2%;text-align:center;pointer-events:none;display:none;font-size:calc(var(--u)*3.1);color:#fff;text-shadow:2px 2px 0 #000;padding:0 4%;line-height:1.3}#cap span{animation:capin .5s;transition:opacity .3s}#cap.fo span{opacity:0}#cap.two{font-size:calc(var(--u)*2.6);line-height:1.2;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}@keyframes capin{from{opacity:0}to{opacity:1}}
-#cast{position:absolute;inset:0;pointer-events:none;display:none;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}#cast .ct{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:calc(var(--u)*4.6);letter-spacing:.12em;color:#ffd23a;animation:capin .6s}#cast .cs{position:absolute;left:0;right:0;top:20.5%;text-align:center;font-size:calc(var(--u)*2.2);letter-spacing:.2em;color:#c8c0e0;animation:capin .6s}#cast .cn{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:calc(var(--u)*2.5);opacity:0;transition:opacity .35s,transform .35s;margin-top:calc(var(--u)*1)}#cast .cn.on{opacity:1;margin-top:0}#cast .cn.bs{color:#ff8a8a}#cast .ty{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:calc(var(--u)*5);letter-spacing:.1em;color:#ffd23a;animation:capin 1.2s}
+#cast{position:absolute;inset:0;pointer-events:none;display:none;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}#cast .ct{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:calc(var(--u)*4.6);letter-spacing:.12em;color:#ffd23a;animation:capin .6s}#cast .cs{position:absolute;left:0;right:0;top:20.5%;text-align:center;font-size:calc(var(--u)*2.2);letter-spacing:.2em;color:#c8c0e0;animation:capin .6s}#cast .cn{position:absolute;top:8%;transform:translateX(-50%);white-space:nowrap;line-height:1;opacity:0;transition:opacity .35s,margin-top .35s;margin-top:calc(var(--u)*1.5);color:#ffe9a8;text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}#cast .cn.on{opacity:1;margin-top:0}#cast .cn.bs{color:#ff9a8a}#cast .ty{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:calc(var(--u)*5);letter-spacing:.1em;color:#ffd23a;animation:capin 1.2s}
 #castskip{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2.2);color:#e8e0f0;padding:.3em .8em;border:1px solid rgba(255,255,255,.4);border-radius:1em;background:rgba(0,0,0,.45);display:none;cursor:pointer;z-index:5}
 #skipm{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2);color:#c8c0e0;pointer-events:none;display:none}
 .menu{margin:.7em 0 .9em;display:flex;flex-direction:column;gap:.35em;align-items:center}.mi{padding:.3em 1.2em;border:2px solid #5a4a7a;color:#e8e0f0;min-width:14em;box-sizing:border-box;cursor:pointer;background:#1a1028}.mi.on{border-color:#ffd23a;color:#ffd23a;background:#3a1a30}.mi.on::before{content:'▶ '}.note{color:#c8c0e0;font-size:.85em}
@@ -1126,7 +1126,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 22時20分版';
+const BUILD='12月9日 22時40分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1320,12 +1320,12 @@ const CAST=[
  {t:['チェーン','CHAIN'],st:0,bg:[0,0,.3],m:CVS('chain')},
  {t:['ナイフ','KNIFE'],st:0,bg:[0,0,.55],m:CVS('knife')},
  {t:['ギャル','WILDCATS'],st:0,bg:[0,0,.8],m:CVS('woman')},
- {t:['大男','BRUTES'],st:0,bg:[0,0,.9],m:CVS('brute')},
+ {t:['大男','BRUTES'],mid:1,st:0,bg:[0,0,.9],m:CVS('brute')},
  {t:['ボス','BOSS'],st:0,bg:[0,0,1],m:[['hammer'],['hammerL']],boss:1},
  {t:['カンフー','KUNG FU'],st:1,bg:[1,0,.1],m:CVS('kungfu')},
  {t:['ガードマン','GUARDS'],st:1,bg:[1,0,.45],m:CVS('guard')},
  {t:['ライダー','RIDERS'],st:1,bg:[1,0,.8],m:[['bike','スピード'],['bike','ジェット']],bike:1},
- {t:['力士','SUMO'],st:1,bg:[1,1,.4],m:CVS('sumo')},
+ {t:['力士','SUMO'],mid:1,st:1,bg:[1,1,.4],m:CVS('sumo')},
  {t:['ボス','BOSS'],st:1,bg:[1,1,1],m:[['bull'],['bullL']],boss:1},
  {t:['ガンマン','GUNMEN'],st:2,bg:[2,0,.15],m:CVS('gun')},
  {t:['忍者','NINJA'],st:2,bg:[2,0,.5],m:CVS('ninja')},
@@ -1336,14 +1336,18 @@ const CAST=[
  {t:['首領','THE BOSS'],st:4,bg:[4,2,0],m:[['grave']],boss:1},
  {fin:1,bg:[0,0,.04]}
 ];
-const CAST_POSE={punk:'p1',chain:'s1',knife:'slash',gyaru:'kick',brute:'s1',kf:'k1',guard:'s1',gun:'aim',nin:'n0',bomb:'t1',sm:'t1',ham:'sm1',bull:'c1',anc:'s1',grave:'f1',rival:'sobat',goliath:'signal',golP:'pext2',golB:'spinA'};
+// 決めポーズ：同じ種類でも一人ずつ違うポーズ（並び順に割り当てる）
+const CAST_POSE={punk:['p1','land0','p2','land'],chain:['s1','p1','s0'],knife:['slash2','wind','slash'],gyaru:['kick','cw2','tongue'],brute:['k1','t1','s1'],kf:['k1','p1','k0'],guard:['s0','b0','s1'],gun:['aim','s0','s1'],nin:['s1','n0','j0'],bomb:['t1'],sm:['p2','t0','t1'],
+ hamN:['sm0'],hamL:['e1'],bullN:['v0'],bullL:['c1'],ancN:['s1'],ancL:['c1'],graveN:['s0'],rivalcy:['raise'],rival:['hkick'],goliath:['signal'],golP:['pext2'],golB:['spinA']};
+// 中ボス・ボスの声（ポーズを取ったときに鳴らす）
+const CAST_VOICE={brute:['ba3','ba4','bg1'],sumo:['ba4','ba3','bg1'],hammer:['ba1'],hammerL:['bg4'],bull:['ba2'],bullL:['bg2'],anchor:['ba5'],anchorL:['bg3'],rival:['kv_taa'],grave:['gv_mg']};
 let castI=0,castT=0,castE=[],castBgC={};
 const castEl=document.getElementById('cast'),castSkip=document.getElementById('castskip');
 castSkip.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(mode==='cast')endCast()});
 function castBg(i,a){const key=i+'_'+a;if(castBgC[key])return castBgC[key];const th=THEMES[i],L0=th.len;let o;
  if(a===0)o=buildStage(i);else{o={th,fires:[],lamps:[],doors:[],cars:[]};buildArea2(a,o,L0)}
  th.len=L0;o.fixed=!!(th.bgs&&th.bgs[a]&&th.bgs[a].fixed);return castBgC[key]=o}
-function castMk(k,vn,cy){
+function castMk(k,vn,cy,idx){
  const T=ETYPES[k],vs=k==='bike'?null:VARIANTS[k],vv=vs?(vs.find(v=>v.name===vn)||vs[0]):null;
  const e={kind:'enemy',type:T.base||k,T,spr:T.spr,pal:makePal(T.pal||T.spr,vv),sc:T.sc||1,name:vv?vv.name:(T.names?T.names[0]:''),x:0,y:152,z:0,vx:0,vz:0,face:-1,st:'walk',t:0,inv:0,glow:0,flash:0,dead:false,move:null,lifted:false,aiming:false,hp:1,max:1};
  if(k==='grave'&&SPR.sprites.graveN)e.art='graveN';
@@ -1355,7 +1359,8 @@ function castMk(k,vn,cy){
  if(cy){e.pal=makePal('cyborg');if(SPR.sprites.rivalcy)e.spr='rivalcy';e.name='サイボーグカイン';e.cyborg=1}
  const set=e.T.mech?golSet(e):(e.art||e.spr),SP=SPR.sprites[set]||{};
  e.idleF=['idle','idle0','ready'].find(n=>SP[n]);
- if(e.T.mech)e.poseF=CAST_POSE[set];else for(const p in CAST_POSE)if(set.startsWith(p)){e.poseF=CAST_POSE[p];break}
+ const PL=CAST_POSE[set]||CAST_POSE[Object.keys(CAST_POSE).find(p=>set.startsWith(p))]||[];e.poseF=PL[(idx||0)%PL.length];
+ const VL=CAST_VOICE[k];e.voice=cy?null:VL?VL[(idx||0)%VL.length]:null;
  if(e.poseF&&!SP[e.poseF])e.poseF=null;
  return e}
 function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castSkip.textContent=LANG==='en'?'SKIP ▶▶':'スキップ ▶▶';castSkip.style.display='block';castEl.style.display='block';castBgC={};playMusic('cast');castScene(0)}
@@ -1364,10 +1369,11 @@ function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc)
   castE=[{a:{spr:'hero',pal:HEROPAL,x:-24,y:152,z:0,face:1,f:'walk0'},tx:142},{a:{spr:'mika',pal:Object.assign({},BASEPAL,PALS.mika,{id:'mika_cast'}),x:W+24,y:150,z:0,face:-1,f:'mstand'},tx:178}];
   castEl.innerHTML='';return}
  const n=sc.m.length,big=sc.boss&&sc.m.some(m=>ETYPES[m[0]].mech),gap=W/(n+1);
- sc.m.forEach((m,k)=>{const e=castMk(m[0],m[1],m[2]);e.tx=big?[92,192,272][k]:Math.round(gap*(k+1)+(sc.bike?-20:0));e.x=W+(e.T.mech&&!e.T.mk?90:30)+k*36;e.cd=k*6;e.y=sc.bike?(k?156:146):152;
+ sc.m.forEach((m,k)=>{const e=castMk(m[0],m[1],m[2],k);e.tx=big?[92,192,272][k]:n===2?[94,226][k]+(sc.bike?-12:0):Math.round(gap*(k+1));e.x=W+(e.T.mech&&!e.T.mk?90:30)+k*36;e.cd=k*6;e.y=sc.bike?(k?156:146):152;
   e.vx=(e.x-e.tx)/(sc.bike?34:52);e.poseAt=(sc.boss?70:62)+k*14;castE.push(e)});
- h+='<div class="ct">'+(en?sc.t[1]:sc.t[0])+'</div><div class="cs">'+(en?CAST_STG_E[sc.st]:CAST_STG[sc.st])+'</div>';
- for(const e of castE)h+='<div class="cn'+(sc.boss?' bs':'')+'" style="left:'+(e.tx/W*100)+'%;top:'+((Math.max(...castE.map(q=>q.y))+6)/H*100)+'%">'+TR(e.name)+'</div>';
+  for(const e of castE){const sp=Math.min(130,2*e.tx,2*(W-e.tx),...castE.filter(q=>q!==e).map(q=>Math.abs(q.tx-e.tx)))/W*100;  // 一人分の横幅（%）：となりの人までの間隔
+  const nm=TR(e.name),len=[...nm].reduce((a,ch)=>a+(/[ -~]/.test(ch)?.6:1),0),fs=Math.min(6.2,sp*.8/len);
+  h+='<div class="cn'+(sc.boss||sc.mid?' bs':'')+'" style="left:'+(e.tx/W*100)+'%;font-size:calc(var(--u)*'+fs.toFixed(2)+')">'+nm+'</div>'}
  castEl.innerHTML=h}
 function castDur(){const sc=CAST[castI];return sc.fin?600:sc.boss?250:sc.bike?190:200}  // 全体で約75秒（曲の区切りに合わせる）
 function castUpd(){
@@ -1385,9 +1391,9 @@ function castUpd(){
   if(e.x>e.tx){e.x=Math.max(e.tx,e.x-e.vx);if(!sc.bike)e.st='walk';e.fr=null;return}
   if(sc.bike){e.st='ride';if(castT>=e.poseAt&&ns[k])ns[k].classList.add('on');return}
   const p=castT-e.poseAt;e.st='idle';
-  e.fr=(p>=0&&p<44&&e.poseF)?e.poseF:e.idleF;
-  if(p===0){if(ns[k])ns[k].classList.add('on');if(e.poseF)snd(sc.boss?'heavy':'whiff')}
-  if(p>=0&&p<44&&e.T.mech&&e.T.mk&&e.T.twin){e.move='spin';e.st='atk';e.fr=null}else{e.move=null}});
+  e.fr=(p>=0&&e.poseF)?e.poseF:e.idleF;  // ポーズを取ったら、その場面の終わりまで止める
+  if(p===0){if(ns[k])ns[k].classList.add('on');if(e.voice)snd(e.voice);else if(e.T.mech)snd('heavy');else if(e.cyborg)snd('special');else if(e.poseF)snd('whiff')}
+  });
 }
 function endCast(){castEl.style.display='none';castEl.innerHTML='';castSkip.style.display='none';castE=[];toTitle()}
 function renderCast(){
