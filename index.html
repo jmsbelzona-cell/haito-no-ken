@@ -61,7 +61,6 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 #screen{overflow-y:auto;justify-content:safe center;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#screen *{touch-action:pan-y}
 #cap{position:absolute;left:0;right:0;bottom:1.2%;text-align:center;pointer-events:none;display:none;font-size:calc(var(--u)*3.1);color:#fff;text-shadow:2px 2px 0 #000;padding:0 4%;line-height:1.3}#cap span{animation:capin .5s;transition:opacity .3s}#cap.fo span{opacity:0}#cap.two{font-size:calc(var(--u)*2.6);line-height:1.2;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}@keyframes capin{from{opacity:0}to{opacity:1}}
 #cast{position:absolute;inset:0;pointer-events:none;display:none;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}#cast .ct{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:calc(var(--u)*4.6);letter-spacing:.12em;color:#ffd23a;animation:capin .6s}#cast .cs{position:absolute;left:0;right:0;top:20.5%;text-align:center;font-size:calc(var(--u)*2.2);letter-spacing:.2em;color:#c8c0e0;animation:capin .6s}#cast .cn{position:absolute;top:8%;transform:translateX(-50%);white-space:nowrap;line-height:1;opacity:0;transition:opacity .35s,margin-top .35s;margin-top:calc(var(--u)*1.5);color:#ffe9a8;text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}#cast .cn.on{opacity:1;margin-top:0}#cast .cn.bs{color:#ff9a8a}#cast .ty{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:calc(var(--u)*5);letter-spacing:.1em;color:#ffd23a;animation:capin 1.2s}
-#castskip{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2.2);color:#e8e0f0;padding:.3em .8em;border:1px solid rgba(255,255,255,.4);border-radius:1em;background:rgba(0,0,0,.45);display:none;cursor:pointer;z-index:5}
 #skipm{position:absolute;right:2%;top:1.5%;font-size:calc(var(--u)*2);color:#c8c0e0;pointer-events:none;display:none}
 .menu{margin:.7em 0 .9em;display:flex;flex-direction:column;gap:.35em;align-items:center}.mi{padding:.3em 1.2em;border:2px solid #5a4a7a;color:#e8e0f0;min-width:14em;box-sizing:border-box;cursor:pointer;background:#1a1028}.mi.on{border-color:#ffd23a;color:#ffd23a;background:#3a1a30}.mi.on::before{content:'▶ '}.note{color:#c8c0e0;font-size:.85em}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -93,7 +92,7 @@ html,body{margin:0;height:100%;background:#0b0710;color:#fff;font-family:'DotGot
 <body>
 <div id="game">
   <canvas id="c"></canvas>
-  <div id="cap"></div><div id="cast"></div><div id="castskip">スキップ ▶▶</div><div id="skipm">決定ボタンでスキップ</div>
+  <div id="cap"></div><div id="cast"></div><div id="skipm">決定ボタンでスキップ</div>
   <div id="hud">
     <div id="pl"><div class="row"><span id="pname">ジン</span><span id="lv"></span></div><div class="bar"><i id="php"></i></div><div id="wp"></div><div id="chain"></div></div>
     <div id="scbox"><div id="hi"></div><div id="sc">0000000</div></div>
@@ -1126,7 +1125,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月9日 22時50分版';
+const BUILD='12月9日 23時00分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1341,12 +1340,11 @@ const CAST=[
 ];
 // 決めポーズ：同じ種類でも一人ずつ違うポーズ（並び順に割り当てる）
 const CAST_POSE={punk:['p1','land0','p2','land'],chain:['s1','p1','s0'],knife:['slash2','wind','slash'],gyaru:['kick','cw2','tongue'],brute:['k1','t1','s1'],kf:['k1','p1','k0'],guard:['s0','b0','s1'],gun:['aim','s0','s1'],nin:['s1','n0','j0'],bomb:['t1'],sm:['p2','t0','t1'],
- hamN:['sm0'],hamL:['e1'],bullN:['v0'],bullL:['c1'],ancN:['s1'],ancL:['c1'],graveN:['s0'],rivalcy:['raise'],rival:['hkick'],goliath:['signal'],golP:['pext2'],golB:['spinA']};
+ hamN:['sm0'],hamL:['e1'],bullN:['v0'],bullL:['c1'],ancN:['s1'],ancL:['c1'],graveN:['f0'],rivalcy:['raise'],rival:['hkick'],goliath:['signal'],golP:['pext2'],golB:['spinA']};
 // 中ボス・ボスの声（ポーズを取ったときに鳴らす）
 const CAST_VOICE={brute:['ba3','ba4','bg1'],sumo:['ba4','ba3','bg1'],hammer:['ba1'],hammerL:['bg4'],bull:['ba2'],bullL:['bg2'],anchor:['ba5'],anchorL:['bg3'],rival:['kv_taa'],grave:['gv_mg']};
-let castI=0,castT=0,castE=[],castBgC={};
-const castEl=document.getElementById('cast'),castSkip=document.getElementById('castskip');
-castSkip.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(mode==='cast')endCast()});
+let castI=0,castT=0,castE=[],castBgC={},castB=[];
+const castEl=document.getElementById('cast');
 function castBg(i,a){const key=i+'_'+a;if(castBgC[key])return castBgC[key];const th=THEMES[i],L0=th.len;let o;
  if(a===0)o=buildStage(i);else{o={th,fires:[],lamps:[],doors:[],cars:[]};buildArea2(a,o,L0)}
  th.len=L0;o.fixed=!!(th.bgs&&th.bgs[a]&&th.bgs[a].fixed);return castBgC[key]=o}
@@ -1366,8 +1364,8 @@ function castMk(k,vn,cy,idx){
  const VL=CAST_VOICE[k];e.voice=cy?null:VL?VL[(idx||0)%VL.length]:null;
  if(e.poseF&&!SP[e.poseF])e.poseF=null;
  return e}
-function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castSkip.textContent=LANG==='en'?'SKIP ▶▶':'スキップ ▶▶';castSkip.style.display='block';castEl.style.display='block';castBgC={};playMusic('cast');castScene(0)}
-function castScene(i){castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
+function startCast(){mode='cast';cam=0;ents=[];parts=[];fx=[];P=null;hideScreen();hud.style.display='none';castEl.style.display='block';castBgC={};playMusic('cast');castScene(0)}
+function castScene(i){sndStop('mg',.1);castB=[];castI=i;castT=0;castE=[];parts=[];const sc=CAST[i];if(!sc){endCast();return}const en=LANG==='en';let h='';
  if(sc.fin){
   castE=[{a:{spr:'hero',pal:HEROPAL,x:-24,y:152,z:0,face:1,f:'walk0'},tx:142},{a:{spr:'mika',pal:Object.assign({},BASEPAL,PALS.mika,{id:'mika_cast'}),x:W+24,y:150,z:0,face:-1,f:'mstand'},tx:178}];
   castEl.innerHTML='';return}
@@ -1394,11 +1392,12 @@ function castUpd(){
   if(Math.abs(e.x-e.tx)>.5){e.x+=Math.sign(e.tx-e.x)*Math.min(e.vx,Math.abs(e.tx-e.x));if(!sc.bike)e.st='walk';e.fr=null;if(e.T.mech&&e.t%(e.T.mk?16:22)===1)snd('golstep');return}  // ゴリアテは足音を鳴らして歩くe.x=e.tx;
   if(sc.bike){e.st='ride';if(castT>=e.poseAt&&ns[k])ns[k].classList.add('on');return}
   const p=castT-e.poseAt;e.st='idle';
-  e.fr=(p>=0&&e.poseF)?e.poseF:e.idleF;  // ポーズを取ったら、その場面の終わりまで止める
+  e.fr=(p>=0&&e.poseF)?e.poseF:e.idleF;
+  if(e.type==='grave'&&p>=0){if(p<96){e.fr=(p>>1)&1?'f1':'f0';if(p%4===0){const MZ=gMuz(e);castB.push({x:e.x+e.face*MZ[0],y:e.y-MZ[1]+Math.sin(p*.3)*2,vx:e.face*5.5});e.muz=2}}if(p===0)snd('mg');if(p===96)sndStop('mg',.15)}  // グレイヴはマシンガンを撃つ  // ポーズを取ったら、その場面の終わりまで止める
   if(p===0){if(ns[k])ns[k].classList.add('on');if(e.voice)snd(e.voice);else if(e.T.mech){snd('golstep');snd('special')}else if(e.cyborg)snd('special');else if(e.poseF)snd('swingM')}
   });
 }
-function endCast(){castEl.style.display='none';castEl.innerHTML='';castSkip.style.display='none';castE=[];toTitle()}
+function endCast(){sndStop('mg',.1);castEl.style.display='none';castEl.innerHTML='';castE=[];toTitle()}
 function renderCast(){
  g.fillStyle='#000';g.fillRect(0,0,W,H);const sc=CAST[castI];if(!sc)return;
  const B=castBg(sc.bg[0],sc.bg[1]),c=B.fixed?0:Math.round(Math.max(0,B.stage.width-W)*sc.bg[2]);
@@ -1409,6 +1408,9 @@ function renderCast(){
  cam=0;
  if(sc.fin){for(const o of castE)drawActor(o.a)}
  else{const L=castE.filter(e=>castT>=e.cd).sort((a,b)=>a.y-b.y);for(const e of L)drawEnt(e)}
+ // グレイヴのマシンガン：弾と銃口の光
+ for(const b of castB){b.x+=b.vx;g.fillStyle='#ffe070';g.fillRect(Math.round(b.x)-3,Math.round(b.y),6,1);g.fillStyle='#fff8d0';g.fillRect(Math.round(b.x)+(b.vx<0?-3:1),Math.round(b.y),2,1)}castB=castB.filter(b=>b.x>-10&&b.x<W+10);
+ for(const e of castE)if(e.muz>0){e.muz--;const MZ=gMuz(e),mx=Math.round(e.x+e.face*(MZ[0]+3)),my=Math.round(e.y-MZ[1]);g.fillStyle='#fff4b0';g.fillRect(mx-3,my-1,7,3);g.fillRect(mx-1,my-3,3,7);g.fillStyle='#ffffff';g.fillRect(mx-1,my-1,3,3)}
  drawParts();
  g.fillStyle='#000';g.fillRect(0,0,W,10);g.fillRect(0,H-10,W,10);
  const d=castDur(),fa=castT<14?1-castT/14:(castT>d-14?(castT-(d-14))/14:0);if(fa>0){g.globalAlpha=Math.min(1,fa);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
