@@ -1125,7 +1125,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月10日 20時05分版';
+const BUILD='12月10日 20時25分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1444,6 +1444,7 @@ function aoe(pred,dmg,dirFn,tag,full){let n=0;for(const o of ents){
   if(o.kind!=='enemy'||o.dead||isGiant(o)||(o.T&&o.T.rival)||o.type==='bike'||!vulnerable(o)||o.z>30)continue;if(tag&&tag.has(o))continue;if(!pred(o))continue;
   if(tag)tag.add(o);o.hp-=full?dmg:Math.max(1,Math.round(dmg*.7*(AOEMINI?.6:1)));o.flash=5;spark(o.x,o.y-36,1);if(o.hp<=0)killEnemy(o,true);if(P.held===o)releaseHeld();knock(o,dirFn(o),2,2.6);n++}if(n)snd('low');return n}
 function eDropType(e){if(e.type==='rider')return e.ew||null;return e.T&&e.T.wpn==='knife'?'knife':(e.T&&e.T.wpn==='chain'&&e.art&&e.art.startsWith('chain')?'nunchaku':null)}
+function knockGiant(o,dir){if(o.dead||o.hp<=0||o.T.mech||o.bar>0||['thrown','down','getup','dying','esc'].includes(o.st))return;if(P.held===o)P.held=null;if(P.heldBy===o)releasePlayer();o.st='thrown';o.t=0;o.vx=dir*1.4;o.vz=1.8;o.move=null;o.glow=0;o.aiming=false;o.dash=false}  // 投げた敵が当たったボス・中ボスを倒す
 function knock(e,dir,vx,vz){if(e.kind==='enemy'&&eDropType(e)&&!e.noKnife&&!e.dead){const dt=eDropType(e),du=e.ewDur;e.noKnife=1;e.ew=null;ents.push({kind:'weapon',type:dt,dur:du,x:clamp(e.x+dir*6,cam+12,cam+W-12),y:e.y,z:0,t:0})}e.st='air';e.t=0;e.vx=dir*vx;e.vz=vz;e.face=-dir;e.bounced=0;e.token=false;e.lifted=false;e.aiming=false}
 function knockP(dir,vx,vz){const p=P;if(p.hp<=0&&!p.deathV){p.deathV=1;if(KAIN)kvoice('oreto');else jvoice('guaa')}p.st='air';p.t=0;p.vx=dir*vx;p.vz=vz;p.face=-dir;p.bounced=0;dropWeapon()}
 // 男の雑魚がやられた時の声（3種類から選ぶ。同時に何人倒れても重ねすぎない）
@@ -1985,7 +1986,7 @@ function updEnemy(e){
   case 'nthrow':e.t++;if(e.t===10){fx.push({k:'shuriken',x:e.x+e.face*12,y:e.y,vx:e.face*4.2,t:0});snd('wthrow')}if(e.t>=26){e.st='rec';e.t=0}return;
   case 'air':case 'thrown':
    e.x+=e.vx;e.z+=e.vz;e.vz-=.18;
-   if(e.st==='thrown')for(const o of ents)if(o!==e&&o.kind==='enemy'&&!(e.tHit||(e.tHit=[])).some(h=>h.o===o&&frame-h.f<8)&&vulnerable(o)&&Math.abs(o.x-e.x)<14+(o.T.rad||0)&&Math.abs(o.y-e.y)<9+(o.T.rad?6:0)&&e.z<40){e.tHit.push({o,f:frame});hurtEnemy(o,12,'heavy',Math.sign(e.vx)||1,0);if(isGiant(o))e.vx=-e.vx*.3}
+   if(e.st==='thrown')for(const o of ents)if(o!==e&&o.kind==='enemy'&&!(e.tHit||(e.tHit=[])).some(h=>h.o===o)&&vulnerable(o)&&Math.abs(o.x-e.x)<14+(o.T.rad||0)&&Math.abs(o.y-e.y)<9+(o.T.rad?6:0)&&e.z<40){e.tHit.push({o,f:frame});const dr=Math.sign(e.vx)||1;hurtEnemy(o,12,'heavy',dr,0);if(isGiant(o)){e.vx=-e.vx*.3;knockGiant(o,dr)}}  // 一度当たった相手には二度当たらない。ボスや中ボスも倒れる
    if(e.z<=0&&inPit(e.x)){e.z=0;e.st='sink';e.t=0;killEnemy(e);snd('fall');return}  // 吹き飛んだ勢いのまま落ちていく
    if(e.z<=0){e.z=0;
     if(e.st==='thrown'){shake=5;snd('fall');dust(e.x,e.y);if(e.hp<=0)killEnemy(e);e.st='down';e.t=0;e.vx=0}
