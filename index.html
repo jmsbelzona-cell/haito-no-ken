@@ -1125,7 +1125,7 @@ const END_IMG_KW='assets/img/END_IMG_KW-95e35972.webp';
 const END_LINES=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','縄をほどくと、ミカはジンの胸に飛び込んだ。','「来てくれるって、信じてた」','夕日が、二人とエンドシティを照らしていた。'];
 const END_LINES_K=['グレイヴが倒れ、デッドエンド団は散り散りに逃げ去った。','カインは何も言わず、屋上から夕日を見つめていた。','「……借りは、これで返したぜ」','街が、静かに夕焼けに染まっていく。'];
 function endKeyHTML(){const u=KAIN?END_IMG_K:END_IMG_J,w=KAIN?END_IMG_KW:END_IMG_JW,L=KAIN?END_LINES_K:END_LINES,tEnd=.8+L.length*1.1+.8;return '<div class="tkey ekey"><div class="tbg tbgP" style="background-image:url('+u+')"></div><div class="tbg tbgL" style="background-image:url('+w+')"></div><picture><source media="(orientation: landscape)" srcset="'+w+'"><img class="tart" style="object-position:50% 50%" src="'+u+'" alt="エンディング"></picture><div class="dtx"><div class="dln">'+L.map((l,i)=>'<p class="'+(/^「/.test(l)?'say':'')+'" style="animation-delay:'+(.8+i*1.1)+'s">'+l+'</p>').join('')+'</div><div class="dnext" style="animation-delay:'+(tEnd+2)+'s">▼</div></div><img class="endmk" style="animation-delay:'+tEnd+'s" src="'+END_TXT+'" alt="END"></div>'}
-const BUILD='12月10日 13時10分版';
+const BUILD='12月10日 19時50分版';
 function toggleLang(){LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('haito_lang',LANG)}catch(e){}applyLang();showScreen(titleHTML())}  // 選んだ言語は次回も使う
 function titleHTML(){
  return '<div class="tkey"><div class="tbg tbgP" style="background-image:url('+TITLE_IMG+')"></div><div class="tbg tbgL" style="background-image:url('+TITLE_IMG_W+')"></div><picture><source media="(orientation: landscape)" srcset="'+TITLE_IMG_W+'"><img class="tart" src="'+TITLE_IMG+'" alt="FIST OF VENGEANCE"></picture><div style="position:absolute;right:.6em;top:.4em;font-size:.6em;color:#c8c0e0;text-shadow:0 0 3px #000">'+BUILD+'</div><div class="tov">'+(hiScore?'<div class="hs">ハイスコア '+hiScore+'</div>':'')+menuHTML((KAINTRY?[{label:'カイン戦（試遊）',act:startKainFight}]:[]).concat(LASTTRY?[{label:'ラストバトル（試遊）',act:startLast}]:[]).concat([{label:'はじめから',act:startFull}],kainOpen?[{label:'カインでプレイ',act:startKain}]:[],[{label:'ステージセレクト',act:toSelect}],[{label:LANG==='en'?'LANGUAGE / 言語: ENGLISH':'言語 / LANGUAGE：日本語',act:toggleLang}],TEST?[{label:'テスト記録',act:()=>showTestLog('title')}]:[]))+'</div></div>'+helpHTML();
@@ -1389,7 +1389,8 @@ function castUpd(){
   return}
  const ns=castEl.querySelectorAll('.cn');
  castE.forEach((e,k)=>{if(castT<e.cd)return;e.t++;
-  if(Math.abs(e.x-e.tx)>.5){e.x+=Math.sign(e.tx-e.x)*Math.min(e.vx,Math.abs(e.tx-e.x));if(!sc.bike)e.st='walk';e.fr=null;if(e.T.mech&&e.t%(e.T.mk?16:22)===1)snd('golstep');return}  // ゴリアテは足音を鳴らして歩くe.x=e.tx;
+  if(Math.abs(e.x-e.tx)>.5){e.x+=Math.sign(e.tx-e.x)*Math.min(e.vx,Math.abs(e.tx-e.x));if(!sc.bike)e.st='walk';e.fr=null;if(e.T.mech&&e.t%(e.T.mk?16:22)===1)snd('golstep');return}  // ゴリアテは足音を鳴らして歩く
+  e.x=e.tx;
   if(sc.bike){e.st='ride';if(castT>=e.poseAt&&ns[k])ns[k].classList.add('on');return}
   const p=castT-e.poseAt;e.st='idle';
   e.fr=(p>=0&&e.poseF)?e.poseF:e.idleF;
@@ -1700,7 +1701,8 @@ function updPlayer(){
   if(p.weapon.fuse<=0){p.weapon=null;bombBlast(p.x+p.face*8,p.y);if(p.inv<=0&&!['down','air','fall'].includes(p.st))enemyHitsPlayer({src:'ownbomb',face:-p.face},12,true)}}
  if(p.st==='fall'){p.t++;p.z-=2.4;if(p.t===1){snd('fall');shake=3}if(p.t>=42){p.hp-=Math.round(p.max*.3);tlHit({src:'fall'},Math.round(p.max*.3));p.flash=6;snd('low');if(p.hp<=0){p.hp=0;p.z=0;p.x=cam+200;if(KAIN)kvoice('oreto');else jvoice('guaa');playerDie();return}p.x=cam+200;p.y=150;p.z=0;p.st='idle';p.t=0;p.inv=120}return}
  if(inPit(p.x)&&!['air','down','hurt','fall'].includes(p.st)&&!p.heldBy)p.x=cam+PITX;  // 自分から穴へは入れない
- if(p.z<=0&&inPit(p.x)&&['air','down','hurt'].includes(p.st)&&!p.heldBy){releaseHeld();dropWeapon();p.st='fall';p.t=0;p.vx=0;return}  // 攻撃で吹き飛ばされた時だけ落ちるchainTick();chainUI();if(spNoT>0)spNoT--;if(p.flash>0)p.flash--;if(p.inv>0&&p.st!=='special')p.inv--;if(p.comboT>0)p.comboT--;
+ if(p.z<=0&&inPit(p.x)&&['air','down','hurt'].includes(p.st)&&!p.heldBy){releaseHeld();dropWeapon();p.st='fall';p.t=0;p.vx=0;return}  // 攻撃で吹き飛ばされた時だけ落ちる
+ chainTick();chainUI();if(spNoT>0)spNoT--;if(p.flash>0)p.flash--;if(p.inv>0&&p.st!=='special')p.inv--;if(p.comboT>0)p.comboT--;
  if(PR.s&&clearT<=0&&p.weapon&&['idle','walk','punch','watk','land','pick','back'].includes(p.st))throwWeapon();
  else if(PR.s&&clearT<=0&&!['air','down','getup','special','jump','throwP','throwK','wthrow'].includes(p.st))doSpecial();
  let mx=(IN.r?1:0)-(IN.l?1:0),my=(IN.d?1:0)-(IN.u?1:0);
@@ -2694,7 +2696,8 @@ function updHud(){
  if(score>=nextExtend){nextExtend=EXTEND.find(v=>v>nextExtend)||Infinity;gainLife(P.x,P.y-60)}
  php.style.width=(P.hp/P.max*100)+'%';php.style.background=P.hp<=30?'#ff4a3a':'#ffd23a';
  {const fu=faceURL(P),k=fu.length+'|'+lives;if(k!==lvKey){lvKey=k;lv.innerHTML=(fu?'<img class="face" src="'+fu+'">':TR('残り '))+'×'+Math.max(0,lives)}}/* 残機は顔×数 */{const w=P.weapon,key=w?w.type+w.dur:'';if(key!==wpKey){wpKey=key;if(!w)wpEl.innerHTML='';else{const mx=WPN[w.type].dur,lo=w.dur<=Math.ceil(mx/4);let h='';for(let i=0;i<mx;i++)h+='<i class="'+(i<w.dur?(lo?'lo':''):'e')+'"></i>';wpEl.innerHTML='<b>'+TR(WPN[w.type].name)+'</b><span class="pips">'+h+'</span><b>'+w.dur+'/'+mx+'</b>'}}}scEl.textContent=String(score).padStart(7,'0');
- const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead&&e.x>cam-8&&e.x<cam+W+8&&!e.noDraw);  // 画面に入る前のボスのゲージは出さないif(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
+ const gi=ents.find(e=>e.kind==='enemy'&&isBoss(e)&&!e.dead&&e.x>cam-8&&e.x<cam+W+8&&!e.noDraw);  // 画面に入る前のボスのゲージは出さない
+ if(gi){lastEnemy=gi;enemyHudT=Math.max(enemyHudT,2)}
  if(enemyHudT>0&&lastEnemy){enemyHudT--;enEl.style.opacity=1;enm.textContent=TR(lastEnemy.name);{const fe=lastEnemy,fu=faceURL(fe);if(fu!==efKey){efKey=fu;efaceEl.src=fu}}{const e=lastEnemy,hp=Math.max(0,e.hp),n=Math.ceil(e.max/HPU),cur=Math.max(1,Math.ceil(hp/HPU)),rest=hp-(cur-1)*HPU,cap=n>1?HPU:e.max;ebarEl.style.width=(Math.min(e.max,HPU)/HPU*100)+'%';ehp.style.width=(rest/cap*100)+'%';ehp.style.background=LCOL[(cur-1)%LCOL.length];ebarEl.style.background=cur>1?LCOL[(cur-2)%LCOL.length]:'#3a0e14';estarEl.textContent=cur-1>3?'★×'+(cur-1):'★'.repeat(cur-1)}}else enEl.style.opacity=0;
 }
 
